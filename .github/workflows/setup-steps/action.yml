@@ -5,7 +5,7 @@ inputs:
   go-version:
     description: The Go version to use
     required: false
-    default: 1.27.2
+    default: 1.27.5
 
 runs:
   using: 'composite'

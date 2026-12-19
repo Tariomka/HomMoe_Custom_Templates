@@ -113,7 +113,8 @@ func (this *State) handleGenerateTemplate(createStateSnapshotOnFailure bool) {
 	}
 	var statusSb114 strings.Builder
 	for _, note := range notes {
-		statusSb114.WriteString(" " + note)
+		statusSb114.WriteString(" ")
+		statusSb114.WriteString(note)
 	}
 	status += statusSb114.String()
 	if notice := this.takePendingNotice(); notice != "" {
