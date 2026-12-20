@@ -143,3 +143,6 @@ of making calculations manually, like `positionAngle` and `FindOpenPosition`.
 Need to check this repo [Olden Era Maps](https://github.com/embrisa/OldenEraMaps/tree/main) to
 import exact or similar template validation system with details listed for users to understand
 in a separate (forth) `Validation` tab.
+
+Additionally need to check [AuroraRMG](https://github.com/sany86russ/AuroraRMG/tree/main) for
+validation, missing features and other technical additions.
