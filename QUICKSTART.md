@@ -273,5 +273,5 @@ and the shape each one produces.
 ## 9. Reference
 
 - [README.md](README.md) — architecture, project layout, build/test commands.
-- [data/ExampleTemplates/](data/ExampleTemplates) — 57 reference templates
+- [data/ExampleTemplates/](data/ExampleTemplates) — 67 reference templates
   shipped with the game.

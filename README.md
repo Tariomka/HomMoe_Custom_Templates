@@ -30,7 +30,7 @@ Generated template preview:
 ├── main.go                                  # Process entry
 ├── go.mod
 ├── data/
-│   ├── ExampleTemplates/                    # 57 reference .rmg.json templates
+│   ├── ExampleTemplates/                    # 67 reference .rmg.json templates
 │   ├── Images/                              # Preview images of the reference templates
 │   └── GameData/                            # Game files a template can reference (see data/GameData/README.md)
 │       ├── README.md                        # Inventory: what is kept, what it backs, what was removed
@@ -322,7 +322,7 @@ go tool pprof -http :42069 cpu.prof
 
 ## Related
 
-- [data/ExampleTemplates/](data/ExampleTemplates) - 57 reference templates
+- [data/ExampleTemplates/](data/ExampleTemplates) - 67 reference templates
   from the game itself, invaluable when reasoning about the on-disk schema.
 - [data/GameData/](data/GameData/) - the in-game files a template can reference, extracted from `Core.zip`;
   inventoried in [data/GameData/README.md](data/GameData/README.md).

@@ -14,6 +14,11 @@ type Template struct {
 	Description         string
 	DisplayWinCondition string
 
+	DescriptionBlocks *DescriptionBlocks
+
+	SpawnInfos        []SpawnInfo
+	MaxAlliancesCount int
+
 	ValueOverrides []ValueOverride
 
 	Orientation *Orientation
@@ -29,10 +34,14 @@ type Template struct {
 	ContentCountLimits []ContentCountLimit
 	ContentPools       []ContentPool
 	ContentLists       []ContentList
+	MetaContent        []MetaContent
 }
 
 func (this Template) Clone() Template {
 	clone := this
+	clone.DescriptionBlocks = helpers.MapPointer(this.DescriptionBlocks, DescriptionBlocks.Clone)
+	clone.SpawnInfos = slices.Clone(this.SpawnInfos)
+	clone.MetaContent = helpers.MapSlice(this.MetaContent, MetaContent.Clone)
 	clone.ValueOverrides = slices.Clone(this.ValueOverrides)
 	clone.Orientation = helpers.ClonePointer(this.Orientation)
 	clone.Border = helpers.MapPointer(this.Border, Border.Clone)

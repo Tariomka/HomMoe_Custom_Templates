@@ -15,8 +15,9 @@ type ZoneFieldOverrides struct {
 
 	EncounterHolesSettings *template_entity.EncounterHolesSettings `json:"encounterHolesSettings,omitzero"`
 
-	RandomHireEnableWeeklyUnitIncrement []bool `json:"randomHireEnableWeeklyUnitIncrement,omitzero"`
-	RandomHireInitialUnitIncrement      []int  `json:"randomHireInitialUnitIncrement,omitzero"`
+	RandomHireEnableWeeklyUnitIncrement            []bool `json:"randomHireEnableWeeklyUnitIncrement,omitzero"`
+	RandomHireEnableModificatorWeeklyUnitIncrement []bool `json:"randomHireEnableModificatorWeeklyUnitIncrement,omitzero"`
+	RandomHireInitialUnitIncrement                 []int  `json:"randomHireInitialUnitIncrement,omitzero"`
 
 	GuardedContentPool   []string `json:"guardedContentPool,omitzero"`
 	UnguardedContentPool []string `json:"unguardedContentPool,omitzero"`
@@ -31,6 +32,13 @@ type ZoneFieldOverrides struct {
 	UnguardedContentValuePerArea *int `json:"unguardedContentValuePerArea,omitzero"`
 	ResourcesValue               *int `json:"resourcesValue,omitzero"`
 	ResourcesValuePerArea        *int `json:"resourcesValuePerArea,omitzero"`
+
+	ContentMatchGroup            *string  `json:"contentMatchGroup,omitzero"`
+	MatchLimits                  *bool    `json:"matchLimits,omitzero"`
+	MatchedGuardedContentPool    []string `json:"matchedGuardedContentPool,omitzero"`
+	MatchedGuardedContentValue   *int     `json:"matchedGuardedContentValue,omitzero"`
+	MatchedUnguardedContentPool  []string `json:"matchedUnguardedContentPool,omitzero"`
+	MatchedUnguardedContentValue *int     `json:"matchedUnguardedContentValue,omitzero"`
 
 	MainObjects []template_entity.MainObject `json:"mainObjects,omitzero"`
 

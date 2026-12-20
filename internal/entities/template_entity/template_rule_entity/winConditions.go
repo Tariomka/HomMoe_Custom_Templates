@@ -22,6 +22,12 @@ type WinConditions struct {
 	CityHold     bool `json:"cityHold,omitempty"`
 	CityHoldDays int  `json:"cityHoldDays,omitempty"`
 
+	// Whether losing the held city resets the hold countdown ("Coldown" is the game's spelling).
+	IsResetColdownCityHold bool `json:"isResetColdownCityHold,omitempty"`
+
+	// Declared inside `winConditions` by "Zookeeper" only; elsewhere it is a MainObject field.
+	HoldCityWinCon bool `json:"holdCityWinCon,omitempty"`
+
 	GladiatorArena                       bool   `json:"gladiatorArena,omitempty"`
 	GladiatorArenaRegistrationStartWork  bool   `json:"gladiatorArenaRegistrationStartWork,omitempty"`
 	GladiatorArenaRegistrationStartFight bool   `json:"gladiatorArenaRegistrationStartFight,omitempty"`

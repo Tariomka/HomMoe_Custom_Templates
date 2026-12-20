@@ -15,12 +15,16 @@ type MainObject struct {
 	GuardWeeklyIncrement float64 `json:"guardWeeklyIncrement"`
 
 	BuildingsConstructionSid string `json:"buildingsConstructionSid,omitempty"`
+	BuildingsBanSid          string `json:"buildingsBanSid,omitempty"`
 
 	Faction  *TypedRef `json:"faction,omitempty"`
 	Factions []string  `json:"factions,omitempty"`
 
 	Placement     string   `json:"placement"`
 	PlacementArgs []string `json:"placementArgs,omitempty"`
+
+	// Reference points for the "Uniform" placement (Jebus Cross).
+	UniformPlacementAnchors []UniformPlacementAnchor `json:"uniformPlacementAnchors,omitempty"`
 
 	HoldCityWinCon bool `json:"holdCityWinCon,omitempty"`
 

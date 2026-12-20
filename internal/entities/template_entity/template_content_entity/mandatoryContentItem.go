@@ -7,11 +7,13 @@ import "github.com/Tariomka/hommoe_custom_templates/internal/entities/template_e
 // nested weighted content roster (via `content`) instead of a single `sid`; all forms
 // are supported.
 type MandatoryContentItem struct {
-	SID       string                                 `json:"sid,omitempty"`
-	Name      string                                 `json:"name,omitempty"`
-	IsMine    bool                                   `json:"isMine,omitempty"`
-	IsGuarded bool                                   `json:"isGuarded,omitempty"`
-	Rules     []template_common_entity.PlacementRule `json:"rules,omitempty"`
+	SID       string `json:"sid,omitempty"`
+	Name      string `json:"name,omitempty"`
+	IsMine    bool   `json:"isMine,omitempty"`
+	IsGuarded bool   `json:"isGuarded,omitempty"`
+
+	// Declared as an array everywhere except "Sprint", which uses a single object.
+	Rules template_common_entity.PlacementRuleList `json:"rules,omitempty"`
 
 	// Variant index this item applies to (-1 for all variants).
 	Variant *int `json:"variant,omitempty"`

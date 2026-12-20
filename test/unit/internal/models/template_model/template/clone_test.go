@@ -85,6 +85,30 @@ func TestWhenTheCloneIsMutated_SourceIsUntouched(t *testing.T) {
 				clone.ContentPools[0][key] = "mutated"
 			}
 		}},
+		{"WhenADescriptionBlockParameterChanges_SourceKeepsIts", func(clone *template_model.Template) {
+			clone.DescriptionBlocks.Blocks[0].Parameters[0] = "mutated"
+		}},
+		{"WhenASpawnInfoChanges_SourceKeepsIts", func(clone *template_model.Template) {
+			clone.SpawnInfos[0].AllianceIndex++
+		}},
+		{"WhenAMetaContentVariantChanges_SourceKeepsIts", func(clone *template_model.Template) {
+			*clone.MetaContent[0].Content[0].Variant++
+		}},
+		{"WhenATemplateSkillBanChanges_SourceKeepsIts", func(clone *template_model.Template) {
+			clone.GlobalBans.Skills[0] = "mutated"
+		}},
+		{"WhenATemplateUnitBanChanges_SourceKeepsIts", func(clone *template_model.Template) {
+			clone.GlobalBans.Units[0] = "mutated"
+		}},
+		{"WhenTheRiverChanges_SourceKeepsIts", func(clone *template_model.Template) {
+			clone.Variants[0].River.TributarySpacing++
+		}},
+		{"WhenAMandatoryItemContentVariantChanges_SourceKeepsIts", func(clone *template_model.Template) {
+			*clone.MandatoryContent[0].Content[0].Content[0].Variant++
+		}},
+		{"WhenAContentLimitContentVariantChanges_SourceKeepsIts", func(clone *template_model.Template) {
+			*clone.ContentCountLimits[0].Limits[0].Content[0].Variant++
+		}},
 	}
 
 	for _, testCase := range testCases {

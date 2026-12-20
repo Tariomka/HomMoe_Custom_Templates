@@ -1,8 +1,42 @@
-# Carry-forward: GameData cleanup COMPLETE, awaiting owner review; Batch N CLOSED; next: template schema update, then Batch O
+# Carry-forward: template entity update COMPLETE, awaiting owner review; GameData cleanup and Batch N CLOSED; next: Batch O
 
 Date: 2026-12-20.
 
-## GameData cleanup (COMPLETE, awaiting the owner's review and commit)
+## Template entity update (COMPLETE, awaiting the owner's review and commit)
+
+Owner request: update the `.rmg.json` entity so every test passes with the 67 new example
+templates, set the registry receiver filter to `start_hero`, fix the reference template count.
+The owner approved editing `internal/entities/template_entity` and `internal/registry` for this.
+
+- **Entity:** 17 new field groups plus `PlacementRuleList` (object-or-array `rules`, Sprint).
+  New files: `template_common_entity/placementRuleList.go`, `template_content_entity/metaContent.go`,
+  `template_description_entity/{descriptionBlocks,descriptionBlock}.go` (new package),
+  `template_rule_entity/spawnInfo.go`, `template_variant_entity/{river,uniformPlacementAnchor}.go`.
+  Extended: `RmgTemplate`, `WeightedContent.Variant`, `GlobalBans.Skills/Units`,
+  `WinConditions.IsResetColdownCityHold/HoldCityWinCon`, `Variant.River`, seven `Zone` fields,
+  two `MainObject` fields. Every new field is `omitempty`, so generated output is unchanged.
+  `ContentPool` stays free-form (comment corrected).
+- **Model + mapper (forced by the drift guards):** the same fields in `template_model` (new
+  `template_description_model` package, `MetaContent`, `SpawnInfo`, `River`,
+  `UniformPlacementAnchor`, `WeightedContent.Clone`), `TemplateMapper` and the model-side zone
+  and main-object converters. `editor_state.ZoneFieldOverrides` mirrors the seven zone fields.
+- **Registry:** `StartingHero` is now `"start_hero"`. **Docs:** 57 → 67 in README and QUICKSTART.
+- **Generator hash guard:** `test/integration/testdata/generatorOutputHashes.json` had its ten
+  version 1 `model` hashes re-recorded; **no `rmg` hash changed and `GeneratorOutputVersion` was
+  not bumped**. Proof that the model differs only by new zero-valued fields:
+  `go run ./.agent/memories/template-schema/hashcheck` (10 of 10 match).
+- **Verification:** unit, untagged, `integration_test` and GUI suites green; lint 0; layout check
+  passed; coverage 72.9944% (6260 / 8576) → **73.1572% (6312 / 8628)**;
+  `go run ./.agent/memories/template-schema` reports no unknown field, no type mismatch and no
+  non-zero value lost on re-encode across the 67 examples.
+- **Notes for the exposure work:** [new-template-fields.md](memories/template-schema/new-template-fields.md)
+  (gitignored): every new field, where it lives, which examples use it, and the two guards to
+  remember.
+- **Reported to the owner, not acted on:** saved `.gen.json` files still hold
+  `receiverFilter: "starting_hero"` and nothing rewrites them on load;
+  `extra_poor_buildings_construction` is used by a template and defined nowhere.
+
+## GameData cleanup (CLOSED: owner commit `579da29`; the text below is historical)
 
 Owner request: go through `data/GameData`, delete (never edit) what is irrelevant to template
 generation, remove empty folders, and document the relevant content under `data/`.
@@ -1094,7 +1128,13 @@ in-game behaviour.
 
 ## 6. Git status snapshot
 
-**Current (2026-12-20, after the GameData cleanup):** branch **`AD/state_organization`**, HEAD
+**Current (2026-12-20, after the template entity update):** branch **`AD/state_organization`**,
+HEAD **`579da29`** ("docs", the GameData cleanup). `git status --short --untracked-files=all`:
+**45 entries** (27 modified, 18 untracked), all from the template entity update; the list is
+in section "Template entity update" above. **Nothing staged.** The assistant performed no Git
+mutation.
+
+**Previous (2026-12-20, after the GameData cleanup, historical):** branch **`AD/state_organization`**, HEAD
 **`115af29`** (merge), then `7e6fb5c` ("New template data"), `4dbc7d7` (Batch N Phases 2–6),
 `7aa20ff`, `ed77b5d`, `09bd0cb`; in sync with origin. `git status --short`: **839 entries**:
 837 ` D` under `data/GameData`, ` M README.md`, `?? data/GameData/README.md` (plus this
@@ -1355,6 +1395,17 @@ Other pending decisions: arena/manual invalidation and effective-mode aliases (�
 
 ## 9. Next recommended actions
 
+**The template entity update is complete.** In order:
+1. **Owner:** review and commit. Points worth a look: the new `template_description_entity`
+   package, `SpawnInfo` living in `template_rule_entity`, and the re-recorded `model` hashes.
+2. **Owner decision:** whether saved `.gen.json` files holding `"starting_hero"` need a
+   load-time rewrite.
+3. Exposing the new fields in the generator and GUI (owner backlog item; start from
+   [new-template-fields.md](memories/template-schema/new-template-fields.md), follow AGENTS.md §3.1).
+4. Batch O (review §2.8, §2.10), then Batch P (§4.1).
+
+### GameData cleanup closing actions (historical)
+
 **The GameData cleanup is complete.** In order:
 1. **Owner:** review the 837 deletions against the "Removed in the cleanup" table of
    [data/GameData/README.md](../data/GameData/README.md) and commit. Anything wrongly removed
@@ -1451,6 +1502,15 @@ commits, merges and releases. Native Linux and Steam Deck remain unmeasured.
 >
 > **Batches A–N are CLOSED** (A–M merged to `master` up to PR #54, `2440fa8`; N committed as
 > `7aa20ff` and `4dbc7d7` on `AD/state_organization`). Never revisit them.
+>
+> **The template entity update is COMPLETE and awaits the owner's review** (first section of
+> this handoff): the entity, `template_model`, the mapper and `ZoneFieldOverrides` carry every
+> field of the 67 examples; the registry receiver filter is `start_hero`; all suites green,
+> lint 0, coverage 73.16%. 45 uncommitted entries, nothing staged, HEAD `579da29`. **Do not
+> start new work before the owner has reviewed it.** Next, in the owner's order: exposing the
+> new fields (backlog), Batch O, Batch P.
+>
+> **Historical (the GameData cleanup prompt follows; it no longer directs work).**
 >
 > **The GameData cleanup is COMPLETE and awaits the owner's review.** 837 files deleted from
 > `data/GameData` (291 remain), 373 empty folders removed, inventory in

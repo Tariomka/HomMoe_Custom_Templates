@@ -15,5 +15,7 @@ func (this GlobalBans) Clone() GlobalBans {
 	clone.Items = slices.Clone(this.Items)
 	clone.Magics = slices.Clone(this.Magics)
 	clone.Heroes = slices.Clone(this.Heroes)
+	clone.Skills = slices.Clone(this.Skills)
+	clone.Units = slices.Clone(this.Units)
 	return clone
 }

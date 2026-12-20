@@ -3,6 +3,7 @@ package template_model
 import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model/template_common_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model/template_content_model"
+	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model/template_description_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model/template_layout_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model/template_override_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model/template_rule_model"
@@ -20,12 +21,16 @@ type (
 	ContentPool          = template_content_model.ContentPool
 	MandatoryContent     = template_content_model.MandatoryContent
 	MandatoryContentItem = template_content_model.MandatoryContentItem
+	MetaContent          = template_content_model.MetaContent
 	WeightedContent      = template_content_model.WeightedContent
+
+	DescriptionBlocks = template_description_model.DescriptionBlocks
 
 	Bonus         = template_rule_model.Bonus
 	BonusList     = template_rule_model.BonusList
 	GameRules     = template_rule_model.GameRules
 	GlobalBans    = template_rule_model.GlobalBans
+	SpawnInfo     = template_rule_model.SpawnInfo
 	WinConditions = template_rule_model.WinConditions
 
 	Border                 = template_variant_model.Border
@@ -34,9 +39,11 @@ type (
 	MainObject             = template_variant_model.MainObject
 	Noise                  = template_variant_model.Noise
 	Orientation            = template_variant_model.Orientation
+	River                  = template_variant_model.River
 	Road                   = template_variant_model.Road
 	StringList             = template_variant_model.StringList
 	TypedRef               = template_variant_model.TypedRef
+	UniformPlacementAnchor = template_variant_model.UniformPlacementAnchor
 	Variant                = template_variant_model.Variant
 	Zone                   = template_variant_model.Zone
 

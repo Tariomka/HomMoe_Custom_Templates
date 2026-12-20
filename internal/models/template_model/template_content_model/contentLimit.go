@@ -17,7 +17,7 @@ type ContentLimit struct {
 func (this ContentLimit) Clone() ContentLimit {
 	clone := this
 	clone.IncludeLists = slices.Clone(this.IncludeLists)
-	clone.Content = slices.Clone(this.Content)
+	clone.Content = helpers.MapSlice(this.Content, WeightedContent.Clone)
 	clone.Variant = helpers.ClonePointer(this.Variant)
 	return clone
 }

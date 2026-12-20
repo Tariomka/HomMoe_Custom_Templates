@@ -30,8 +30,9 @@ type Zone struct {
 
 	EncounterHolesSettings *EncounterHolesSettings
 
-	RandomHireEnableWeeklyUnitIncrement []bool
-	RandomHireInitialUnitIncrement      []int
+	RandomHireEnableWeeklyUnitIncrement            []bool
+	RandomHireEnableModificatorWeeklyUnitIncrement []bool
+	RandomHireInitialUnitIncrement                 []int
 
 	GuardedContentPool   []string
 	UnguardedContentPool []string
@@ -46,6 +47,13 @@ type Zone struct {
 	UnguardedContentValuePerArea int
 	ResourcesValue               int
 	ResourcesValuePerArea        int
+
+	ContentMatchGroup            string
+	MatchLimits                  *bool
+	MatchedGuardedContentPool    []string
+	MatchedGuardedContentValue   int
+	MatchedUnguardedContentPool  []string
+	MatchedUnguardedContentValue int
 
 	MainObjects []MainObject
 
@@ -66,7 +74,12 @@ func (this Zone) Clone() Zone {
 	clone.GuardReactionDistribution = slices.Clone(this.GuardReactionDistribution)
 	clone.EncounterHolesSettings = helpers.ClonePointer(this.EncounterHolesSettings)
 	clone.RandomHireEnableWeeklyUnitIncrement = slices.Clone(this.RandomHireEnableWeeklyUnitIncrement)
+	clone.RandomHireEnableModificatorWeeklyUnitIncrement = slices.Clone(
+		this.RandomHireEnableModificatorWeeklyUnitIncrement)
 	clone.RandomHireInitialUnitIncrement = slices.Clone(this.RandomHireInitialUnitIncrement)
+	clone.MatchLimits = helpers.ClonePointer(this.MatchLimits)
+	clone.MatchedGuardedContentPool = slices.Clone(this.MatchedGuardedContentPool)
+	clone.MatchedUnguardedContentPool = slices.Clone(this.MatchedUnguardedContentPool)
 	clone.GuardedContentPool = slices.Clone(this.GuardedContentPool)
 	clone.UnguardedContentPool = slices.Clone(this.UnguardedContentPool)
 	clone.ResourcesContentPool = slices.Clone(this.ResourcesContentPool)
@@ -95,25 +108,32 @@ func ToZoneModel(entity template_entity.Zone) Zone {
 		EncounterHolesSettings: helpers.MapPointer(
 			entity.EncounterHolesSettings,
 			ToEncounterHolesSettingsModel),
-		RandomHireEnableWeeklyUnitIncrement: entity.RandomHireEnableWeeklyUnitIncrement,
-		RandomHireInitialUnitIncrement:      entity.RandomHireInitialUnitIncrement,
-		GuardedContentPool:                  entity.GuardedContentPool,
-		UnguardedContentPool:                entity.UnguardedContentPool,
-		ResourcesContentPool:                entity.ResourcesContentPool,
-		MandatoryContent:                    StringList(entity.MandatoryContent),
-		ContentCountLimits:                  StringList(entity.ContentCountLimits),
-		GuardedContentValue:                 entity.GuardedContentValue,
-		GuardedContentValuePerArea:          entity.GuardedContentValuePerArea,
-		UnguardedContentValue:               entity.UnguardedContentValue,
-		UnguardedContentValuePerArea:        entity.UnguardedContentValuePerArea,
-		ResourcesValue:                      entity.ResourcesValue,
-		ResourcesValuePerArea:               entity.ResourcesValuePerArea,
-		MainObjects:                         ToMainObjectModels(entity.MainObjects),
-		ZoneBiome:                           TypedRef{TypedRef: entity.ZoneBiome},
-		ContentBiome:                        TypedRef{TypedRef: entity.ContentBiome},
-		MetaObjectsBiome:                    TypedRef{TypedRef: entity.MetaObjectsBiome},
-		CrossroadsPosition:                  entity.CrossroadsPosition,
-		Roads:                               ToRoadModels(entity.Roads),
+		RandomHireEnableWeeklyUnitIncrement:            entity.RandomHireEnableWeeklyUnitIncrement,
+		RandomHireEnableModificatorWeeklyUnitIncrement: entity.RandomHireEnableModificatorWeeklyUnitIncrement,
+		RandomHireInitialUnitIncrement:                 entity.RandomHireInitialUnitIncrement,
+		GuardedContentPool:                             entity.GuardedContentPool,
+		UnguardedContentPool:                           entity.UnguardedContentPool,
+		ResourcesContentPool:                           entity.ResourcesContentPool,
+		MandatoryContent:                               StringList(entity.MandatoryContent),
+		ContentCountLimits:                             StringList(entity.ContentCountLimits),
+		GuardedContentValue:                            entity.GuardedContentValue,
+		GuardedContentValuePerArea:                     entity.GuardedContentValuePerArea,
+		UnguardedContentValue:                          entity.UnguardedContentValue,
+		UnguardedContentValuePerArea:                   entity.UnguardedContentValuePerArea,
+		ResourcesValue:                                 entity.ResourcesValue,
+		ResourcesValuePerArea:                          entity.ResourcesValuePerArea,
+		ContentMatchGroup:                              entity.ContentMatchGroup,
+		MatchLimits:                                    entity.MatchLimits,
+		MatchedGuardedContentPool:                      entity.MatchedGuardedContentPool,
+		MatchedGuardedContentValue:                     entity.MatchedGuardedContentValue,
+		MatchedUnguardedContentPool:                    entity.MatchedUnguardedContentPool,
+		MatchedUnguardedContentValue:                   entity.MatchedUnguardedContentValue,
+		MainObjects:                                    ToMainObjectModels(entity.MainObjects),
+		ZoneBiome:                                      TypedRef{TypedRef: entity.ZoneBiome},
+		ContentBiome:                                   TypedRef{TypedRef: entity.ContentBiome},
+		MetaObjectsBiome:                               TypedRef{TypedRef: entity.MetaObjectsBiome},
+		CrossroadsPosition:                             entity.CrossroadsPosition,
+		Roads:                                          ToRoadModels(entity.Roads),
 	}
 }
 
@@ -131,25 +151,32 @@ func ToZoneEntity(model Zone) template_entity.Zone {
 		EncounterHolesSettings: helpers.MapPointer(
 			model.EncounterHolesSettings,
 			ToEncounterHolesSettingsEntity),
-		RandomHireEnableWeeklyUnitIncrement: model.RandomHireEnableWeeklyUnitIncrement,
-		RandomHireInitialUnitIncrement:      model.RandomHireInitialUnitIncrement,
-		GuardedContentPool:                  model.GuardedContentPool,
-		UnguardedContentPool:                model.UnguardedContentPool,
-		ResourcesContentPool:                model.ResourcesContentPool,
-		MandatoryContent:                    template_entity.StringList(model.MandatoryContent),
-		ContentCountLimits:                  template_entity.StringList(model.ContentCountLimits),
-		GuardedContentValue:                 model.GuardedContentValue,
-		GuardedContentValuePerArea:          model.GuardedContentValuePerArea,
-		UnguardedContentValue:               model.UnguardedContentValue,
-		UnguardedContentValuePerArea:        model.UnguardedContentValuePerArea,
-		ResourcesValue:                      model.ResourcesValue,
-		ResourcesValuePerArea:               model.ResourcesValuePerArea,
-		MainObjects:                         ToMainObjectEntities(model.MainObjects),
-		ZoneBiome:                           model.ZoneBiome.TypedRef,
-		ContentBiome:                        model.ContentBiome.TypedRef,
-		MetaObjectsBiome:                    model.MetaObjectsBiome.TypedRef,
-		CrossroadsPosition:                  model.CrossroadsPosition,
-		Roads:                               ToRoadEntities(model.Roads),
+		RandomHireEnableWeeklyUnitIncrement:            model.RandomHireEnableWeeklyUnitIncrement,
+		RandomHireEnableModificatorWeeklyUnitIncrement: model.RandomHireEnableModificatorWeeklyUnitIncrement,
+		RandomHireInitialUnitIncrement:                 model.RandomHireInitialUnitIncrement,
+		GuardedContentPool:                             model.GuardedContentPool,
+		UnguardedContentPool:                           model.UnguardedContentPool,
+		ResourcesContentPool:                           model.ResourcesContentPool,
+		MandatoryContent:                               template_entity.StringList(model.MandatoryContent),
+		ContentCountLimits:                             template_entity.StringList(model.ContentCountLimits),
+		GuardedContentValue:                            model.GuardedContentValue,
+		GuardedContentValuePerArea:                     model.GuardedContentValuePerArea,
+		UnguardedContentValue:                          model.UnguardedContentValue,
+		UnguardedContentValuePerArea:                   model.UnguardedContentValuePerArea,
+		ResourcesValue:                                 model.ResourcesValue,
+		ResourcesValuePerArea:                          model.ResourcesValuePerArea,
+		ContentMatchGroup:                              model.ContentMatchGroup,
+		MatchLimits:                                    model.MatchLimits,
+		MatchedGuardedContentPool:                      model.MatchedGuardedContentPool,
+		MatchedGuardedContentValue:                     model.MatchedGuardedContentValue,
+		MatchedUnguardedContentPool:                    model.MatchedUnguardedContentPool,
+		MatchedUnguardedContentValue:                   model.MatchedUnguardedContentValue,
+		MainObjects:                                    ToMainObjectEntities(model.MainObjects),
+		ZoneBiome:                                      model.ZoneBiome.TypedRef,
+		ContentBiome:                                   model.ContentBiome.TypedRef,
+		MetaObjectsBiome:                               model.MetaObjectsBiome.TypedRef,
+		CrossroadsPosition:                             model.CrossroadsPosition,
+		Roads:                                          ToRoadEntities(model.Roads),
 	}
 }
 
