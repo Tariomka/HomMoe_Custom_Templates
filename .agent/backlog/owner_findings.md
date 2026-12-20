@@ -149,6 +149,7 @@ validation, missing features and other technical additions.
 
 ---
 
-Update the template entity with the newest game template data.
+Update the template entity with the newest game template data and expose the properties to be
+editable in the template generator.
 
 ---
