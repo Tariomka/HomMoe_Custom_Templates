@@ -386,11 +386,11 @@
 					"heroBonuses":
 					[
 						{ 
-							"type": "unitBoolStat",
+							"type": "heroStat",
 							"parameters": [ "immuneToDebuffs", "true" ] 
 						},
 						{ 
-							"type": "unitBoolStat",
+							"type": "heroStat",
 							"parameters": [ "enableImmuneDebufInMap", "true" ] 
 						}
 					]
@@ -536,13 +536,15 @@
 			[
 				"living_arrows_light_and_shade_cloak_artifact",
 				"living_arrows_quivering_quiver_artifact",
-				"living_arrows_shroomwood_bow_artifact"
+				"living_arrows_shroomwood_bow_artifact",
+				"living_arrows_elven_blade_artifact",
+				"living_arrows_ripe_apple_artifact"
 			],
 		
 			"bonuses":
 			[
 				{
-					"requiredItemsAmount": "2",	"desc": "living_arrows_item_set_description_1",
+					"requiredItemsAmount": "3",	"desc": "living_arrows_item_set_description_1",
 					"heroBonuses":
 					[
 						{
@@ -553,7 +555,7 @@
 					]
 				},
 				{
-					"requiredItemsAmount": "3",	"desc": "living_arrows_item_set_description_2",
+					"requiredItemsAmount": "5",	"desc": "living_arrows_item_set_description_2",
 					"heroBonuses":
 					[
 						{
@@ -639,7 +641,7 @@
 					]
 				},
 				{
-					"requiredItemsAmount": "4",	"desc": "ethereal_knowledge_item_set_description_2",
+					"requiredItemsAmount": "4",	"desc": "ethereal_knowledge_item_set_description_2_alt",
 					"heroBonuses":
 					[
 						{
@@ -861,13 +863,14 @@
 			"itemsInSet":
 			[
 				"ambassadors_word_diplomatic_gifts_artifact",
-				"ambassadors_word_ambassadors_sash_artifact"
+				"ambassadors_word_ambassadors_sash_artifact",
+				"ambassadors_word_ambassadors_robe_artifact"
 			],
 		
 			"bonuses":
 			[
 				{
-					"requiredItemsAmount": "2",	"desc": "ambassadors_word_item_set_description_1",
+					"requiredItemsAmount": "3",	"desc": "ambassadors_word_item_set_description_1",
 					"heroBonuses":
 					[
 						{
@@ -987,13 +990,14 @@
 			"itemsInSet":
 			[
 				"excalibur_artifact",
-				"caduceus_artifact"
+				"caduceus_artifact",
+				"orb_of_destruction_artifact"
 			],
 		
 			"bonuses":
 			[
 				{
-					"requiredItemsAmount": "2",	"desc": "legendary_hero_item_set_description_1",
+					"requiredItemsAmount": "3",	"desc": "legendary_hero_item_set_description_1",
 					"heroBonuses":
 					[
 						{
@@ -1007,6 +1011,47 @@
 						{
 							"type": "battleSubskillBonus",
 							"parameters": [ "hero_ability", "legendary_hero_item_set_skill_campaign_hero_1_ability" ]
+						}
+					]
+				}
+			]
+		},
+
+
+
+		{
+			"id": "divinity_chosen_item_set",
+			"name": "divinity_chosen_item_set",
+		
+			"itemsInSet":
+			[
+				"blade_of_divinity_artifact",
+				"shield_of_divinity_artifact",
+				"armor_of_divinity_artifact",
+				"boots_of_divinity_artifact"
+			],
+		
+			"bonuses":
+			[
+				{
+					"requiredItemsAmount": "4",	"desc": "divinity_chosen_item_set_description_1",
+					"heroBonuses":
+					[
+						{
+							"type": "unitStat",
+							"parameters": [ "heroOffenceModifier", "1.0" ]
+						},
+						{
+							"type": "unitStat",
+							"parameters": [ "heroSpellPowerModifier", "1.0" ]
+						},
+						{
+							"type": "unitStat",
+							"parameters": [ "heroDefenceModifier", "1.0" ]
+						},
+						{
+							"type": "unitStat",
+							"parameters": [ "heroIntelligenceModifier", "1.0" ]
 						}
 					]
 				}

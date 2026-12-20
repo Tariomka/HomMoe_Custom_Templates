@@ -187,7 +187,7 @@
 			
 			"addition": "duration",
 
-			"data": {	"stats": 	{	"outDmgMods":	{	"list":	[	{ "t": "shoot_attack", "v": 0.40 } , { "t": "range_attack", "v": 0.40 }	]	}	}, "ignoreShootDmgBuff": true	}
+			"data": {	"stats":	{	"outDmgMods":	{	"list":	[	{ "t": "shoot_attack", "v": 0.40 } , { "t": "range_attack", "v": 0.40 }	]	}, "ignoreShootDmgBuff": true } }
 		},
 
 
@@ -230,7 +230,7 @@
 
 			"data": {
 				"sequenceEffect": "counter_before_attack",
-				"stats": 	{	"numCounters": 1, "outDmgMods":	{	"list":	[	{ "t": "counter_attack", "v": 0.20 }	]	}	}
+				"stats": 	{	"outDmgMods":	{	"list":	[	{ "t": "counter_attack", "v": 0.20 }	]	}	}
 			}
 		},
 		{
@@ -272,7 +272,7 @@
 			
 			"addition": "duration",
 
-			"data": {	"stats": 	{	"defence": -3,	"offence": -3	}	}
+			"data": {	"stats": 	{	"defence": -2,	"offence": -2	}	}
 		},
 		{
 			"id": "magic_shorten_shadow_effect_1",
@@ -289,7 +289,7 @@
 			
 			"addition": "duration",
 
-			"data": {	"stats": 	{	"defence": -3,	"offence": -3	}	},
+			"data": {	"stats": 	{	"defence": -2,	"offence": -2	}	},
 
 			"actions":
 			[
@@ -368,6 +368,7 @@
 			"id": "magic_shorten_shadow_effect_1_bonus",
 
 			"infinite": true,
+			"dontMimic": true,
 
 			"aiValue": 4300,
 			"aiValuePerDuration": 215,
@@ -381,11 +382,14 @@
 			
 			"addition": "data",
 
-			"data": {	"stats": 	{	"defence": -3,	"offence": -3	}	}
+			"data": {	"stats": 	{	"defence": -2,	"offence": -2	}	}
 		},
 
 		{
 			"id": "magic_shorten_shadow_effect_2",
+
+			"infinite": true,
+			"dontMimic": true,
 
 			"aiValue": 5400,
 			"aiValuePerDuration": 270,
@@ -397,9 +401,9 @@
 			"tags": [ "negative", "shortenShadowEffect" ],
 			"isPositive": false,
 			
-			"addition": "combined",
+			"addition": "data",
 
-			"data": {	"stats": 	{	"defence": -6,	"offence": -6	}	}
+			"data": {	"stats": 	{	"defence": -4,	"offence": -4	}	}
 		},
 
 
@@ -1260,7 +1264,7 @@
 		{
 			"id": "day_1_magic_healing_water_effect",
 
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"aiValue": 6500,
 			"aiValuePerDuration": 325,
@@ -1270,7 +1274,7 @@
 			"description_": "healing_water_effect_special_description",
 
 			"tags": [ "positive", "overTime_effect" ],
-			"isPositive": true, "ignoreDurationBuffs": true,
+			"isPositive": true,
 
 			"addition": "none",
 
@@ -1314,7 +1318,7 @@
 		{
 			"id": "day_1_magic_healing_water_effect_special",
 
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"aiValue": 7600,
 			"aiValuePerDuration": 380,
@@ -1324,7 +1328,7 @@
 			"description_": "healing_water_effect_special_1_description",
 
 			"tags": [ "positive", "overTime_effect" ],
-			"isPositive": true, "ignoreDurationBuffs": true,
+			"isPositive": true,
 
 			"addition": "none",
 

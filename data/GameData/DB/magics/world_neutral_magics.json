@@ -211,8 +211,8 @@
 			
 			"bonusDescriptions": [ 
 				{"level": 2, "description": "description_up_effect_mana_cost_0_1"}, 
-				{"level": 3, "description": "neutral_magic_second_sight_description_up_level_bonus_3"}, 
-				{"level": 4, "description": "description_up_effect_daily_count_1"} 
+				{"level": 3, "description": "neutral_magic_second_sight_description_up_level_bonus_2"}, 
+				{"level": 4, "description": "neutral_magic_second_sight_description_up_level_bonus_3"} 
 			],
 			"upEffectDescription": "description_up_effect_no_sp",
 			"usedOnMap": true,
@@ -225,7 +225,7 @@
 			],
 			"upgradeRes": "starDust",
 			"upgradeCost": [ 1, 1, 2 ],
-			"manaCost": [ 17, 13, 13, 13 ],
+			"manaCost": [ 15, 11, 11, 11 ],
 			"worldMagic":
 			{
 				"magicSettings":
@@ -233,25 +233,25 @@
 					{
 						"usageLimit": 1,
 						"mechType": "add_move_points",
-						"parameters": [ "40", "0" ],
+						"parameters": [ "35", "0" ],
 						"castInfoSid": "neutral_magic_second_sight_cast"
 					},
 					{
 						"usageLimit": 1,
 						"mechType": "add_move_points",
-						"parameters": [ "40", "0" ],
+						"parameters": [ "35", "0" ],
 						"castInfoSid": "neutral_magic_second_sight_cast"
 					},
 					{
 						"usageLimit": 1,
 						"mechType": "add_move_points",
-						"parameters": [ "60", "0" ],
+						"parameters": [ "50", "0" ],
 						"castInfoSid": "neutral_magic_second_sight_cast"
 					},
 					{
-						"usageLimit": 2,
+						"usageLimit": 1,
 						"mechType": "add_move_points",
-						"parameters": [ "60", "0" ],
+						"parameters": [ "80", "0" ],
 						"castInfoSid": "neutral_magic_second_sight_cast"
 					}
 				],
@@ -274,7 +274,7 @@
 				"neutral_magic_pocket_dimension_description_1",
 				"neutral_magic_pocket_dimension_description_2" 
 			],
-			"excaptionInTooltip": "description_need_3_level",
+			"excaptionInTooltip": "description_need_5_level",
 			
 			"bonusDescriptions": [ 
 				{"level": 2, "description": "description_up_effect_mana_cost_0_1"}, 
@@ -285,15 +285,15 @@
 
 			"usedOnMap": true,
 			"school_": "neutral",
-			"rank": 2,
+			"rank": 4,
 			"isUniqueMagic": true,
 			"learnCost":
 			[
-				{ "name": "starDust", "cost": 2 }
+				{ "name": "starDust", "cost": 4 }
 			],
 			"upgradeRes": "starDust",
 			"upgradeCost": [ 1, 1, 2 ],
-			"manaCost": [ 14, 10, 10, 10 ],
+			"manaCost": [ 22, 18, 18, 18 ],
 			"worldMagic":
 			{
 				"magicSettings":
@@ -343,7 +343,7 @@
 				"neutral_magic_light_gate_description",
 				"neutral_magic_light_gate_description"
 			],
-			"excaptionInTooltip": "description_need_5_level",
+			"excaptionInTooltip": "description_need_4_level",
 			
 			"bonusDescriptions": [ 
 				{"level": 2, "description": "description_up_effect_mana_cost_0_1"}, 
@@ -353,15 +353,15 @@
 			"upEffectDescription": "description_up_effect_no_sp",
 			"usedOnMap": true,
 			"school_": "neutral",
-			"rank": 4,
+			"rank": 3,
 			"isUniqueMagic": true,
 			"learnCost":
 			[
-				{ "name": "starDust", "cost": 4 }
+				{ "name": "starDust", "cost": 3 }
 			],
 			"upgradeRes": "starDust",
 			"upgradeCost": [ 1, 1, 2 ],
-			"manaCost": [ 28, 20, 20, 20 ],
+			"manaCost": [ 18, 10, 10, 10 ],
 			"worldMagic":
 			{
 				"magicSettings":
@@ -511,13 +511,13 @@
 					{
 						"usageLimit": 1,
 						"mechType": "teleport",
-						"parameters": [ "11", "0" ],
+						"parameters": [ "12", "0" ],
 						"castInfoSid": "neutral_magic_dimension_door_cast"
 					},
 					{
 						"usageLimit": 2,
 						"mechType": "teleport",
-						"parameters": [ "11", "0" ],						
+						"parameters": [ "12", "0" ],						
 						"castInfoSid": "neutral_magic_dimension_door_cast"
 					}
 				],
@@ -540,7 +540,7 @@
 				"neutral_magic_shadow_form_description",
 				"neutral_magic_shadow_form_description_1"
 			],
-			"excaptionInTooltip": "description_need_4_level",
+			"excaptionInTooltip": "description_need_3_level",
 			
 			"bonusDescriptions": [ 
 				{"level": 2, "description": "description_up_effect_mana_cost_0_1"}, 
@@ -551,11 +551,11 @@
 
 			"usedOnMap": true,
 			"school_": "neutral",
-			"rank": 3,
+			"rank": 2,
 			"isUniqueMagic": true,
 			"learnCost":
 			[
-				{ "name": "starDust", "cost": 3 }
+				{ "name": "starDust", "cost": 2 }
 			],
 			"upgradeRes": "starDust",
 			"upgradeCost": [ 1, 1, 2 ],

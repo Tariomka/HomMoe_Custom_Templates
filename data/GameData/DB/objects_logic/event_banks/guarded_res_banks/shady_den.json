@@ -15,11 +15,13 @@
 				{
 					"rollChance": 25,
 					"value": 3000,
+					"aiValue": 9000,
 					"customGuardValue": 2200,
 
 					"guardUnits":
 					[
-						{ "sid": "dragon_hunter", "amount": 4 }
+						{ "sid": "dragon_hunter", "amount": 2 },
+						{ "sid": "dragon_hunter", "amount": 2 }
 					],
 
 					"rewardSet":
@@ -48,11 +50,13 @@
 				{
 					"rollChance": 25,
 					"value": 3000,
+					"aiValue": 9000,
 					"customGuardValue": 2200,
 
 					"guardUnits":
 					[				
-						{ "sid": "dragon_hunter", "amount": 4 }
+						{ "sid": "dragon_hunter", "amount": 2 },
+						{ "sid": "dragon_hunter", "amount": 2 }
 					],
 
 					"rewardSet":
@@ -81,11 +85,13 @@
 				{
 					"rollChance": 25,
 					"value": 3000,
+					"aiValue": 9000,
 					"customGuardValue": 2200,
 
 					"guardUnits":
 					[						
-						{ "sid": "dragon_hunter", "amount": 4 }
+						{ "sid": "dragon_hunter", "amount": 2 },
+						{ "sid": "dragon_hunter", "amount": 2 }
 					],
 
 					"rewardSet":
@@ -114,11 +120,13 @@
 				{
 					"rollChance": 25,
 					"value": 3000,
+					"aiValue": 9000,
 					"customGuardValue": 2200,
 
 					"guardUnits":
 					[						
-						{ "sid": "dragon_hunter", "amount": 4 }
+						{ "sid": "dragon_hunter", "amount": 2 },
+						{ "sid": "dragon_hunter", "amount": 2 }
 					],
 
 					"rewardSet":

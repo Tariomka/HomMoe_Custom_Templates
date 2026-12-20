@@ -8,11 +8,11 @@
 		[
 			{ 	"weight": 10000,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 50 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 50 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 0,
-				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats", "basic_content_list_pickup_pandora_box_magic_school", "basic_content_list_pickup_pandora_box_magic_tier" ]
+				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats" ]
 			},
 			{ 	"weight": 10000,
 				"includeLists":		[ "template_pool_shamrock_guarded_start_zone_pandora_box" ]
@@ -101,6 +101,12 @@
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ]
 			},
 			{ 	"weight": 0,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ]
+			},
+			{ 	"weight": 2500,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ]
+			},
+			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ]
 			}
 		],
@@ -116,11 +122,11 @@
 		[
 			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 0,
-				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats", "basic_content_list_pickup_pandora_box_magic_school", "basic_content_list_pickup_pandora_box_magic_tier" ]
+				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats" ]
 			},
 			{ 	"weight": 0,
 				"includeLists":		[ "basic_content_list_pickup_pandora_box" ]
@@ -206,6 +212,12 @@
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ]
 			},
 			{ 	"weight": 0,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ]
+			},
+			{ 	"weight": 2500,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ]
+			},
+			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ]
 			}
 		],
@@ -223,11 +235,11 @@
 		[
 			{ 	"weight": 15000,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 50 }, { "sid" : "random_item_epic", "weight": 25 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 50 }, { "sid" : "random_item_epic", "weight": 25 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 0,
-				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats", "basic_content_list_pickup_pandora_box_magic_school", "basic_content_list_pickup_pandora_box_magic_tier" ]
+				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats" ]
 			},
 			{ 	"weight": 20000,
 				"includeLists":		[ "template_pool_shamrock_guarded_side_zone_pandora_box" ]
@@ -319,6 +331,12 @@
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ]
 			},
 			{ 	"weight": 0,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ]
+			},
+			{ 	"weight": 2500,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ]
+			},
+			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ]
 			}
 		],
@@ -334,11 +352,11 @@
 		[
 			{ 	"weight": 500,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 0,
-				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats", "basic_content_list_pickup_pandora_box_magic_school", "basic_content_list_pickup_pandora_box_magic_tier" ]
+				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats" ]
 			},
 			{ 	"weight": 0,
 				"includeLists":		[ "basic_content_list_pickup_pandora_box" ]
@@ -424,6 +442,12 @@
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ]
 			},
 			{ 	"weight": 0,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ]
+			},
+			{ 	"weight": 2500,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ]
+			},
+			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ]
 			}
 		],
@@ -441,11 +465,11 @@
 		[
 			{ 	"weight": 15000,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 50 }, { "sid" : "random_item_epic", "weight": 25 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 50 }, { "sid" : "random_item_epic", "weight": 25 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 0,
-				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats", "basic_content_list_pickup_pandora_box_magic_school", "basic_content_list_pickup_pandora_box_magic_tier" ]
+				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats" ]
 			},
 			{ 	"weight": 15000,
 				"includeLists":		[ "template_pool_shamrock_guarded_second_spawn_pandora_box" ]
@@ -534,6 +558,12 @@
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ]
 			},
 			{ 	"weight": 0,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ]
+			},
+			{ 	"weight": 2500,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ]
+			},
+			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ]
 			}
 		],
@@ -549,11 +579,11 @@
 		[
 			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 0,
-				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats", "basic_content_list_pickup_pandora_box_magic_school", "basic_content_list_pickup_pandora_box_magic_tier" ]
+				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats" ]
 			},
 			{ 	"weight": 0,
 				"includeLists":		[ "basic_content_list_pickup_pandora_box" ]
@@ -639,6 +669,12 @@
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ]
 			},
 			{ 	"weight": 0,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ]
+			},
+			{ 	"weight": 2500,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ]
+			},
+			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ]
 			}
 		],
@@ -656,11 +692,11 @@
 		[
 			{ 	"weight": 40000,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 25 }, { "sid" : "random_item_rare", "weight": 25 }, { "sid" : "random_item_epic", "weight": 50 }, { "sid" : "random_item_legendary", "weight": 25 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 25 }, { "sid" : "random_item_rare", "weight": 25 }, { "sid" : "random_item_epic", "weight": 50 }, { "sid" : "random_item_legendary", "weight": 25 }, { "sid" : "random_item_mythical", "weight": 3 } ]
 			},
 
 			{ 	"weight": 0,
-				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats", "basic_content_list_pickup_pandora_box_magic_school", "basic_content_list_pickup_pandora_box_magic_tier" ]
+				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats" ]
 			},
 			{ 	"weight": 60000,
 				"includeLists":		[ "template_pool_shamrock_guarded_center_zone_pandora_box" ]
@@ -713,7 +749,7 @@
 			{ 	"weight": 5000,
 				"includeLists": 	[ "basic_content_list_building_uncommon_interact" ]
 			},
-			{ 	"weight": 2500,
+			{ 	"weight": 5000,
 				"includeLists": 	[ "basic_content_list_building_epic_interact" ],
 				"content": 			[ { "sid" : "tree_of_abundance", "weight": 25 } ]
 			},
@@ -746,8 +782,14 @@
 			{ 	"weight": 10000,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2" ]
 			},
-			{ 	"weight": 5000,
+			{ 	"weight": 2500,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ]
+			},
+			{ 	"weight": 2500,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ]
+			},
+			{ 	"weight": 2500,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ]
 			},
 			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ]
@@ -765,11 +807,11 @@
 		[
 			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 50 }, { "sid" : "random_item_rare", "weight": 50 }, { "sid" : "random_item_epic", "weight": 25 }, { "sid" : "random_item_legendary", "weight": 25 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 50 }, { "sid" : "random_item_rare", "weight": 50 }, { "sid" : "random_item_epic", "weight": 25 }, { "sid" : "random_item_legendary", "weight": 25 }, { "sid" : "random_item_mythical", "weight": 3 } ]
 			},
 
 			{ 	"weight": 0,
-				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats", "basic_content_list_pickup_pandora_box_magic_school", "basic_content_list_pickup_pandora_box_magic_tier" ]
+				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats" ]
 			},
 			{ 	"weight": 0,
 				"includeLists":		[ "basic_content_list_pickup_pandora_box" ]
@@ -851,8 +893,14 @@
 			{ 	"weight": 5000,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2" ]
 			},
-			{ 	"weight": 5000,
+			{ 	"weight": 2500,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ]
+			},
+			{ 	"weight": 2500,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ]
+			},
+			{ 	"weight": 2500,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ]
 			},
 			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ]
@@ -872,11 +920,11 @@
 		[
 			{ 	"weight": 60000,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 0 }, { "sid" : "random_item_rare", "weight": 25 }, { "sid" : "random_item_epic", "weight": 50 }, { "sid" : "random_item_legendary", "weight": 200 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 0 }, { "sid" : "random_item_rare", "weight": 25 }, { "sid" : "random_item_epic", "weight": 50 }, { "sid" : "random_item_legendary", "weight": 200 }, { "sid" : "random_item_mythical", "weight": 6 } ]
 			},
 
 			{ 	"weight": 0,
-				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats", "basic_content_list_pickup_pandora_box_magic_school", "basic_content_list_pickup_pandora_box_magic_tier" ]
+				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats" ]
 			},
 			{ 	"weight": 40000,
 				"includeLists":		[ "template_pool_shamrock_guarded_treasure_pandora_box" ]
@@ -961,8 +1009,14 @@
 			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2" ]
 			},
-			{ 	"weight": 10000,
+			{ 	"weight": 5000,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ]
+			},
+			{ 	"weight": 5000,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ]
+			},
+			{ 	"weight": 5000,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ]
 			},
 			{ 	"weight": 15000,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ]
@@ -980,11 +1034,11 @@
 		[
 			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 50 }, { "sid" : "random_item_epic", "weight": 25 }, { "sid" : "random_item_legendary", "weight": 25 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 50 }, { "sid" : "random_item_epic", "weight": 25 }, { "sid" : "random_item_legendary", "weight": 25 }, { "sid" : "random_item_mythical", "weight": 4 } ]
 			},
 
 			{ 	"weight": 0,
-				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats", "basic_content_list_pickup_pandora_box_magic_school", "basic_content_list_pickup_pandora_box_magic_tier" ]
+				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats" ]
 			},
 			{ 	"weight": 0,
 				"includeLists":		[ "basic_content_list_pickup_pandora_box" ]
@@ -1066,8 +1120,14 @@
 			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2" ]
 			},
-			{ 	"weight": 5000,
+			{ 	"weight": 2500,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ]
+			},
+			{ 	"weight": 2500,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ]
+			},
+			{ 	"weight": 2500,
+				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ]
 			},
 			{ 	"weight": 5000,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ]

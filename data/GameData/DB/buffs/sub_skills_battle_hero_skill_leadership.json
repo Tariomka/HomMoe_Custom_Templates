@@ -54,7 +54,7 @@
 
 			"tags": [  ],
 
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 			
 			"addition": "combined",
 

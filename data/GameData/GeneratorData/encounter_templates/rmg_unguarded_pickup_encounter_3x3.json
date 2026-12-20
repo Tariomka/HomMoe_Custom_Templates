@@ -1,7 +1,7 @@
 {
     "name": "rmg_unguarded_pickup_encounter_3x3",
     "encounterType": 4,
-    "relativeFrequency": 1.0,
+    "relativeFrequency": 6.0,
     "allowMirrorX": true,
     "allowMirrorY": false,
     "width": 3,

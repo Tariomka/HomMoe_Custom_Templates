@@ -27,6 +27,63 @@
 		},
 
 		{
+			"id": "esquire_buff_1",
+
+			"aiValue": 4060,
+			"aiValuePerDuration": 406,
+			
+			"icon": "magic_optical_illusion_icon",
+			"name_": "esquire_ability_1_name",
+			"description_": "magic_optical_illusion_effect_description",
+
+			"tags": [ "positive" ],
+			"isPositive": true,
+
+			"addition": "duration",
+
+			"data": {
+				"stats":
+				{
+					"inDmgMods":
+					{
+						"list":
+						[
+							{ "t": "shoot_attack", "v": -0.30 }
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "esquire_buff_2",
+
+			"aiValue": 5560,
+			"aiValuePerDuration": 556,
+			
+			"icon": "magic_optical_illusion_icon",
+			"name_": "esquire_ability_1_name",
+			"description_": "esquire_buff_1_description",
+
+			"tags": [ "positive" ],
+			"isPositive": true,
+
+			"addition": "duration",
+
+			"data": {
+				"stats":
+				{
+					"inDmgMods":
+					{
+						"list":
+						[
+							{ "t": "shoot_attack", "v": 0.40 }
+						]
+					}
+				}
+			}
+		},
+
+		{
 			"id": "crossbowman_buff_1",
 
 			"aiValue": 4060,
@@ -88,7 +145,7 @@
 			"aiValue": 5560,
 			"aiValuePerDuration": 556,
 			
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"icon": "crossbowman_debuff_icon",
 			"name_": "crossbowman_ability_2_name",
@@ -398,6 +455,26 @@
 
 			"icon": "magic_carapace_effect_icon",
 			"name_": "angel_ability_4_name",
+			"description_": "magic_carapace_effect_description",
+
+			"tags": [ "positive", "bubble" ],
+			"isPositive": true,
+			
+			"addition": "duration"
+		},
+
+		{
+			"id": "fraction_law_human_32_hero_bonus_carapace_effect",
+
+			"infinite": true, "dontMimic": true,
+
+			"aiValue": 9400,
+			"aiValuePerDuration": 470,
+			
+			"vfxList": ["magic/Prefabs_vfx/magic_carapace_unit"],
+
+			"icon": "magic_carapace_effect_icon",
+			"name_": "fraction_law_human_32_name_new",
 			"description_": "magic_carapace_effect_description",
 
 			"tags": [ "positive", "bubble" ],

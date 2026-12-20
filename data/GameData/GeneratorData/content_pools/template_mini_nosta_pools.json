@@ -8,7 +8,7 @@
     [
 { 	"weight": 12500,
 		"includeLists": 	[ "content_list_pickup_random_items" ],
-		"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 30 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+		"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 30 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 	},
 	{ 	"weight": 7500,
 		"includeLists": 	[ "content_list_pickup_scroll_box" ]
@@ -83,7 +83,7 @@
     [
 		{ 	"weight": 2500,
 		"includeLists": 	[ "content_list_pickup_random_items" ],
-		"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+		"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 	},
 
 	{ 	"weight": 1000,
@@ -116,7 +116,7 @@
 		[
 			{ 	"weight": 40000,
 			"includeLists": 	[ "content_list_pickup_random_items" ],
-			"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 } ]
+			"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 }, { "sid" : "random_item_mythical", "weight": 6 } ]
 		},
 
 		{ 	"weight": 30000,
@@ -236,7 +236,7 @@
 
 			{ 	"weight": 70000,
 				"includeLists": 	[ "content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 0 }, { "sid" : "random_item_rare", "weight": 40 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 60 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 0 }, { "sid" : "random_item_rare", "weight": 40 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 60 }, { "sid" : "random_item_mythical", "weight": 3 } ]
 			},
 
 			{ 	"weight": 40000,

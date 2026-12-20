@@ -196,7 +196,7 @@
 			
 			"addition": "duration",
 
-			"data": {	"stats": 	{	"inDmgMods":	{	"list":	[	{ "t": "shoot_attack", "v": -0.60 }	]	}	}	}
+			"data": {	"stats": 	{	"inDmgMods":	{	"list":	[	{ "t": "shoot_attack", "v": -0.45 }	]	}	}	}
 		},
 		{
 			"id": "magic_optical_illusion_effect_2",
@@ -213,7 +213,7 @@
 			
 			"addition": "duration",
 
-			"data": {	"stats": 	{	"inDmgMods":	{	"list":	[	{ "t": "shoot_attack", "v": -0.60 },	{ "t": "range_attack", "v": -0.60 }	]	}	}	}
+			"data": {	"stats": 	{	"inDmgMods":	{	"list":	[	{ "t": "shoot_attack", "v": -0.45 },	{ "t": "range_attack", "v": -0.45 }	]	}	}	}
 		},
 
 
@@ -486,8 +486,8 @@
 		{
 			"id": "magic_decimate_effect",
 
-			"aiValue": 9400,
-			"aiValuePerDuration": 470,
+			"aiValue": 0,
+			"aiValuePerDuration": 0,
 		
 			"icon": "magic_decimate_effect_icon",
 			"name_": "space_11_magic_decimate_name",
@@ -506,8 +506,8 @@
 		{
 			"id": "magic_decimate_effect_special",
 
-			"aiValue": 11400,
-			"aiValuePerDuration": 570,
+			"aiValue": 0,
+			"aiValuePerDuration": 0,
 	
 			"icon": "magic_decimate_effect_icon",
 			"name_": "space_11_magic_decimate_name",
@@ -536,7 +536,7 @@
 			"name_": "space_15_magic_trap_snare_name",
 			"description_": "magic_trap_snare_effect_description",
 
-			"maxDuration": 2,	"ignoreDurationBuffs": true,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"tags": [ "negative", "sleep_effect" ],
 			"isPositive": false,
@@ -577,7 +577,7 @@
 			"actions":
 			[
 				{
-					"trigger": "start_round",
+					"trigger": "end_round",
 
 					"damageDealer": 
 					{
@@ -632,7 +632,7 @@
 			"actions":
 			[
 				{
-					"trigger": "start_round",
+					"trigger": "end_round",
 
 					"damageDealer": 
 					{
@@ -687,7 +687,7 @@
 			"actions":
 			[
 				{
-					"trigger": "start_round",
+					"trigger": "end_round",
 
 					"damageDealer": 
 					{

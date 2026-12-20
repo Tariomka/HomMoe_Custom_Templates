@@ -80,6 +80,8 @@
 		{
 			"id": "jaw_buff_1",
 
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
 			"aiValue": 7060,
 			"aiValuePerDuration": 706,
 			
@@ -101,6 +103,8 @@
 		},
 		{
 			"id": "jaw_buff_2",
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"aiValue": 7060,
 			"aiValuePerDuration": 706,
@@ -124,6 +128,8 @@
 		{
 			"id": "jaw_buff_3",
 
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
 			"aiValue": 5560,
 			"aiValuePerDuration": 556,
 			
@@ -144,7 +150,81 @@
 			}
 		},
 		{
+			"id": "jaw_buff_1_mass",
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"aiValue": 7060,
+			"aiValuePerDuration": 706,
+			
+			"icon": "jaw_buff_1_icon",
+			"name_": "jaw_ability_1_name",
+			"description_": "jaw_buff_1_description",
+
+			"tags": [ "positive" ],
+			"isPositive": true,
+
+			"addition": "duration",
+
+			"data": {
+				"stats":
+				{
+					"outAllDmgMod": 0.10
+				}
+			}
+		},
+		{
+			"id": "jaw_buff_2_mass",
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"aiValue": 7060,
+			"aiValuePerDuration": 706,
+			
+			"icon": "jaw_buff_2_icon",
+			"name_": "jaw_ability_2_name",
+			"description_": "jaw_buff_2_description",
+
+			"tags": [ "positive" ],
+			"isPositive": true,
+
+			"addition": "duration",
+
+			"data": {
+				"stats":
+				{
+					"inAllDmgMod": -0.10
+				}
+			}
+		},
+		{
+			"id": "jaw_buff_3_mass",
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"aiValue": 5560,
+			"aiValuePerDuration": 556,
+			
+			"icon": "jaw_buff_3_icon",
+			"name_": "jaw_ability_3_name",
+			"description_": "jaw_buff_3_description",
+
+			"tags": [ "positive", "movementPositive" ],
+			"isPositive": true,
+
+			"addition": "duration",
+
+			"data": {
+				"stats":
+				{
+					"speed": 1
+				}
+			}
+		},
+		{
 			"id": "jaw_buff_1_upg",
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"aiValue": 8560,
 			"aiValuePerDuration": 856,
@@ -168,6 +248,8 @@
 		{
 			"id": "jaw_buff_2_upg",
 
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
 			"aiValue": 8560,
 			"aiValuePerDuration": 856,
 			
@@ -190,6 +272,8 @@
 		{
 			"id": "jaw_buff_3_upg",
 
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
 			"aiValue": 7060,
 			"aiValuePerDuration": 706,
 			
@@ -211,6 +295,8 @@
 		},
 		{
 			"id": "godslayer_buff_1",
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"aiValue": 5560,
 			"aiValuePerDuration": 556,
@@ -253,7 +339,7 @@
 		{
 			"id": "godslayer_buff_3",
 
-			"maxDuration": 2,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"aiValue": 8560,
 			"aiValuePerDuration": 856,
@@ -416,7 +502,7 @@
 		{
 			"id": "hive_queen_buff_null",
 
-			"maxDuration": 2,	"canDispel": false, 
+			"maxDuration": 2, "ignoreDurationBuffs": true, "canDispel": false, "dontMimic": true, "keepOnDeath": false,
 			
 			"icon": "hive_queen_buff_null_icon",
 			"name_": "conditional_passive_unique_units_count_1_name",
@@ -469,7 +555,7 @@
 			"tags": [ "positive" ],
 			"isPositive": true,
 
-			"infinite": true, "hidden": false, "canDispel": false, "dontMimic": true, "ignoreDurationBuffs": true,
+			"infinite": true, "hidden": false, "canDispel": false, "dontMimic": true, "ignoreDurationBuffs": true, "keepOnDeath": true,
 
 			"addition": "duration",
 
@@ -486,7 +572,7 @@
 			"tags": [ "positive" ],
 			"isPositive": true,
 
-			"infinite": true, "hidden": false, "canDispel": false, "dontMimic": true, "ignoreDurationBuffs": true,
+			"infinite": true, "hidden": false, "canDispel": false, "dontMimic": true, "ignoreDurationBuffs": true, "keepOnDeath": true,
 
 			"addition": "duration",
 
@@ -499,7 +585,7 @@
 			"vfxList": [ "effects/status/double_all_hits_unit" ],
 
 			"icon": "fraction_law_demon_19_unit_bonus_icon",
-			"name_": "fraction_law_demon_19_name",
+			"name_": "fraction_law_demon_30_name",
 			"description_": "fraction_law_demon_19_unit_bonus_description",
 
 			"tags": [ "positive" ],
@@ -516,21 +602,59 @@
 
 		{
 			"id": "fraction_law_demon_30_unit_bonus",
+
+			"maxDuration": 1,
 			
 			"vfxList": [ "effects/status/taunt_hex" ],
 
 			"icon": "fraction_law_demon_30_unit_bonus_icon",
-			"name_": "fraction_law_demon_30_name",
+			"name_": "fraction_law_demon_19_name",
 			"description_": "fraction_law_demon_30_unit_bonus_description",
 
 			"tags": [ "positive" ],
 			"isPositive": true,
 
-			"infinite": true, "hidden": false, "canDispel": false, "dontMimic": true, "ignoreDurationBuffs": true,
+			"infinite": false, "hidden": false, "canDispel": false, "dontMimic": true, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
 			"data": {	"stats": 	{	"tauntRadius": 1	}	}
+		},
+
+
+
+		{
+			"id": "demon_warrior_larva_unit_bonus",
+			
+			"icon": "fraction_law_demon_6_unit_bonus_icon",
+			"name_": "fraction_law_demon_6_name",
+			"description_": "fraction_law_demon_6_unit_bonus_description",
+
+			"tags": [ "positive" ],
+			"isPositive": true,
+
+			"infinite": true, "hidden": true, "canDispel": false, "dontMimic": true, "ignoreDurationBuffs": true, "keepOnDeath": true,
+
+			"addition": "duration",
+
+			"data": {	"stats": 	{	"damagePerc": 0.5	}	}
+		},
+
+		{
+			"id": "demon_mage_larva_unit_bonus",
+			
+			"icon": "fraction_law_demon_6_unit_bonus_icon",
+			"name_": "fraction_law_demon_6_name",
+			"description_": "fraction_law_demon_6_unit_bonus_description",
+
+			"tags": [ "positive" ],
+			"isPositive": true,
+
+			"infinite": true, "hidden": true, "canDispel": false, "dontMimic": true, "ignoreDurationBuffs": true, "keepOnDeath": true,
+
+			"addition": "duration",
+
+			"data": {	"stats": 	{	"outDmgMods":	{	"list":	[	{ "t": "lava_larva_explosion_hero", "v": 0.5 }	]	}	}	}
 		}
 	]
 }

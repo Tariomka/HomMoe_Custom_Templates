@@ -1,7 +1,7 @@
 {
     "name": "rmg_2building_1_1_pickups_encounter_4x4_2",
     "encounterType": 0,
-    "relativeFrequency": 6.0,
+    "relativeFrequency": 11.0,
     "allowMirrorX": true,
     "allowMirrorY": false,
     "width": 4,
@@ -45,7 +45,7 @@
                 "x": 2,
                 "y": 2
             },
-            "isOptional": false,
+            "isOptional": true,
             "canBeHole": false
         }
     ],

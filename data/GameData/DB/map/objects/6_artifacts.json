@@ -926,6 +926,40 @@
 				2, 2, 2
 			]
 		},
+		{
+			"id": "living_arrows_elven_blade_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/living_arrows_elven_blade_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "living_arrows_ripe_apple_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/living_arrows_ripe_apple_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
 
 
 
@@ -1652,6 +1686,23 @@
 				2, 2, 2
 			]
 		},
+		{
+			"id": "ambassadors_word_ambassadors_robe_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/ambassadors_word_ambassadors_robe_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
 
 
 		
@@ -1662,6 +1713,24 @@
 			"tag": "Artifact",
 			"isInteractable": true,
 			"prefs": [ "artifact/orb_of_inhibition_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+
+		{
+			"id": "orb_of_poisons_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/orb_of_venom" ],
 			"selectionUiPrefabID":"1x1",
 
 			"pivotX": 1, "pivotZ": 1,
@@ -1963,23 +2032,6 @@
 			]
 		},
 
-		{
-			"id": "two_faced_mask_artifact",
-			"tag": "Artifact",
-			"isInteractable": true,
-			"prefs": [ "artifact/two_faced_mask_artifact" ],
-			"selectionUiPrefabID":"1x1",
-
-			"pivotX": 1, "pivotZ": 1,
-			"sizeX": 3, "sizeZ": 3,
-			"offsetX": 0, "offsetZ": 0,
-			"nodes": 
-			[
-				2, 2, 2,
-				2, 1, 2,
-				2, 2, 2
-			]
-		},
 
 		{
 			"id": "ancient_idol_artifact",
@@ -2683,11 +2735,14 @@
 			]
 		},
 
+
+
+
 		{
-			"id": "demonic_heart_artifact",
+			"id": "infantryman_sword_artifact",
 			"tag": "Artifact",
 			"isInteractable": true,
-			"prefs": [ "artifact/demonic_heart_artifact" ],
+			"prefs": [ "artifact/infantryman_sword_artifact" ],
 			"selectionUiPrefabID":"1x1",
 
 			"pivotX": 1, "pivotZ": 1,
@@ -2700,6 +2755,198 @@
 				2, 2, 2
 			]
 		},
+		{
+			"id": "alchemist_ring_hat_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/alchemist_ring_hat_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "kergar_buckle_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/kergar_buckle_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+
+		{
+			"id": "ward_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/warding_ring_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "battle_mage_belt_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/battle_mage_belt_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "greater_genie_bracers_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/greater_genie_bracers_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+
+		{
+			"id": "satchel_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/knapsack_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "ritual_shield_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/ritual_shield_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "boots_of_dreams_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/boots_of_dreams_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+
+		{
+			"id": "leather_armor_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/leather_armor_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "enchanted_jackboots_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/enchanted_jackboots_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "archmage_hood_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/archmage_hood_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+
+
 
 
 
@@ -2742,6 +2989,245 @@
 			"tag": "Artifact",
 			"isInteractable": true,
 			"prefs": [ "artifact/book_artifact_grey" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+
+		{
+			"id": "demonic_heart_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/demonic_heart_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "two_faced_mask_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/two_faced_mask_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "sky_tome_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/sky_tome_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "ring_of_power_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/ring_of_power_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "blade_of_divinity_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/blade_of_divinity_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "shield_of_divinity_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/shield_of_divinity_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "armor_of_divinity_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/armor_of_divinity_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "boots_of_divinity_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/boots_of_divinity_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "cloak_of_invisibility_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/cloak_of_invisibility_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "scrolls_of_secret_magic_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/scrolls_of_secret_magic_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "illusionist_ring_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/illusionist_ring_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "artifact_from_another_world_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/artifact_from_another_world_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "ancient_blood_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/ancient_blood_artifact" ],
+			"selectionUiPrefabID":"1x1",
+
+			"pivotX": 1, "pivotZ": 1,
+			"sizeX": 3, "sizeZ": 3,
+			"offsetX": 0, "offsetZ": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			]
+		},
+		{
+			"id": "holy_sigil_of_beelzebub_artifact",
+			"tag": "Artifact",
+			"isInteractable": true,
+			"prefs": [ "artifact/holy_sigil_of_beelzebub_artifact" ],
 			"selectionUiPrefabID":"1x1",
 
 			"pivotX": 1, "pivotZ": 1,

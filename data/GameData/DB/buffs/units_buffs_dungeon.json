@@ -7,7 +7,7 @@
 			"aiValue": 7060,
 			"aiValuePerDuration": 706,
 			
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"icon": "trogl_debuff_icon",
 			"name_": "trogl_passive_1_name",
@@ -18,7 +18,7 @@
 			"tags": [ "negative", "buff_effect_poison" ],
 			"isPositive": false,
 
-			"addition": "data",
+			"addition": "duration",
 
 			"data": {
 				"stats":
@@ -45,7 +45,7 @@
 			"tags": [ "negative", "shacklesEffect" ],
 			"isPositive": false,
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "data",
 
@@ -66,13 +66,14 @@
 			"aiValue": 7060,
 			"aiValuePerDuration": 706,
 			
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"icon": "assassin_buff_icon",
 			"name_": "assassin_ability_3_name",
 			"description_": "assassin_buff_description",
+			"vfxList": [ "effects/status/buff_detarget_unit" ],
 
-			"hidden": true, "canDispel": false, "dontMimic": true,
+			"hidden": false, "canDispel": true, "dontMimic": true,
 
 			"tags": [ "positive" ],
 			"isPositive": true,
@@ -80,6 +81,54 @@
 			"addition": "duration",
 
 			"data": {	"stats": 	{	"untargetable": true	}	}
+		},
+
+		{
+			"id": "assassin_buff_start",
+
+			"aiValue": 7060,
+			"aiValuePerDuration": 706,
+			
+			"maxDuration": 2, "ignoreDurationBuffs": true,
+
+			"icon": "assassin_buff_icon",
+			"name_": "assassin_passive_4_name",
+			"description_": "assassin_buff_description",
+			"vfxList": [ "effects/status/buff_detarget_unit" ],
+
+			"hidden": false, "canDispel": true, "dontMimic": true,
+
+			"tags": [ "positive", "assassin_buff_start" ],
+			"isPositive": true,
+
+			"addition": "duration",
+
+			"data": {	"stats": 	{	"untargetable": true	}	},
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn", "triggerConditions":  [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none",
+						
+						"targetMechanics" : 
+						[ 
+							{ "mech": "dispel", "values":  [ "assassin_buff_start" ] }
+						]
+					}
+				}
+			]
 		},
 
 		{
@@ -151,6 +200,30 @@
 
 			"data": {
 				"sequenceEffect": "return_to_start_after_attack"
+			}
+		},
+
+		{
+			"id": "blade_dancer_buff",
+
+			"aiValue": 14060,
+			"aiValuePerDuration": 1406,
+			
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"icon": "assassin_buff_icon",
+			"name_": "blade_dancer_ability_2_name",
+			"description_": "blade_dancer_ability_2_description",
+
+			"hidden": false, "canDispel": true, "dontMimic": true,
+
+			"tags": [ "positive" ],
+			"isPositive": true,
+			
+			"addition": "duration",
+
+			"data": {
+				"sequenceEffect": "add_attack_after_counter"
 			}
 		},
 
@@ -254,6 +327,8 @@
 
 			"aiValue": 7060,
 			"aiValuePerDuration": 706,
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 			
 			"icon": "minos_buff_icon",
 			"name_": "minos_ability_2_name",
@@ -278,7 +353,7 @@
 			"aiValue": 5560,
 			"aiValuePerDuration": 556,
 			
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"icon": "minos_selfbuff_icon",
 			"name_": "minos_passive_2_name",
@@ -314,7 +389,7 @@
 
 			"addition": "duration",
 
-			"maxDuration": 1,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"data": {
 				"stats":
@@ -327,12 +402,35 @@
 		},
 
 		{
+			"id": "minos_debuff",
+
+			"aiValue": 4060,
+			"aiValuePerDuration": 406,
+			
+			"icon": "minos_debuff_icon",
+			"name_": "minos_ability_4_name",
+			"description_": "minos_debuff_description",
+
+			"tags": [ "negative", "movementNegative" ],
+			"isPositive": false,
+
+			"addition": "duration",
+
+			"data": {
+				"stats":
+				{
+					"speed": -1
+				}
+			}
+		},
+
+		{
 			"id": "medusa_debuff",
 
 			"aiValue": 5560,
 			"aiValuePerDuration": 556,
 			
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"icon": "medusa_debuff_icon",
 			"name_": "medusa_passive_1_name",
@@ -340,6 +438,8 @@
 
 			"tags": [ "negative", "movementNegative" ],
 			"isPositive": false,
+
+			"addition": "duration",
 
 			"data":
 			{
@@ -352,6 +452,8 @@
 		{
 			"id": "medusa_stone",
 
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
 			"aiValue": 8560,
 			"aiValuePerDuration": 856,
 			
@@ -361,7 +463,7 @@
 			"name_": "medusa_ability_3_name",
 			"description_": "medusa_stone_description",
 
-			"tags": [ "negative", "movementNegative" ],
+			"tags": [ "negative" ],
 			"isPositive": false,
 
 			"data":
@@ -389,7 +491,7 @@
 			"aiValue": 5560,
 			"aiValuePerDuration": 556,
 			
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"icon": "hydra_debuff_icon",
 			"name_": "hydra_passive_1_name",
@@ -466,13 +568,13 @@
 			"aiValue": 10060,
 			"aiValuePerDuration": 1006,
 			
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"icon": "black_dragon_buff_icon",
 			"name_": "black_dragon_ability_2_name",
 			"description_": "black_dragon_buff_description",
 
-			"vfxList": [ "effects/status/buff_fire_shield_hex" ],
+			"vfxList": [ "effects/status/buff_fire_shield_dragon_hex" ],
 
 			"tags": [ "positive" ],
 			"isPositive": true,

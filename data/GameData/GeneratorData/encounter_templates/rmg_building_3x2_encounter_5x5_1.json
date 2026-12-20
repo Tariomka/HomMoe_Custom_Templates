@@ -1,7 +1,7 @@
 {
     "name": "rmg_building_3x2_encounter_5x5_1",
     "encounterType": 0,
-    "relativeFrequency": 16.0,
+    "relativeFrequency": 92.0,
     "allowMirrorX": true,
     "allowMirrorY": false,
     "width": 5,

@@ -12,15 +12,15 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
 			"data": {
 				"stats":
 				{
-					"damageMin": 6,
-					"damageMax": 6
+					"damageMin": 8,
+					"damageMax": 8
 				}
 			}
 		},
@@ -36,15 +36,15 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
 			"data": {
 				"stats":
 				{
-					"damageMin": 8,
-					"damageMax": 8
+					"damageMin": 10,
+					"damageMax": 10
 				}
 			}
 		},
@@ -60,15 +60,15 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
 			"data": {
 				"stats":
 				{
-					"damageMin": 10,
-					"damageMax": 10
+					"damageMin": 12,
+					"damageMax": 12
 				}
 			}
 		},
@@ -84,15 +84,15 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
 			"data": {
 				"stats":
 				{
-					"damageMin": 12,
-					"damageMax": 12
+					"damageMin": 14,
+					"damageMax": 14
 				}
 			},
 
@@ -110,15 +110,15 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
 			"data": {
 				"stats":
 				{
-					"damageMin": 14,
-					"damageMax": 14
+					"damageMin": 16,
+					"damageMax": 16
 				}
 			},
 
@@ -136,7 +136,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -154,7 +154,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -184,6 +184,105 @@
 		},
 
 		{
+			"id": "sub_skill_summoner_7_unit_bonus",
+
+			"infinite": true, "hidden": true, "canDispel": false, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": true,
+
+			"icon": "subskill_summoner_1_unit_bonus_icon",
+			"name_": "subskill_summoner_1_unit_bonus_name",
+			"description_": "subskill_summoner_1_unit_bonus_description",
+
+			"tags": [ "positive" ],
+			"isPositive": true,
+			
+			"addition": "duration",
+
+			"actions":
+			[
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"damageTarget_": "none",
+						"statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":   
+						{
+							"targetTags": [ "unit" ],
+							"castTarget_": "self",
+							"targetCondition_": "alive"
+						},
+
+						"affectTargetParams":   
+						{
+							"targetTags": [ "unit" ],
+							"castTarget_": "self",
+							"targetCondition_": "alive"
+						},
+
+						"targetMechanics":
+						[
+							{ "mech": "change_mana", "values": [ "add", "ally", "3", "0", "0", "true" ] }
+						]
+					}
+				},
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance_both",
+							"values": [ "self", "enemy" ]
+						}
+					],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"damageTarget_": "none",
+						"statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":   
+						{
+							"targetTags": [ "unit" ],
+							"castTarget_": "self",
+							"targetCondition_": "alive"
+						},
+
+						"affectTargetParams":   
+						{
+							"targetTags": [ "unit" ],
+							"castTarget_": "self",
+							"targetCondition_": "alive"
+						},
+
+						"targetMechanics":
+						[
+							{ "mech": "change_mana", "values": [ "add", "ally", "3", "0", "0", "true" ] }
+						]
+					}
+				}
+			]
+		},
+
+		{
 			"id": "sub_skill_assault_6_unit_bonus",
 
 			"infinite": true, "hidden": true, "canDispel": false, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": true,
@@ -194,11 +293,11 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
-			"mimicStats": [ { "fromType": "flat", "toType": "flat", "from": "moral", "to": "offence", "stackCountInt": 1, "bonusInt": 2, "checkPositivity": true, "positivity": true } ]
+			"mimicStats": [ { "fromType": "flat", "toType": "flat", "from": "moral", "to": "offence", "stackCountInt": 1, "bonusInt": 1, "checkPositivity": true, "positivity": true } ]
 		},
 
 		{
@@ -212,11 +311,11 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
-			"mimicStats": [ { "fromType": "flat", "toType": "flat", "from": "luck", "to": "defence", "stackCountInt": 1, "bonusInt": 2, "checkPositivity": true, "positivity": true } ]
+			"mimicStats": [ { "fromType": "flat", "toType": "flat", "from": "luck", "to": "defence", "stackCountInt": 1, "bonusInt": 1, "checkPositivity": true, "positivity": true } ]
 		},
 
 
@@ -233,7 +332,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -256,7 +355,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -264,6 +363,29 @@
 				"stats":
 				{
 					"ignoreShootDmgBuff": true
+				}
+			}
+		},
+
+		{
+			"id": "living_arrows_elven_blade_artifact_unit_bonus",
+
+			"infinite": true, "hidden": true, "canDispel": false, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": true,
+
+			"icon": "living_arrows_elven_blade_artifact_unit_bonus_icon",
+			"name_": "living_arrows_elven_blade_artifact_unit_bonus_name",
+			"description_": "living_arrows_elven_blade_artifact_unit_bonus_description",
+
+			"tags": [ "positive" ],
+
+			"maxDuration": 1,
+
+			"addition": "duration",
+
+			"data": {
+				"stats": 	
+				{	
+					"outDmgMods":	{	"list":	[	{ "t": "range_melee_alt_attack_damage", "v": 1.0 }	]	}	
 				}
 			}
 		},
@@ -279,7 +401,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -302,7 +424,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -323,7 +445,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -346,7 +468,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -369,7 +491,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -431,7 +553,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -449,11 +571,29 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
 			"statOverrides": [  {  "stat": "moral", "value": 0  }  ]
+		},
+
+		{
+			"id": "artifact_from_another_world_artifact_unit_bonus",
+
+			"infinite": true, "hidden": true, "canDispel": false, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": true,
+
+			"icon": "monster_head_artifact_unit_bonus_icon",
+			"name_": "monster_head_artifact_unit_bonus_name",
+			"description_": "monster_head_artifact_unit_bonus_description",
+
+			"tags": [ "positive" ],
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"addition": "duration",
+
+			"statOverrides": [  {  "stat": "initiative", "value": 0  }  ]
 		},
 
 
@@ -469,7 +609,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -494,7 +634,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -518,7 +658,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -543,7 +683,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -551,7 +691,8 @@
 
 				"immunities": 
 				[ 
-					{ "type": "mechanic", "tags": [ "kill_stacks" ] }
+					{ "type": "mechanic", "tags": [ "kill_stacks" ] },
+					{ "type": "mechanic", "tags": [ "destroy_temp_stacks" ] }
 				]
 			}
 		},
@@ -569,7 +710,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -597,7 +738,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -623,7 +764,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -731,7 +872,7 @@
 
 			"addition": "duration",
 
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"data": {
 				"stats":
@@ -801,7 +942,7 @@
 
 			"addition": "duration",
 
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"data": {
 				"stats":
@@ -871,7 +1012,7 @@
 
 			"addition": "duration",
 
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"data": {
 				"stats":
@@ -941,7 +1082,7 @@
 
 			"addition": "duration",
 
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"data": {
 				"stats":
@@ -1011,7 +1152,7 @@
 
 			"addition": "duration",
 
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"data": {
 				"stats":
@@ -1035,6 +1176,9 @@
 						{
 							"checkFunction": "allegiance",
 							"values": [ "ally" ]
+						},
+						{ 
+							"checkFunction": "owner_alive" 
 						}
 					],
 					"damageDealer": 
@@ -1081,7 +1225,7 @@
 
 			"addition": "combined",
 
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"data": {
 				"stats":
@@ -1152,6 +1296,9 @@
 						{
 							"checkFunction": "allegiance",
 							"values": [ "ally" ]
+						},
+						{ 
+							"checkFunction": "owner_alive" 
 						}
 					],
 					"damageDealer": 
@@ -1931,6 +2078,63 @@
 						[ 
 							{ "mech": "side_buff", "values": [ "side_buff_human_ability_sub_skill_faction_human_6" ] }
 						]
+					}
+				}
+			]
+		},
+
+
+
+		{
+			"id": "fraction_law_human_32_unit_bonus",
+
+			"infinite": true, "hidden": true, "canDispel": false, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": true,
+
+			"actions": 
+			[
+				{
+					"trigger": "start_battle",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"damageTarget_": "none",
+						"statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":   
+						{ 
+							"targetTags": [ "unit" ],
+							"castTarget_": "self",
+							"selection": "object"
+						},
+
+						"affectTargetParams":   
+						{ 
+							"targetTags": [ "unit" ],
+							"castTarget_": "self",
+							"selection": "object"
+						},
+
+						"buffTarget_": "all",
+						"buff": 
+						{
+							"sid": "fraction_law_human_32_hero_bonus_carapace_effect",
+							"duration": 1,
+							"charges": 1
+						},
+						
+						"targetMechanics" : [ ]
 					}
 				}
 			]

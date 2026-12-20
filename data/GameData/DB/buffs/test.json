@@ -107,7 +107,7 @@
 
 			"tags": [ "positive" ],
 
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"infinite": true, "hidden": true, "canDispel": true, "dontMimic": true, "keepOnDeath": true,
 
@@ -425,8 +425,19 @@
 				[ 
 					{ "type": "mechanic", "tags": [ "heal" ] },
 					{ "type": "mechanic", "tags": [ "heal_percent" ] },
+					{ "type": "mechanic", "tags": [ "heal_by_hero" ] },
 					{ "type": "mechanic", "tags": [ "vampirism" ] },
-					{ "type": "mechanic", "tags": [ "revive" ] }
+					{ "type": "mechanic", "tags": [ "revive" ] },
+					{ "type": "mechanic", "tags": [ "revive_percent" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_heal" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_change_mana" ] }
+				],
+
+				"disablers": 
+				[ 
+					{ "mech": "vampirism" },
+					{ "mech": "destroy_corpse_and_heal" },
+					{ "mech": "destroy_corpse_and_change_mana" }
 				]
 			}
 		},

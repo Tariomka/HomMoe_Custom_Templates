@@ -1,7 +1,7 @@
 {
     "name": "rmg_gladiator_arena_encounter_5x5",
     "encounterType": 5,
-    "relativeFrequency": 1.0,
+    "relativeFrequency": 6.0,
     "allowMirrorX": false,
     "allowMirrorY": false,
     "width": 5,

@@ -3,7 +3,6 @@
 	[
 		{
 			"id": "tree_of_abundance",
-			"aiIgnore": true,
 
 			"tooltipVisitType": "NoRewardAndScouting",
 
@@ -16,6 +15,7 @@
 				{
 					"rollChance": 100,
 					"value": 40000,
+					"aiValue": 400000,
 
 					"guardUnits": [],
 

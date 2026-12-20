@@ -2,31 +2,63 @@
 	"array":
 	[
 		{
-			"id" :"orb_of_inhibition_artifact", "slot_": "item_slot", "rarity": "epic",
+			"id" :"orb_of_inhibition_artifact", "slot_": "item_slot", "rarity": "legendary",
 
 			"icon": "orb_of_inhibition_artifact",
 
 			"name": "orb_of_inhibition_artifact_name",
-			"description": "orb_of_inhibition_artifact_description",
+			"description": "orb_of_inhibition_artifact_description_alt",
 			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
 			"narrativeDescription": "orb_of_inhibition_artifact_narrativeDescription",
 
-			"goodsValue": 12000,
+			"goodsValue": 24000,
+			"aiValue": 120000,
 
-			"costBase": 45,
-			"costPerLevel": 30,
-			"rewardForDestroy": 30,
+			"costBase": 60,
+			"costPerLevel": 40,
+			"rewardForDestroy": 40,
 			"maxLevel": 1,
 
 			"bonuses":
 			[
 				{
 					"type": "battleSubskillBonus",
-					"parameters": [ "side_buff", "orb_of_inhibition_artifact_bonus_1" ]
+					"parameters": [ "side_buff", "orb_of_inhibition_artifact_bonus_1_2" ]
 				},
 				{
 					"type": "battleSubskillBonus",
-					"parameters": [ "side_buff", "orb_of_inhibition_artifact_bonus_2" ]
+					"parameters": [ "side_buff", "orb_of_inhibition_artifact_bonus_2_2" ]
+				}
+			]
+		},
+
+		{
+			"id" :"orb_of_poisons_artifact", "slot_": "item_slot", "rarity": "legendary",
+
+			"icon": "orb_of_venom_artifact",
+
+			"name": "orb_of_poisons_artifact_name",
+			"description": "orb_of_poisons_artifact_description",
+			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
+			"narrativeDescription": "orb_of_poisons_artifact_narrativeDescription",
+
+			"goodsValue": 24000,
+			"aiValue": 120000,
+
+			"costBase": 60,
+			"costPerLevel": 40,
+			"rewardForDestroy": 40,
+			"maxLevel": 1,
+
+			"bonuses":
+			[
+				{
+					"type": "battleSubskillBonus",
+					"parameters": [ "side_buff", "orb_of_inhibition_artifact_bonus_1_1" ]
+				},
+				{
+					"type": "battleSubskillBonus",
+					"parameters": [ "side_buff", "orb_of_inhibition_artifact_bonus_2_1" ]
 				}
 			]
 		},
@@ -42,6 +74,7 @@
 			"narrativeDescription": "golden_goose_egg_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 60,
 			"costPerLevel": 0,
@@ -68,6 +101,7 @@
 			"narrativeDescription": "catechism_of_night_magic_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -94,6 +128,7 @@
 			"narrativeDescription": "catechism_of_daylight_magic_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -120,6 +155,7 @@
 			"narrativeDescription": "catechism_of_spacetime_magic_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -146,6 +182,7 @@
 			"narrativeDescription": "catechism_of_primal_magic_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -172,6 +209,7 @@
 			"narrativeDescription": "pole_star_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -265,21 +303,22 @@
 		},
 
 		{
-			"id" :"orb_of_destruction_artifact", "slot_": "item_slot", "rarity": "rare",
+			"id" :"orb_of_destruction_artifact", "slot_": "item_slot", "rarity": "epic", "itemSet": "legendary_hero_item_set",
 
 			"icon": "orb_of_destruction_artifact",
 
 			"name": "orb_of_destruction_artifact_name",
 			"description": "orb_of_destruction_artifact_alt_description",
-			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
+			"upgradeDescription": "orb_of_destruction_artifact_upgradeDescription",
 			"narrativeDescription": "orb_of_destruction_artifact_narrativeDescription",
 
-			"goodsValue": 6000,
+			"goodsValue": 12000,
+			"aiValue": 60000,
 
-			"costBase": 30,
-			"costPerLevel": 20,
-			"rewardForDestroy": 20,
-			"maxLevel": 1,
+			"costBase": 45,
+			"costPerLevel": 30,
+			"rewardForDestroy": 30,
+			"maxLevel": 2,
 
 			"bonuses":
 			[
@@ -294,6 +333,25 @@
 				{
 					"type": "battleSubskillBonus",
 					"parameters": [ "hero_ability", "skill_warrior_and_mage_orb_of_destruction_artifact_campaign_hero_1_ability" ]
+				},
+
+				{
+					"activationLevel": 2,
+
+					"type": "battleSubskillBonus",
+					"parameters": [ "hero_ability", "skill_warrior_and_mage_orb_of_destruction_artifact_warrior_level_up" ]
+				},
+				{
+					"activationLevel": 2,
+
+					"type": "battleSubskillBonus",
+					"parameters": [ "hero_ability", "skill_warrior_and_mage_orb_of_destruction_artifact_mage_level_up" ]
+				},
+				{
+					"activationLevel": 2,
+
+					"type": "battleSubskillBonus",
+					"parameters": [ "hero_ability", "skill_warrior_and_mage_orb_of_destruction_artifact_campaign_hero_1_ability_level_up" ]
 				}
 			]
 		},
@@ -309,6 +367,7 @@
 			"narrativeDescription": "ancient_idol_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -346,11 +405,12 @@
 			"icon": "tactical_guide_artifact",
 
 			"name": "tactical_guide_artifact_name",
-			"description": "tactical_guide_artifact_description",
+			"description": "tactical_guide_artifact_description_alt",
 			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
 			"narrativeDescription": "tactical_guide_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -360,9 +420,12 @@
 			"bonuses":
 			[
 				{
-					"type": "heroStatBattle",
-					"receiverAllegiance": "enemy",
-					"parameters": [ "banTactics", "true" ]
+					"type": "battleSubskillBonus",
+					"parameters": [ "side_buff", "tactical_guide_artifact_bonus_1" ]
+				},
+				{
+					"type": "battleSubskillBonus",
+					"parameters": [ "side_buff", "tactical_guide_artifact_bonus_2" ]
 				}
 			]
 		},
@@ -378,6 +441,7 @@
 			"narrativeDescription": "inner_song_music_sheet_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 10,
@@ -410,6 +474,7 @@
 			"narrativeDescription": "resonant_sphere_orb_of_twilight_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -441,6 +506,7 @@
 			"narrativeDescription": "resonant_sphere_orb_of_daylight_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -472,6 +538,7 @@
 			"narrativeDescription": "resonant_sphere_orb_of_eternity_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -503,6 +570,7 @@
 			"narrativeDescription": "resonant_sphere_primal_orb_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -534,6 +602,7 @@
 			"narrativeDescription": "elixir_of_life_lifeblood_fairy_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -566,6 +635,7 @@
 			"narrativeDescription": "living_arrows_quivering_quiver_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -598,6 +668,7 @@
 			"narrativeDescription": "ukhtabar_seal_ukh_seal_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -629,6 +700,7 @@
 			"narrativeDescription": "milos_curse_golden_pig_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -660,6 +732,7 @@
 			"narrativeDescription": "milos_curse_golden_moth_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 10,
@@ -691,6 +764,7 @@
 			"narrativeDescription": "knights_honor_drums_of_war_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -733,6 +807,7 @@
 			"narrativeDescription": "paupers_glory_last_coin_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 10,
@@ -764,6 +839,7 @@
 			"narrativeDescription": "tranquility_magic_mirror_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 10,
@@ -795,6 +871,7 @@
 			"narrativeDescription": "boreolos_hand_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 15,
@@ -826,6 +903,7 @@
 			"narrativeDescription": "boreolos_foot_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 15,
@@ -857,6 +935,7 @@
 			"narrativeDescription": "boreolos_heart_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 15,
@@ -888,6 +967,7 @@
 			"narrativeDescription": "boreolos_head_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 15,
@@ -921,6 +1001,7 @@
 			"narrativeDescription": "rule_of_shadow_liquid_silence_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 10,
@@ -953,6 +1034,7 @@
 			"narrativeDescription": "ambassadors_word_diplomatic_gifts_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -985,6 +1067,7 @@
 			"narrativeDescription": "voodoosh_doll_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -1000,8 +1083,224 @@
 			]
 		},
 
+
+		{ 
+			"id" :"warriors_strength_warriors_oberegus_artifact", "slot_": "item_slot", "rarity": "rare", "itemSet": "warriors_strength_item_set",
+
+			"icon": "warriors_strength_warriors_oberegus_artifact",
+
+			"name": "warriors_strength_warriors_oberegus_artifact_name",
+			"description": "warriors_strength_warriors_oberegus_artifact_description",
+			"upgradeDescription": "warriors_strength_warriors_oberegus_artifact_upgradeDescription",
+			"narrativeDescription": "warriors_strength_warriors_oberegus_artifact_narrativeDescription",
+
+			"goodsValue": 6000,
+			"aiValue": 30000,
+
+			"costBase": 30,
+			"costPerLevel": 20,
+			"rewardForDestroy": 20,
+			"maxLevel": 2,
+
+			"bonuses":
+			[
+				{
+					"type": "heroStat",
+					"parameters": [ "offence", "2" ],
+					"upgrade":
+					{
+						"increment": 1,
+						"levelStep": 1
+					}
+				}
+			]
+		},
+
+		{ 
+			"id" :"keepers_fortitude_keepers_oberegus_artifact", "slot_": "item_slot", "rarity": "rare", "itemSet": "keepers_fortitude_item_set",
+
+			"icon": "keepers_fortitude_keepers_oberegus_artifact",
+
+			"name": "keepers_fortitude_keepers_oberegus_artifact_name",
+			"description": "keepers_fortitude_keepers_oberegus_artifact_description",
+			"upgradeDescription": "keepers_fortitude_keepers_oberegus_artifact_upgradeDescription",
+			"narrativeDescription": "keepers_fortitude_keepers_oberegus_artifact_narrativeDescription",
+
+			"goodsValue": 6000,
+			"aiValue": 30000,
+
+			"costBase": 30,
+			"costPerLevel": 20,
+			"rewardForDestroy": 20,
+			"maxLevel": 2,
+
+			"bonuses":
+			[
+				{
+					"type": "heroStat",
+					"parameters": [ "defence", "2" ],
+					"upgrade":
+					{
+						"increment": 1,
+						"levelStep": 1
+					}
+				}
+			]
+		},
+
+		{ 
+			"id" :"wizards_might_wizards_oberegus_artifact", "slot_": "item_slot", "rarity": "rare", "itemSet": "wizards_might_item_set",
+
+			"icon": "wizards_might_wizards_oberegus_artifact",
+
+			"name": "wizards_might_wizards_oberegus_artifact_name",
+			"description": "wizards_might_wizards_oberegus_artifact_description",
+			"upgradeDescription": "wizards_might_wizards_oberegus_artifact_upgradeDescription",
+			"narrativeDescription": "wizards_might_wizards_oberegus_artifact_narrativeDescription",
+
+			"goodsValue": 6000,
+			"aiValue": 30000,
+
+			"costBase": 30,
+			"costPerLevel": 20,
+			"rewardForDestroy": 20,
+			"maxLevel": 2,
+
+			"bonuses":
+			[
+				{
+					"type": "heroStat",
+					"parameters": [ "spellPower", "2" ],
+					"upgrade":
+					{
+						"increment": 1,
+						"levelStep": 1
+					}
+				}
+			]
+		},
+
+		{ 
+			"id" :"scholars_wisdom_scholars_oberegus_artifact", "slot_": "item_slot", "rarity": "rare", "itemSet": "scholars_wisdom_item_set",
+
+			"icon": "scholars_wisdom_scholars_oberegus_artifact",
+
+			"name": "scholars_wisdom_scholars_oberegus_artifact_name",
+			"description": "scholars_wisdom_scholars_oberegus_artifact_description",
+			"upgradeDescription": "scholars_wisdom_scholars_oberegus_artifact_upgradeDescription",
+			"narrativeDescription": "scholars_wisdom_scholars_oberegus_artifact_narrativeDescription",
+
+			"goodsValue": 6000,
+			"aiValue": 30000,
+
+			"costBase": 30,
+			"costPerLevel": 20,
+			"rewardForDestroy": 20,
+			"maxLevel": 2,
+
+			"bonuses":
+			[
+				{
+					"type": "heroStat",
+					"parameters": [ "intelligence", "2" ],
+					"upgrade":
+					{
+						"increment": 1,
+						"levelStep": 1
+					}
+				}
+			]
+		},
+
 		{
-			"id" :"demonic_heart_artifact", "slot_": "item_slot", "rarity": "legendary",
+			"id" :"cards_deck_artifact", "slot_": "item_slot", "rarity": "rare", 
+
+			"icon": "cards_deck_artifact",
+
+			"name": "cards_deck_artifact_name",
+			"description": "cards_deck_artifact_description",
+			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
+			"narrativeDescription": "cards_deck_artifact_narrativeDescription",
+
+			"goodsValue": 6000,
+			"aiValue": 30000,
+
+			"costBase": 30,
+			"costPerLevel": 20,
+			"rewardForDestroy": 20,
+			"maxLevel": 1,
+
+			"bonuses":
+			[
+				{
+					"type": "heroMagicAdditionMass",
+					"parameters": [ "any", "any", "1" ]
+				}
+			]
+		},
+
+		{
+			"id" :"runestone_shards_artifact", "slot_": "item_slot", "rarity": "epic", 
+
+			"icon": "runestone_shards_artifact",
+
+			"name": "runestone_shards_artifact_name",
+			"description": "runestone_shards_artifact_description",
+			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
+			"narrativeDescription": "runestone_shards_artifact_narrativeDescription",
+
+			"goodsValue": 12000,
+			"aiValue": 60000,
+
+			"costBase": 45,
+			"costPerLevel": 30,
+			"rewardForDestroy": 30,
+			"maxLevel": 1,
+
+			"bonuses":
+			[
+				{
+					"type": "heroMagicAdditionMass",
+					"parameters": [ "any", "any", "2" ]
+				}
+			]
+		},
+
+		{
+			"id" :"living_arrows_ripe_apple_artifact", "slot_": "item_slot", "rarity": "epic", "itemSet": "living_arrows_item_set",
+
+			"icon": "living_arrows_ripe_apple_artifact",
+
+			"name": "living_arrows_ripe_apple_artifact_name",
+			"description": "living_arrows_ripe_apple_artifact_description",
+			"upgradeDescription": "living_arrows_ripe_apple_artifact_upgradeDescription",
+			"narrativeDescription": "living_arrows_ripe_apple_artifact_narrativeDescription",
+
+			"goodsValue": 12000,
+			"aiValue": 60000,
+
+			"costBase": 45,
+			"costPerLevel": 30,
+			"rewardForDestroy": 30,
+			"maxLevel": 2,
+
+			"bonuses":
+			[
+				{
+					"type": "unitStat",
+					"parameters": [ "modifierSet", "outDmgMods", "shoot_attack", "0.10" ]
+				},
+				{
+					"activationLevel": 2,
+
+					"type": "unitStat",
+					"parameters": [ "modifierSet", "outDmgMods", "shoot_attack", "0.05" ]
+				}
+			]
+		},
+
+		{
+			"id" :"demonic_heart_artifact", "slot_": "item_slot", "rarity": "mythical",
 
 			"icon": "demonic_heart_artifact",
 
@@ -1010,11 +1309,12 @@
 			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
 			"narrativeDescription": "demonic_heart_artifact_narrativeDescription",
 
-			"goodsValue": 24000,
+			"goodsValue": 96000,
+			"aiValue": 240000,
 
-			"costBase": 60,
-			"costPerLevel": 40,
-			"rewardForDestroy": 40,
+			"costBase": 120,
+			"costPerLevel": 80,
+			"rewardForDestroy": 80,
 			"maxLevel": 1,
 
 			"bonuses":
@@ -1097,179 +1397,107 @@
 				}
 			]
 		},
-
-		{ 
-			"id" :"warriors_strength_warriors_oberegus_artifact", "slot_": "item_slot", "rarity": "rare", "itemSet": "warriors_strength_item_set",
-
-			"icon": "warriors_strength_warriors_oberegus_artifact",
-
-			"name": "warriors_strength_warriors_oberegus_artifact_name",
-			"description": "warriors_strength_warriors_oberegus_artifact_description",
-			"upgradeDescription": "warriors_strength_warriors_oberegus_artifact_upgradeDescription",
-			"narrativeDescription": "warriors_strength_warriors_oberegus_artifact_narrativeDescription",
-
-			"goodsValue": 6000,
-
-			"costBase": 30,
-			"costPerLevel": 20,
-			"rewardForDestroy": 20,
-			"maxLevel": 2,
-
-			"bonuses":
-			[
-				{
-					"type": "heroStat",
-					"parameters": [ "offence", "2" ],
-					"upgrade":
-					{
-						"increment": 1,
-						"levelStep": 1
-					}
-				}
-			]
-		},
-
-		{ 
-			"id" :"keepers_fortitude_keepers_oberegus_artifact", "slot_": "item_slot", "rarity": "rare", "itemSet": "keepers_fortitude_item_set",
-
-			"icon": "keepers_fortitude_keepers_oberegus_artifact",
-
-			"name": "keepers_fortitude_keepers_oberegus_artifact_name",
-			"description": "keepers_fortitude_keepers_oberegus_artifact_description",
-			"upgradeDescription": "keepers_fortitude_keepers_oberegus_artifact_upgradeDescription",
-			"narrativeDescription": "keepers_fortitude_keepers_oberegus_artifact_narrativeDescription",
-
-			"goodsValue": 6000,
-
-			"costBase": 30,
-			"costPerLevel": 20,
-			"rewardForDestroy": 20,
-			"maxLevel": 2,
-
-			"bonuses":
-			[
-				{
-					"type": "heroStat",
-					"parameters": [ "defence", "2" ],
-					"upgrade":
-					{
-						"increment": 1,
-						"levelStep": 1
-					}
-				}
-			]
-		},
-
-		{ 
-			"id" :"wizards_might_wizards_oberegus_artifact", "slot_": "item_slot", "rarity": "rare", "itemSet": "wizards_might_item_set",
-
-			"icon": "wizards_might_wizards_oberegus_artifact",
-
-			"name": "wizards_might_wizards_oberegus_artifact_name",
-			"description": "wizards_might_wizards_oberegus_artifact_description",
-			"upgradeDescription": "wizards_might_wizards_oberegus_artifact_upgradeDescription",
-			"narrativeDescription": "wizards_might_wizards_oberegus_artifact_narrativeDescription",
-
-			"goodsValue": 6000,
-
-			"costBase": 30,
-			"costPerLevel": 20,
-			"rewardForDestroy": 20,
-			"maxLevel": 2,
-
-			"bonuses":
-			[
-				{
-					"type": "heroStat",
-					"parameters": [ "spellPower", "2" ],
-					"upgrade":
-					{
-						"increment": 1,
-						"levelStep": 1
-					}
-				}
-			]
-		},
-
-		{ 
-			"id" :"scholars_wisdom_scholars_oberegus_artifact", "slot_": "item_slot", "rarity": "rare", "itemSet": "scholars_wisdom_item_set",
-
-			"icon": "scholars_wisdom_scholars_oberegus_artifact",
-
-			"name": "scholars_wisdom_scholars_oberegus_artifact_name",
-			"description": "scholars_wisdom_scholars_oberegus_artifact_description",
-			"upgradeDescription": "scholars_wisdom_scholars_oberegus_artifact_upgradeDescription",
-			"narrativeDescription": "scholars_wisdom_scholars_oberegus_artifact_narrativeDescription",
-
-			"goodsValue": 6000,
-
-			"costBase": 30,
-			"costPerLevel": 20,
-			"rewardForDestroy": 20,
-			"maxLevel": 2,
-
-			"bonuses":
-			[
-				{
-					"type": "heroStat",
-					"parameters": [ "intelligence", "2" ],
-					"upgrade":
-					{
-						"increment": 1,
-						"levelStep": 1
-					}
-				}
-			]
-		},
-
 		{
-			"id" :"cards_deck_artifact", "slot_": "item_slot", "rarity": "rare", 
+			"id" :"sky_tome_artifact", "slot_": "item_slot", "rarity": "mythical",
 
-			"icon": "cards_deck_artifact",
+			"icon": "sky_tome_artifact",
 
-			"name": "cards_deck_artifact_name",
-			"description": "cards_deck_artifact_description",
+			"name": "sky_tome_artifact",
+			"description": "sky_tome_art_description",
 			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
-			"narrativeDescription": "cards_deck_artifact_narrativeDescription",
+			"narrativeDescription": "sky_tome_art_narrativeDescription",
 
-			"goodsValue": 6000,
+			"goodsValue": 96000,
+			"aiValue": 240000,
 
-			"costBase": 30,
-			"costPerLevel": 20,
-			"rewardForDestroy": 20,
+			"costBase": 120,
+			"costPerLevel": 80,
+			"rewardForDestroy": 80,
 			"maxLevel": 1,
 
 			"bonuses":
 			[
 				{
-					"type": "heroMagicAdditionMass",
-					"parameters": [ "any", "any", "1" ]
+					"type": "heroMagicAddition",
+					"parameters": [ "neutral_magic_second_sight" ]
+				},
+				{
+					"type": "heroMagicAddition",
+					"parameters": [ "neutral_magic_pocket_dimension" ]
+				},
+				{
+					"type": "heroMagicAddition",
+					"parameters": [ "neutral_magic_light_gate" ]
+				},
+				{
+					"type": "heroMagicAddition",
+					"parameters": [ "neutral_magic_town_portal" ]
+				},
+				{
+					"type": "heroMagicAddition",
+					"parameters": [ "neutral_magic_dimension_door" ]
+				},
+				{
+					"type": "heroMagicAddition",
+					"parameters": [ "neutral_magic_shadow_form" ]
 				}
 			]
 		},
 
 		{
-			"id" :"runestone_shards_artifact", "slot_": "item_slot", "rarity": "epic", 
+			"id" :"artifact_from_another_world_artifact", "slot_": "item_slot", "rarity": "mythical",
 
-			"icon": "runestone_shards_artifact",
+			"icon": "Artifact_from_another_wolrd_artifact",
 
-			"name": "runestone_shards_artifact_name",
-			"description": "runestone_shards_artifact_description",
+			"name": "artifact_from_another_world_artifact",
+			"description": "artifact_from_another_world_art_description",
 			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
-			"narrativeDescription": "runestone_shards_artifact_narrativeDescription",
+			"narrativeDescription": "artifact_from_another_world_art_narrativeDescription",
 
-			"goodsValue": 12000,
+			"goodsValue": 96000,
+			"aiValue": 240000,
 
-			"costBase": 45,
-			"costPerLevel": 30,
-			"rewardForDestroy": 30,
+			"costBase": 120,
+			"costPerLevel": 80,
+			"rewardForDestroy": 80,
 			"maxLevel": 1,
 
 			"bonuses":
 			[
 				{
-					"type": "heroMagicAdditionMass",
-					"parameters": [ "any", "any", "2" ]
+					"type": "battleSubskillBonus",
+					"parameters": [ "unit_buff", "artifact_from_another_world_artifact_bonus_ally" ]
+				},
+				{
+					"type": "battleSubskillBonus",
+					"parameters": [ "unit_buff", "artifact_from_another_world_artifact_bonus_enemy" ]
+				}
+			]
+		},
+
+		{
+			"id" :"ancient_blood_artifact", "slot_": "item_slot", "rarity": "mythical",
+
+			"icon": "ancient_blood_artifact",
+
+			"name": "ancient_blood_artifact",
+			"description": "ancient_blood_art_description",
+			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
+			"narrativeDescription": "ancient_blood_art_narrativeDescription",
+
+			"goodsValue": 96000,
+			"aiValue": 240000,
+
+			"costBase": 120,
+			"costPerLevel": 80,
+			"rewardForDestroy": 80,
+			"maxLevel": 1,
+
+			"bonuses":
+			[
+				{
+					"type": "unitStat",
+					"parameters": [ "overkillProtection", "1" ]
 				}
 			]
 		}

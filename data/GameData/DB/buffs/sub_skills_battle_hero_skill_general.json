@@ -1,0 +1,70 @@
+{
+	"array":
+	[
+		{
+			"id": "skill_hero_wait_skip_turn_unit_bonus",
+
+			"infinite": true, "hidden": true, "canDispel": false, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": true,
+
+			"actions": 
+			[
+				{
+					"trigger": "unit_wait", "triggerConditions": [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					"damageDealer": { "attackPatternSid": "attack_single_x100", "castTargetParams": { "castTarget_": "self" }, "affectTargetParams": { "castTarget_": "self" }, "buffTarget_": "all", "buff": { "sid": "skill_hero_wait_turn_buff", "duration": 1 } }
+				},
+				{
+					"trigger": "unit_skip", "triggerConditions":  [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					"damageDealer": { "attackPatternSid": "attack_single_x100", "castTargetParams": { "castTarget_": "self" }, "affectTargetParams": { "castTarget_": "self" }, "buffTarget_": "all", "buff": { "sid": "skill_hero_skip_turn_buff", "duration": 1 } }
+				}
+			]
+		},
+
+
+
+		{
+			"id": "skill_hero_wait_turn_buff",
+
+			"hidden": false, "canDispel": true, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": false, "positive": true,
+
+			"icon": "skill_hero_wait_turn_buff_icon",
+			"name_": "skill_hero_wait_turn_buff_name",
+			"description_": "skill_hero_wait_turn_buff_description",
+
+			"tags": [ "positive", "skill_hero_wait_turn_buff" ],
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"addition": "duration",
+
+			"data": {
+				"stats":
+				{
+					"speed": 1
+				}
+			}
+		},
+
+		{
+			"id": "skill_hero_skip_turn_buff",
+
+			"hidden": false, "canDispel": true, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": false, "positive": true,
+
+			"icon": "skill_hero_skip_turn_buff_icon",
+			"name_": "skill_hero_skip_turn_buff_name",
+			"description_": "skill_hero_skip_turn_buff_description",
+
+			"tags": [ "positive", "skill_hero_skip_turn_buff" ],
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"addition": "duration",
+
+			"data": {
+				"stats":
+				{
+					"defencePerc": 0.20
+				}
+			}
+		}
+	]  
+}

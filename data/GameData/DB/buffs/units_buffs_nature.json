@@ -2,6 +2,29 @@
 	"array":
 	[
 		{
+			"id": "fraction_law_nature_5_unit_bonus",
+
+			"infinite": true, "hidden": false, "canDispel": false, "dontMimic": true, "ignoreDurationBuffs": true, "keepOnDeath": true,
+
+			"aiValue": 7900,
+			"aiValuePerDuration": 395,
+			"vfxList": [ "effects/status/buff_counterstrike_unit" ],
+
+			"icon": "magic_masterful_parry_effect_icon",
+			"name_": "day_11_magic_masterful_parry_name",
+			"description_": "magic_masterful_parry_effect_description",
+
+			"tags": [ "positive", "parryEffect" ],
+			"isPositive": true,
+			
+			"addition": "duration",
+
+			"data": {
+				"sequenceEffect": "counter_before_and_after_attack"
+			}
+		},
+
+		{
 			"id": "wisp_silence",
 
 			"aiValue": 5560,
@@ -91,7 +114,7 @@
 			
 			"vfxList": [ "effects/status/taunt_hex" ],
 
-			"maxDuration": 1,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"icon": "ent_taunt_buff_icon",
 			"name_": "ent_ability_3_name",
@@ -112,7 +135,7 @@
 			"aiValue": 7060,
 			"aiValuePerDuration": 706,
 			
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"icon": "ent_passive_buff_icon",
 			"name_": "ent_passive_3_name",
@@ -238,7 +261,7 @@
 			"icon": "druid_bees_icon",
 			"name_": "druid_ability_2_name",
 			"description_": "druid_bees_description",
-			"tags": [ "negative", "overTime_effect", "overTime_effect_normal" ],
+			"tags": [ "negative", "overTime_effect", "overTime_effect_normal", "activate_all_buff_actions_damage" ],
 			"isPositive": false,
 
 			"addition": "none",
@@ -257,7 +280,7 @@
 					
 					"damageDealer": 
 					{
-						"tags": [ "passive", "normal_damage", "overTime_effect", "overTime_effect_normal" ],
+						"tags": [ "passive", "normal_damage", "overTime_effect", "overTime_effect_normal", "activate_all_buff_actions_damage" ],
 						"triggerCounter": false,
 
 						"attackPatternSid": "attack_single_x100",
@@ -350,6 +373,37 @@
 		},
 
 		{
+			"id": "qilin_twilight_effect",
+
+			"maxDuration": 1,
+
+			"aiValue": 7600,
+			"aiValuePerDuration": 380,
+			
+			"vfxList": [ "effects/status/debuff_distance_arrow_hex" ],
+
+			"icon": "magic_twilight_effect_icon",
+			"name_": "qilin_ability_6_name",
+			"description_": "magic_twilight_effect_description",
+
+			"tags": [ "negative", "twilightEffect" ],
+			"isPositive": false,
+			
+			"addition": "duration",
+
+			"data": 
+			{
+				"disablers":
+				[
+					{
+						"ability": "all",
+						"attack": "shoot"
+					}
+				]
+			}
+		},
+
+		{
 			"id": "phoenix_wisp_buff_1",
 
 			"aiValue": 20060,
@@ -414,7 +468,7 @@
 			"aiValue": 7060,
 			"aiValuePerDuration": 706,
 			
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"icon": "elf_tracker_selfbuff_icon",
 			"name_": "elf_tracker_ability_1_name",
@@ -453,6 +507,8 @@
 		},
 		{
 			"id": "ent_buff",
+			
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"aiValue": 7060,
 			"aiValuePerDuration": 706,
@@ -500,7 +556,7 @@
 		{
 			"id": "aqualotl_debuff_1_old",
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"icon": "aqualotl_debuff_1_icon",
 			"name_": "aqualotl_ability_5_name",
@@ -520,6 +576,8 @@
 		{
 			"id": "aqualotl_debuff_2",
 
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
 			"aiValue": 4060,
 			"aiValuePerDuration": 406,
 			
@@ -537,8 +595,19 @@
 				[ 
 					{ "type": "mechanic", "tags": [ "heal" ] },
 					{ "type": "mechanic", "tags": [ "heal_percent" ] },
+					{ "type": "mechanic", "tags": [ "heal_by_hero" ] },
 					{ "type": "mechanic", "tags": [ "vampirism" ] },
-					{ "type": "mechanic", "tags": [ "revive" ] }
+					{ "type": "mechanic", "tags": [ "revive" ] },
+					{ "type": "mechanic", "tags": [ "revive_percent" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_heal" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_change_mana" ] }
+				],
+
+				"disablers": 
+				[ 
+					{ "mech": "vampirism" },
+					{ "mech": "destroy_corpse_and_heal" },
+					{ "mech": "destroy_corpse_and_change_mana" }
 				]
 			}
 		},
@@ -567,7 +636,7 @@
 			"aiValue": 7060,
 			"aiValuePerDuration": 706,
 			
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"icon": "druid_debuff_icon",
 			"name_": "druid_ability_2_name",
@@ -586,6 +655,8 @@
 		},
 		{
 			"id": "qilin_buff",
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"aiValue": 7060,
 			"aiValuePerDuration": 706,
@@ -613,9 +684,11 @@
 			"aiValue": 8560,
 			"aiValuePerDuration": 856,
 			
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+			
 			"icon": "qilin_selfbuff_icon",
 			"name_": "qilin_ability_5_name",
-			"description_": "qilin_selfbuff_description",
+			"description_": "qilin_selfbuff_description_new",
 
 			"tags": [ "positive" ],
 			"isPositive": true,
@@ -625,7 +698,7 @@
 			"data": {
 				"stats": 
 				{
-					"inAllDmgMod": -0.35,
+					"maxInDmg": 1,
 					"ignoreObstacles": true
 				}
 			}
@@ -639,7 +712,7 @@
 			"icon": "phoenix_ignition_icon",
 			"name_": "graverobber_passive_2_name",
 			"description_": "phoenix_ignition_description",
-			"tags": [ "negative", "overTime_effect", "overTime_effect_fire" ],
+			"tags": [ "negative", "overTime_effect", "overTime_effect_fire", "activate_all_buff_actions_damage" ],
 			"isPositive": false,
 
 			"addition": "none",
@@ -658,7 +731,7 @@
 					
 					"damageDealer": 
 					{
-						"tags": [ "passive", "magic_damage", "overTime_effect", "overTime_effect_fire" ],
+						"tags": [ "passive", "magic_damage", "overTime_effect", "overTime_effect_fire", "activate_all_buff_actions_damage" ],
 						"triggerCounter": false,
 
 						"attackPatternSid": "attack_single_x100",

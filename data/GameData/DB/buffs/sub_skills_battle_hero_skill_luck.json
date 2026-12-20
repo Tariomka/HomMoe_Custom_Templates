@@ -36,6 +36,7 @@
 					"damageDealer": 
 					{
 						"attackPatternSid": "attack_single_x100",
+						"multitargetType": "simultaneous",
 
 						"castTargetParams":   
 						{ 
@@ -69,7 +70,7 @@
 
 			"tags": [  ],
 
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 			
 			"addition": "combined",
 

@@ -137,7 +137,7 @@
 			
 			"addition": "duration",
 			
-			"data":	{	"stats": 	{	"offence": 3,	"defence": 3	}	}
+			"data":	{	"stats": 	{	"offence": 2,	"defence": 2	}	}
 		},
 		{
 			"id": "magic_enlarge_shadow_effect_1",
@@ -154,7 +154,7 @@
 			
 			"addition": "duration",
 			
-			"data":	{	"stats": 	{	"offence": 3,	"defence": 3	}	},
+			"data":	{	"stats": 	{	"offence": 2,	"defence": 2	}	},
 
 			"actions":
 			[
@@ -233,6 +233,7 @@
 			"id": "magic_enlarge_shadow_effect_1_bonus",
 
 			"infinite": true,
+			"dontMimic": true,
 
 			"aiValue": 4300,
 			"aiValuePerDuration": 215,
@@ -244,13 +245,16 @@
 			"tags": [ "positive", "enlargeShadowEffect", "magic_enlarge_shadow_effect_1_bonus" ],
 			"isPositive": true,
 			
-			"addition": "duration",
+			"addition": "data",
 			
-			"data":	{	"stats": 	{	"offence": 3,	"defence": 3	}	}
+			"data":	{	"stats": 	{	"offence": 2,	"defence": 2	}	}
 		},
 
 		{
 			"id": "magic_enlarge_shadow_effect_2",
+
+			"infinite": true,
+			"dontMimic": true,
 
 			"aiValue": 5400,
 			"aiValuePerDuration": 540,
@@ -264,7 +268,7 @@
 			
 			"addition": "data",
 			
-			"data":	{	"stats": 	{	"offence": 6,	"defence": 6	}	}
+			"data":	{	"stats": 	{	"offence": 4,	"defence": 4	}	}
 		},
 
 
@@ -309,7 +313,7 @@
 			"name_": "night_4_magic_despair_name",
 			"description_": "magic_despair_effect_3_description",
 
-			"tags": [ "negative", "overTime_effect", "overTime_effect_curse" ],
+			"tags": [ "negative", "overTime_effect", "overTime_effect_curse", "activate_all_buff_actions_damage" ],
 			"isPositive": false,
 			
 			"addition": "none",
@@ -328,7 +332,7 @@
 					
 					"damageDealer": 
 					{
-						"tags": [ "passive", "absolute_damage", "overTime_effect", "overTime_effect_curse" ],
+						"tags": [ "passive", "absolute_damage", "overTime_effect", "overTime_effect_curse", "activate_all_buff_actions_damage" ],
 						"triggerCounter": false,
 
 						"attackPatternSid": "attack_single_x100",
@@ -372,7 +376,7 @@
 			"name_": "night_4_magic_despair_name",
 			"description_": "magic_despair_effect_3_description",
 
-			"tags": [ "negative", "overTime_effect", "overTime_effect_curse" ],
+			"tags": [ "negative", "overTime_effect", "overTime_effect_curse", "activate_all_buff_actions_damage" ],
 			"isPositive": false,
 			
 			"addition": "none",
@@ -391,7 +395,7 @@
 					
 					"damageDealer": 
 					{
-						"tags": [ "passive", "absolute_damage", "overTime_effect", "overTime_effect_curse" ],
+						"tags": [ "passive", "absolute_damage", "overTime_effect", "overTime_effect_curse", "activate_all_buff_actions_damage" ],
 						"triggerCounter": false,
 
 						"attackPatternSid": "attack_single_x100",
@@ -435,7 +439,7 @@
 			"name_": "night_4_magic_despair_name",
 			"description_": "magic_despair_effect_3_description",
 
-			"tags": [ "negative", "overTime_effect" ],
+			"tags": [ "negative", "overTime_effect", "activate_all_buff_actions_damage" ],
 			"isPositive": false,
 			
 			"addition": "none",
@@ -454,7 +458,7 @@
 					
 					"damageDealer": 
 					{
-						"tags": [ "passive", "absolute_damage", "overTime_effect" ],
+						"tags": [ "passive", "absolute_damage", "overTime_effect", "activate_all_buff_actions_damage" ],
 						"triggerCounter": false,
 
 						"attackPatternSid": "attack_single_x100",
@@ -498,7 +502,7 @@
 			"name_": "night_4_magic_despair_name",
 			"description_": "magic_despair_effect_3_description",
 
-			"tags": [ "negative", "overTime_effect" ],
+			"tags": [ "negative", "overTime_effect", "activate_all_buff_actions_damage" ],
 			"isPositive": false,
 			
 			"addition": "none",
@@ -517,7 +521,7 @@
 					
 					"damageDealer": 
 					{
-						"tags": [ "passive", "absolute_damage", "overTime_effect" ],
+						"tags": [ "passive", "absolute_damage", "overTime_effect", "activate_all_buff_actions_damage" ],
 						"triggerCounter": false,
 
 						"attackPatternSid": "attack_single_x100",
@@ -791,11 +795,12 @@
 			"aiValue": 5100,
 			"aiValuePerDuration": 255,
 			
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"icon": "magic_shade_cloak_effect_icon",
 			"name_": "night_5_magic_shade_cloak_name",
 			"description_": "magic_shade_cloak_effect_description_1",
+			"vfxList": [ "effects/status/buff_detarget_unit" ],
 
 			"tags": [ "positive" ],
 			"isPositive": true,
@@ -841,11 +846,12 @@
 			"aiValue": 6000,
 			"aiValuePerDuration": 300,
 			
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"icon": "magic_shade_cloak_effect_icon",
 			"name_": "night_5_magic_shade_cloak_name",
 			"description_": "magic_shade_cloak_effect_description_2",
+			"vfxList": [ "effects/status/buff_detarget_unit" ],
 
 			"tags": [ "positive" ],
 			"isPositive": true,
@@ -891,11 +897,12 @@
 			"aiValue": 7400,
 			"aiValuePerDuration": 370,
 			
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"icon": "magic_shade_cloak_effect_icon",
 			"name_": "night_5_magic_shade_cloak_name",
 			"description_": "magic_shade_cloak_effect_description_2",
+			"vfxList": [ "effects/status/buff_detarget_unit" ],
 
 			"tags": [ "positive" ],
 			"isPositive": true,
@@ -964,8 +971,19 @@
 				[ 
 					{ "type": "mechanic", "tags": [ "heal" ] },
 					{ "type": "mechanic", "tags": [ "heal_percent" ] },
+					{ "type": "mechanic", "tags": [ "heal_by_hero" ] },
 					{ "type": "mechanic", "tags": [ "vampirism" ] },
-					{ "type": "mechanic", "tags": [ "revive" ] }
+					{ "type": "mechanic", "tags": [ "revive" ] },
+					{ "type": "mechanic", "tags": [ "revive_percent" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_heal" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_change_mana" ] }
+				],
+
+				"disablers": 
+				[ 
+					{ "mech": "vampirism" },
+					{ "mech": "destroy_corpse_and_heal" },
+					{ "mech": "destroy_corpse_and_change_mana" }
 				]
 			}
 		},
@@ -994,8 +1012,19 @@
 				[ 
 					{ "type": "mechanic", "tags": [ "heal" ] },
 					{ "type": "mechanic", "tags": [ "heal_percent" ] },
+					{ "type": "mechanic", "tags": [ "heal_by_hero" ] },
 					{ "type": "mechanic", "tags": [ "vampirism" ] },
-					{ "type": "mechanic", "tags": [ "revive" ] }
+					{ "type": "mechanic", "tags": [ "revive" ] },
+					{ "type": "mechanic", "tags": [ "revive_percent" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_heal" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_change_mana" ] }
+				],
+
+				"disablers": 
+				[ 
+					{ "mech": "vampirism" },
+					{ "mech": "destroy_corpse_and_heal" },
+					{ "mech": "destroy_corpse_and_change_mana" }
 				],
 			
 				"stats": 	{	"hpPerc": -0.20	}
@@ -1026,8 +1055,19 @@
 				[ 
 					{ "type": "mechanic", "tags": [ "heal" ] },
 					{ "type": "mechanic", "tags": [ "heal_percent" ] },
+					{ "type": "mechanic", "tags": [ "heal_by_hero" ] },
 					{ "type": "mechanic", "tags": [ "vampirism" ] },
-					{ "type": "mechanic", "tags": [ "revive" ] }
+					{ "type": "mechanic", "tags": [ "revive" ] },
+					{ "type": "mechanic", "tags": [ "revive_percent" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_heal" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_change_mana" ] }
+				],
+
+				"disablers": 
+				[ 
+					{ "mech": "vampirism" },
+					{ "mech": "destroy_corpse_and_heal" },
+					{ "mech": "destroy_corpse_and_change_mana" }
 				],
 			
 				"stats": 	{	"hpPerc": -0.20	}
@@ -1058,8 +1098,19 @@
 				[ 
 					{ "type": "mechanic", "tags": [ "heal" ] },
 					{ "type": "mechanic", "tags": [ "heal_percent" ] },
+					{ "type": "mechanic", "tags": [ "heal_by_hero" ] },
 					{ "type": "mechanic", "tags": [ "vampirism" ] },
-					{ "type": "mechanic", "tags": [ "revive" ] }
+					{ "type": "mechanic", "tags": [ "revive" ] },
+					{ "type": "mechanic", "tags": [ "revive_percent" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_heal" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_change_mana" ] }
+				],
+
+				"disablers": 
+				[ 
+					{ "mech": "vampirism" },
+					{ "mech": "destroy_corpse_and_heal" },
+					{ "mech": "destroy_corpse_and_change_mana" }
 				],
 			
 				"stats": 	{	"hpPerc": -0.40	}
@@ -1090,8 +1141,19 @@
 				[ 
 					{ "type": "mechanic", "tags": [ "heal" ] },
 					{ "type": "mechanic", "tags": [ "heal_percent" ] },
+					{ "type": "mechanic", "tags": [ "heal_by_hero" ] },
 					{ "type": "mechanic", "tags": [ "vampirism" ] },
-					{ "type": "mechanic", "tags": [ "revive" ] }
+					{ "type": "mechanic", "tags": [ "revive" ] },
+					{ "type": "mechanic", "tags": [ "revive_percent" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_heal" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_change_mana" ] }
+				],
+
+				"disablers": 
+				[ 
+					{ "mech": "vampirism" },
+					{ "mech": "destroy_corpse_and_heal" },
+					{ "mech": "destroy_corpse_and_change_mana" }
 				],
 			
 				"stats": 	{	"hpPerc": -0.30	}
@@ -2627,13 +2689,23 @@
 			"addition": "duration",
 
 			"data": {	
-
 				"immunities": 
 				[ 
 					{ "type": "mechanic", "tags": [ "heal" ] },
 					{ "type": "mechanic", "tags": [ "heal_percent" ] },
+					{ "type": "mechanic", "tags": [ "heal_by_hero" ] },
 					{ "type": "mechanic", "tags": [ "vampirism" ] },
-					{ "type": "mechanic", "tags": [ "revive" ] }
+					{ "type": "mechanic", "tags": [ "revive" ] },
+					{ "type": "mechanic", "tags": [ "revive_percent" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_heal" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_change_mana" ] }
+				],
+
+				"disablers": 
+				[ 
+					{ "mech": "vampirism" },
+					{ "mech": "destroy_corpse_and_heal" },
+					{ "mech": "destroy_corpse_and_change_mana" }
 				]
 			}
 		},
@@ -2663,8 +2735,19 @@
 				[ 
 					{ "type": "mechanic", "tags": [ "heal" ] },
 					{ "type": "mechanic", "tags": [ "heal_percent" ] },
+					{ "type": "mechanic", "tags": [ "heal_by_hero" ] },
 					{ "type": "mechanic", "tags": [ "vampirism" ] },
-					{ "type": "mechanic", "tags": [ "revive" ] }
+					{ "type": "mechanic", "tags": [ "revive" ] },
+					{ "type": "mechanic", "tags": [ "revive_percent" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_heal" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_change_mana" ] }
+				],
+
+				"disablers": 
+				[ 
+					{ "mech": "vampirism" },
+					{ "mech": "destroy_corpse_and_heal" },
+					{ "mech": "destroy_corpse_and_change_mana" }
 				],
 			
 				"stats": 	{	"hpPerc": -0.15	}	}
@@ -2695,8 +2778,19 @@
 				[ 
 					{ "type": "mechanic", "tags": [ "heal" ] },
 					{ "type": "mechanic", "tags": [ "heal_percent" ] },
+					{ "type": "mechanic", "tags": [ "heal_by_hero" ] },
 					{ "type": "mechanic", "tags": [ "vampirism" ] },
-					{ "type": "mechanic", "tags": [ "revive" ] }
+					{ "type": "mechanic", "tags": [ "revive" ] },
+					{ "type": "mechanic", "tags": [ "revive_percent" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_heal" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_change_mana" ] }
+				],
+
+				"disablers": 
+				[ 
+					{ "mech": "vampirism" },
+					{ "mech": "destroy_corpse_and_heal" },
+					{ "mech": "destroy_corpse_and_change_mana" }
 				],
 			
 				"stats": 	{	"hpPerc": -0.30	}	}

@@ -7,7 +7,7 @@
 			"aiValue": 4060,
 			"aiValuePerDuration": 406,
 			
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"icon": "unfrozen_cultist_debuff_1_icon",
 			"name_": "unfrozen_cultist_ability_3_name",
@@ -31,7 +31,7 @@
 			"aiValue": 4060,
 			"aiValuePerDuration": 406,
 			
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"icon": "unfrozen_cultist_debuff_2_icon",
 			"name_": "unfrozen_cultist_ability_4_name",
@@ -58,7 +58,7 @@
 			"icon": "unfrozen_cultist_curse_icon",
 			"name_": "unfrozen_cultist_ability_1_name",
 			"description_": "unfrozen_cultist_curse_description",
-			"tags": [ "negative", "overTime_effect", "overTime_effect_curse" ],
+			"tags": [ "negative", "overTime_effect", "overTime_effect_curse", "activate_all_buff_actions_damage" ],
 			"isPositive": false,
 
 			"addition": "none",
@@ -77,7 +77,7 @@
 					
 					"damageDealer": 
 					{
-						"tags": [ "passive", "absolute_damage", "overTime_effect", "overTime_effect_curse" ],
+						"tags": [ "passive", "absolute_damage", "overTime_effect", "overTime_effect_curse", "activate_all_buff_actions_damage" ],
 						"triggerCounter": false,
 
 						"attackPatternSid": "attack_single_x100",
@@ -195,7 +195,7 @@
 			"aiValue": 5560,
 			"aiValuePerDuration": 556,
 			
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"vfxList": [ "effects/status/debuff_energy_unit" ],
 
@@ -222,7 +222,7 @@
 			"aiValue": 5560,
 			"aiValuePerDuration": 556,
 			
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"icon": "arbitrator_debuff_icon",
 			"name_": "arbitrator_passive_2_name",
@@ -268,7 +268,7 @@
 		{
 			"id": "unspeakable_buff",
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"aiValue": 20060,
 			"aiValuePerDuration": 2006,
@@ -277,9 +277,9 @@
 			"name_": "unspeakable_ability_4_name",
 			"description_": "unspeakable_buff_description",
 
-			"infinite": false, "hidden": false, "canDispel": true, "dontMimic": false, "dontTriggerAction": true, "keepOnDeath": true, "ignoreDurationBuffs": true,
+			"infinite": false, "hidden": false, "canDispel": true, "dontMimic": false, "dontTriggerAction": true, "keepOnDeath": true,
 
-			"tags": [ "positive" ],
+			"tags": [ "positive", "unspeakable_buff" ],
 			"isPositive": true,
 
 			"addition": "data",
@@ -292,7 +292,7 @@
 		{
 			"id": "unspeakable_debuff",
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"aiValue": 20060,
 			"aiValuePerDuration": 2006,
@@ -301,7 +301,7 @@
 			"name_": "unspeakable_ability_5_name",
 			"description_": "unspeakable_buff_description",
 
-			"infinite": false, "hidden": true, "canDispel": false, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": false, "ignoreDurationBuffs": true,
+			"infinite": false, "hidden": true, "canDispel": false, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": false,
 
 			"tags": [ "positive" ],
 			"isPositive": false,

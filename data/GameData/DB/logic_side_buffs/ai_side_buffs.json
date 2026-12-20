@@ -24,11 +24,11 @@
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "spellPower", "-4" ]
+					"parameters": [ "spellPower", "-2" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "intelligence", "-4" ]
+					"parameters": [ "intelligence", "-1" ]
 				},
 				{
 					"type": "heroStat",
@@ -37,6 +37,14 @@
 				{
 					"type": "heroStat",
 					"parameters": [ "manaRestoreBonusPercent", "0.05" ]
+				},
+				{ 
+					"type": "heroStat",
+					"parameters": [ "expPerBonus", "0.0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "restoreBattleLossesBonusPercent", "0.30" ]
 				},
 				{
 					"type": "heroStat",
@@ -95,11 +103,11 @@
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "spellPower", "-2" ]
+					"parameters": [ "spellPower", "-1" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "intelligence", "-2" ]
+					"parameters": [ "intelligence", "0" ]
 				},
 				{
 					"type": "heroStat",
@@ -108,6 +116,14 @@
 				{
 					"type": "heroStat",
 					"parameters": [ "manaRestoreBonusPercent", "0.10" ]
+				},
+				{ 
+					"type": "heroStat",
+					"parameters": [ "expPerBonus", "0.0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "restoreBattleLossesBonusPercent", "0.30" ]
 				},
 				{
 					"type": "heroStat",
@@ -158,6 +174,26 @@
 			[
 				{
 					"type": "heroStat",
+					"parameters": [ "magicCostSidSet", "neutral_magic_town_portal", "0", "-0.10" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicCostSidSet", "neutral_magic_dimension_door", "0", "-0.10" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicCostSidSet", "neutral_magic_second_sight", "0", "-0.10" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicCostSidSet", "neutral_magic_shadow_form", "0", "-0.10" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicCostSidSet", "night_18_magic_nairas_veil", "0", "-0.10" ]
+				},
+				{
+					"type": "heroStat",
 					"parameters": [ "offence", "0" ]
 				},
 				{
@@ -178,7 +214,15 @@
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "manaRestoreBonusPercent", "0.15" ]
+					"parameters": [ "manaRestoreBonusPercent", "0.12" ]
+				},
+				{ 
+					"type": "heroStat",
+					"parameters": [ "expPerBonus", "0.05" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "restoreBattleLossesBonusPercent", "0.30" ]
 				},
 				{
 					"type": "heroStat",
@@ -186,23 +230,27 @@
 				},
 				{
 					"type": "heroStat",
+					"parameters": [ "movementBonus", "0" ]
+				},
+				{
+					"type": "heroStat",
 					"parameters": [ "necromancyPerBonus", "-0.05" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "day", "3", "0" ]
+					"parameters": [ "magicSchoolSet", "day", "2", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "night", "3", "0" ]
+					"parameters": [ "magicSchoolSet", "night", "2", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "space", "3", "0" ]
+					"parameters": [ "magicSchoolSet", "space", "2", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "primal", "3", "0" ]
+					"parameters": [ "magicSchoolSet", "primal", "2", "0" ]
 				},
 				{
 					"type": "sideRes",
@@ -225,19 +273,39 @@
 			[
 				{
 					"type": "heroStat",
-					"parameters": [ "offence", "1" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_town_portal", "0", "-0.15" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "defence", "1" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_dimension_door", "0", "-0.15" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "spellPower", "1" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_second_sight", "0", "-0.15" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "intelligence", "1" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_shadow_form", "0", "-0.15" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicCostSidSet", "night_18_magic_nairas_veil", "0", "-0.15" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "offence", "0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "defence", "0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "spellPower", "0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "intelligence", "0" ]
 				},
 				{
 					"type": "heroStat",
@@ -245,11 +313,19 @@
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "manaRestoreBonusPercent", "0.20" ]
+					"parameters": [ "manaRestoreBonusPercent", "0.14" ]
+				},
+				{ 
+					"type": "heroStat",
+					"parameters": [ "expPerBonus", "0.10" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicCdBonus", "-1" ]
+					"parameters": [ "restoreBattleLossesBonusPercent", "0.30" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicCdBonus", "0" ]
 				},
 				{
 					"type": "heroStat",
@@ -257,19 +333,23 @@
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "day", "4", "0" ]
+					"parameters": [ "magicSchoolSet", "day", "3", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "night", "4", "0" ]
+					"parameters": [ "magicSchoolSet", "night", "3", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "space", "4", "0" ]
+					"parameters": [ "magicSchoolSet", "space", "3", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "primal", "4", "0" ]
+					"parameters": [ "magicSchoolSet", "primal", "3", "0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicSchoolSet", "neutral", "3", "0" ]
 				},
 				{
 					"type": "sideRes",
@@ -292,31 +372,59 @@
 			[
 				{
 					"type": "heroStat",
-					"parameters": [ "offence", "2" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_town_portal", "0", "-0.20" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "defence", "2" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_dimension_door", "0", "-0.20" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "spellPower", "2" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_second_sight", "0", "-0.20" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "intelligence", "2" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_shadow_form", "0", "-0.20" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "statsNum", "1" ]
+					"parameters": [ "magicCostSidSet", "night_18_magic_nairas_veil", "0", "-0.20" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "manaRestoreBonusPercent", "0.25" ]
+					"parameters": [ "offence", "1" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicCdBonus", "-2" ]
+					"parameters": [ "defence", "1" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "spellPower", "1" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "intelligence", "1" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "statsNum", "0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "manaRestoreBonusPercent", "0.16" ]
+				},
+				{ 
+					"type": "heroStat",
+					"parameters": [ "expPerBonus", "0.20" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "restoreBattleLossesBonusPercent", "0.30" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicCdBonus", "-1" ]
 				},
 				{
 					"type": "heroStat",
@@ -324,19 +432,23 @@
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "day", "5", "1" ]
+					"parameters": [ "magicSchoolSet", "day", "4", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "night", "5", "1" ]
+					"parameters": [ "magicSchoolSet", "night", "4", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "space", "5", "1" ]
+					"parameters": [ "magicSchoolSet", "space", "4", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "primal", "5", "1" ]
+					"parameters": [ "magicSchoolSet", "primal", "4", "0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicSchoolSet", "neutral", "4", "0" ]
 				},
 				{
 					"type": "sideRes",
@@ -368,11 +480,11 @@
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "spellPower", "-4" ]
+					"parameters": [ "spellPower", "-2" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "intelligence", "-4" ]
+					"parameters": [ "intelligence", "-1" ]
 				},
 				{
 					"type": "heroStat",
@@ -381,6 +493,14 @@
 				{
 					"type": "heroStat",
 					"parameters": [ "manaRestoreBonusPercent", "0.05" ]
+				},
+				{ 
+					"type": "heroStat",
+					"parameters": [ "expPerBonus", "0.0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "restoreBattleLossesBonusPercent", "0.30" ]
 				},
 				{
 					"type": "heroStat",
@@ -439,11 +559,11 @@
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "spellPower", "-2" ]
+					"parameters": [ "spellPower", "-1" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "intelligence", "-2" ]
+					"parameters": [ "intelligence", "0" ]
 				},
 				{
 					"type": "heroStat",
@@ -453,9 +573,21 @@
 					"type": "heroStat",
 					"parameters": [ "manaRestoreBonusPercent", "0.10" ]
 				},
+				{ 
+					"type": "heroStat",
+					"parameters": [ "expPerBonus", "0.0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "restoreBattleLossesBonusPercent", "0.30" ]
+				},
 				{
 					"type": "heroStat",
 					"parameters": [ "magicCdBonus", "1" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "movementBonus", "-15" ]
 				},
 				{
 					"type": "heroStat",
@@ -498,6 +630,26 @@
 			[
 				{
 					"type": "heroStat",
+					"parameters": [ "magicCostSidSet", "neutral_magic_town_portal", "0", "-0.10" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicCostSidSet", "neutral_magic_dimension_door", "0", "-0.10" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicCostSidSet", "neutral_magic_second_sight", "0", "-0.10" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicCostSidSet", "neutral_magic_shadow_form", "0", "-0.10" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicCostSidSet", "night_18_magic_nairas_veil", "0", "-0.10" ]
+				},
+				{
+					"type": "heroStat",
 					"parameters": [ "offence", "0" ]
 				},
 				{
@@ -518,7 +670,15 @@
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "manaRestoreBonusPercent", "0.15" ]
+					"parameters": [ "manaRestoreBonusPercent", "0.12" ]
+				},
+				{ 
+					"type": "heroStat",
+					"parameters": [ "expPerBonus", "0.05" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "restoreBattleLossesBonusPercent", "0.30" ]
 				},
 				{
 					"type": "heroStat",
@@ -526,23 +686,27 @@
 				},
 				{
 					"type": "heroStat",
+					"parameters": [ "movementBonus", "0" ]
+				},
+				{
+					"type": "heroStat",
 					"parameters": [ "necromancyPerBonus", "-0.05" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "day", "3", "0" ]
+					"parameters": [ "magicSchoolSet", "day", "2", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "night", "3", "0" ]
+					"parameters": [ "magicSchoolSet", "night", "2", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "space", "3", "0" ]
+					"parameters": [ "magicSchoolSet", "space", "2", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "primal", "3", "0" ]
+					"parameters": [ "magicSchoolSet", "primal", "2", "0" ]
 				},
 				{
 					"type": "sideRes",
@@ -565,19 +729,39 @@
 			[
 				{
 					"type": "heroStat",
-					"parameters": [ "offence", "1" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_town_portal", "0", "-0.15" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "defence", "1" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_dimension_door", "0", "-0.15" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "spellPower", "1" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_second_sight", "0", "-0.15" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "intelligence", "1" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_shadow_form", "0", "-0.15" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicCostSidSet", "night_18_magic_nairas_veil", "0", "-0.15" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "offence", "0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "defence", "0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "spellPower", "0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "intelligence", "0" ]
 				},
 				{
 					"type": "heroStat",
@@ -585,11 +769,19 @@
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "manaRestoreBonusPercent", "0.20" ]
+					"parameters": [ "manaRestoreBonusPercent", "0.14" ]
+				},
+				{ 
+					"type": "heroStat",
+					"parameters": [ "expPerBonus", "0.10" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicCdBonus", "-1" ]
+					"parameters": [ "restoreBattleLossesBonusPercent", "0.30" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicCdBonus", "0" ]
 				},
 				{
 					"type": "heroStat",
@@ -597,19 +789,23 @@
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "day", "4", "0" ]
+					"parameters": [ "magicSchoolSet", "day", "3", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "night", "4", "0" ]
+					"parameters": [ "magicSchoolSet", "night", "3", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "space", "4", "0" ]
+					"parameters": [ "magicSchoolSet", "space", "3", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "primal", "4", "0" ]
+					"parameters": [ "magicSchoolSet", "primal", "3", "0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicSchoolSet", "neutral", "3", "0" ]
 				},
 				{
 					"type": "sideRes",
@@ -632,31 +828,59 @@
 			[
 				{
 					"type": "heroStat",
-					"parameters": [ "offence", "2" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_town_portal", "0", "-0.20" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "defence", "2" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_dimension_door", "0", "-0.20" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "spellPower", "2" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_second_sight", "0", "-0.20" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "intelligence", "2" ]
+					"parameters": [ "magicCostSidSet", "neutral_magic_shadow_form", "0", "-0.20" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "statsNum", "1" ]
+					"parameters": [ "magicCostSidSet", "night_18_magic_nairas_veil", "0", "-0.20" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "manaRestoreBonusPercent", "0.25" ]
+					"parameters": [ "offence", "1" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicCdBonus", "-2" ]
+					"parameters": [ "defence", "1" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "spellPower", "1" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "intelligence", "1" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "statsNum", "0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "manaRestoreBonusPercent", "0.16" ]
+				},
+				{ 
+					"type": "heroStat",
+					"parameters": [ "expPerBonus", "0.20" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "restoreBattleLossesBonusPercent", "0.30" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicCdBonus", "-1" ]
 				},
 				{
 					"type": "heroStat",
@@ -664,19 +888,23 @@
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "day", "5", "1" ]
+					"parameters": [ "magicSchoolSet", "day", "4", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "night", "5", "1" ]
+					"parameters": [ "magicSchoolSet", "night", "4", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "space", "5", "1" ]
+					"parameters": [ "magicSchoolSet", "space", "4", "0" ]
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "magicSchoolSet", "primal", "5", "1" ]
+					"parameters": [ "magicSchoolSet", "primal", "4", "0" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "magicSchoolSet", "neutral", "4", "0" ]
 				},
 				{
 					"type": "sideRes",

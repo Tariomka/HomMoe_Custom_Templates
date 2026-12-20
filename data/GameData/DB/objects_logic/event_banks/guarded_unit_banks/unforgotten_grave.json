@@ -17,16 +17,17 @@
 				{
 					"rollChance": 25,
 					"value": 4000,
+					"aiValue": 20000,
 					"customGuardValue": 5950,
 
 					"guardUnits":
 					[
-						{ "sid": "pet", "amount": 14 },
-						{ "sid": "pet", "amount": 14 },
-						{ "sid": "pet", "amount": 14 },
-						{ "sid": "pet", "amount": 14 },
-						{ "sid": "pet", "amount": 14 },
-						{ "sid": "pet", "amount": 14 }
+						{ "sid": "pet", "amount": 20 },
+						{ "sid": "pet", "amount": 20 },
+						{ "sid": "pet", "amount": 20 },
+						{ "sid": "pet", "amount": 20 },
+						{ "sid": "pet", "amount": 20 },
+						{ "sid": "pet", "amount": 20 }
 					],
 
 					"rewardSet":
@@ -55,16 +56,17 @@
 				{
 					"rollChance": 25,
 					"value": 8000,
+					"aiValue": 40000,
 					"customGuardValue": 5950,
 
 					"guardUnits":
 					[
-						{ "sid": "pet", "amount": 28 },
-						{ "sid": "pet_upg", "amount": 28 },
-						{ "sid": "pet", "amount": 28 },
-						{ "sid": "pet", "amount": 28 },
-						{ "sid": "pet_upg_alt", "amount": 28 },
-						{ "sid": "pet", "amount": 28 }
+						{ "sid": "pet", "amount": 35 },
+						{ "sid": "pet", "amount": 35 },
+						{ "sid": "pet", "amount": 35 },
+						{ "sid": "pet", "amount": 35 },
+						{ "sid": "pet", "amount": 35 },
+						{ "sid": "pet", "amount": 35 }
 					],
 
 					"rewardSet":
@@ -93,16 +95,17 @@
 				{
 					"rollChance": 25,
 					"value": 12000,
+					"aiValue": 60000,
 					"customGuardValue": 5950,
 
 					"guardUnits":
 					[
-						{ "sid": "pet", "amount": 40 },
-						{ "sid": "pet_upg_alt", "amount": 40 },
-						{ "sid": "pet", "amount": 40 },
-						{ "sid": "pet", "amount": 40 },
-						{ "sid": "pet_upg", "amount": 40 },
-						{ "sid": "pet", "amount": 40 }
+						{ "sid": "pet", "amount": 47 },
+						{ "sid": "pet_upg_alt", "amount": 47 },
+						{ "sid": "pet", "amount": 47 },
+						{ "sid": "pet", "amount": 47 },
+						{ "sid": "pet_upg", "amount": 47 },
+						{ "sid": "pet", "amount": 47 }
 					],
 
 					"rewardSet":
@@ -131,16 +134,17 @@
 				{
 					"rollChance": 15,
 					"value": 16000,
+					"aiValue": 80000,
 					"customGuardValue": 5950,
 
 					"guardUnits":
 					[
-						{ "sid": "pet_upg", "amount": 50 },
-						{ "sid": "pet", "amount": 50 },
-						{ "sid": "pet_upg_alt", "amount": 50 },
-						{ "sid": "pet_upg_alt", "amount": 50 },
-						{ "sid": "pet", "amount": 50 },
-						{ "sid": "pet_upg", "amount": 50 }
+						{ "sid": "pet_upg", "amount": 56 },
+						{ "sid": "pet", "amount": 56 },
+						{ "sid": "pet_upg_alt", "amount": 56 },
+						{ "sid": "pet_upg_alt", "amount": 56 },
+						{ "sid": "pet", "amount": 56 },
+						{ "sid": "pet_upg", "amount": 56 }
 					],
 
 					"rewardSet":

@@ -7,7 +7,7 @@
 			"variants": 
 			[
 				{
-					"rollChance": 15,
+					"rollChance": 0,
 					"value": 5000,
 
 					"guardUnits": [],
@@ -37,7 +37,7 @@
 					}
 				},
 				{
-					"rollChance": 15,
+					"rollChance": 0,
 					"value": 10000,
 
 					"guardUnits": [],
@@ -67,7 +67,7 @@
 					}
 				},
 				{
-					"rollChance": 15,
+					"rollChance": 0,
 					"value": 15000,
 
 					"guardUnits": [],
@@ -97,7 +97,7 @@
 					}
 				},
 				{
-					"rollChance": 15,
+					"rollChance": 0,
 					"value": 20000,
 
 					"guardUnits": [],
@@ -130,7 +130,7 @@
 
 
 				{
-					"rollChance": 30,
+					"rollChance": 0,
 					"value": 6000,
 					
 					"guardUnits": [],
@@ -160,7 +160,7 @@
 					}
 				},
 				{
-					"rollChance": 30,
+					"rollChance": 0,
 					"value": 12000,
 					
 					"guardUnits": [],
@@ -190,7 +190,7 @@
 					}
 				},
 				{
-					"rollChance": 30,
+					"rollChance": 0,
 					"value": 18000,
 					
 					"guardUnits": [],
@@ -220,7 +220,7 @@
 					}
 				},
 				{
-					"rollChance": 30,
+					"rollChance": 0,
 					"value": 24000,
 					
 					"guardUnits": [],
@@ -253,7 +253,7 @@
 
 
 				{
-					"rollChance": 12,
+					"rollChance": 0,
 					"value": 5000,
 					"aiValue": 15000,
 					
@@ -284,7 +284,7 @@
 					}
 				},
 				{
-					"rollChance": 12,
+					"rollChance": 0,
 					"value": 7500,
 					"aiValue": 22500,
 					
@@ -315,7 +315,7 @@
 					}
 				},
 				{
-					"rollChance": 12,
+					"rollChance": 0,
 					"value": 10500,
 					"aiValue": 31500,
 					
@@ -346,7 +346,7 @@
 					}
 				},
 				{
-					"rollChance": 12,
+					"rollChance": 0,
 					"value": 14000,
 					"aiValue": 42000,
 					
@@ -377,7 +377,7 @@
 					}
 				},
 				{
-					"rollChance": 12,
+					"rollChance": 0,
 					"value": 18000,
 					"aiValue": 54000,
 					
@@ -408,7 +408,7 @@
 					}
 				},
 				{
-					"rollChance": 12,
+					"rollChance": 0,
 					"value": 22500,
 					"aiValue": 67500,
 					
@@ -439,7 +439,7 @@
 					}
 				},
 				{
-					"rollChance": 12,
+					"rollChance": 0,
 					"value": 27500,
 					"aiValue": 82500,
 					
@@ -473,7 +473,7 @@
 
 
 				{
-					"rollChance": 5,
+					"rollChance": 0,
 					"value": 10000,
 					
 					"guardUnits": [],
@@ -506,7 +506,7 @@
 
 
 				{
-					"rollChance": 5,
+					"rollChance": 0,
 					"value": 20000,
 					
 					"guardUnits": [],
@@ -539,7 +539,7 @@
 
 
 				{
-					"rollChance": 5,
+					"rollChance": 0,
 					"value": 30000,
 					
 					"guardUnits": [],
@@ -572,7 +572,7 @@
 
 
 				{
-					"rollChance": 5,
+					"rollChance": 0,
 					"value": 40000,
 					
 					"guardUnits": [],
@@ -605,7 +605,7 @@
 
 
 				{
-					"rollChance": 10,
+					"rollChance": 0,
 					"value": 20000,
 					
 					"guardUnits": [],
@@ -635,7 +635,7 @@
 					}
 				},
 				{
-					"rollChance": 10,
+					"rollChance": 0,
 					"value": 20000,
 					
 					"guardUnits": [],
@@ -665,7 +665,7 @@
 					}
 				},
 				{
-					"rollChance": 10,
+					"rollChance": 0,
 					"value": 20000,
 					
 					"guardUnits": [],
@@ -695,7 +695,7 @@
 					}
 				},
 				{
-					"rollChance": 10,
+					"rollChance": 0,
 					"value": 20000,
 					
 					"guardUnits": [],
@@ -726,7 +726,7 @@
 				},
 
 				{
-					"rollChance": 10,
+					"rollChance": 0,
 					"value": 9000,
 					
 					"guardUnits": [],
@@ -757,7 +757,7 @@
 				},
 
 				{
-					"rollChance": 9,
+					"rollChance": 0,
 					"value": 13500,
 					
 					"guardUnits": [],
@@ -788,7 +788,7 @@
 				},
 
 				{
-					"rollChance": 8,
+					"rollChance": 0,
 					"value": 18000,
 					
 					"guardUnits": [],
@@ -819,7 +819,7 @@
 				},
 
 				{
-					"rollChance": 7,
+					"rollChance": 0,
 					"value": 22500,
 					
 					"guardUnits": [],
@@ -850,7 +850,7 @@
 				},
 
 				{
-					"rollChance": 6,
+					"rollChance": 0,
 					"value": 27000,
 					
 					"guardUnits": [],
@@ -1139,268 +1139,452 @@
 						]
 					}
 				},
-
-
 				
 
 
+
 				{
-					"rollChance": 0,
-					"value": 1500,
-					
+					"rollChance": 15,
+					"value": 6000,
+
 					"guardUnits": [],
 
 					"rewardSet":
 					{
-						"rewardSetShowType": "Invisible",
-						"rewardSetApplyType": "ForAll",
-						"rewardSetCancelType": "CancelAndDelete",
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
 						"label": "pandora_box_label",
 						
 						"rewards":
 						[
 							{
-								"rewardType": "HeroBoxUnitsReward",
-								"rewardShowType": "InWindow",
-								"applyRewardFloating": false,
-								
-								"rewardIcon": "default",
-								"rewardName": "default",
-								"rewardDesc": "default",
-								"rewardNotificationDesc": "unitReward_notification",
-
-								"parameters": [ "lich", "flicker", "avatar_of_war" ]
-							}
-						]
-					}
-				},
-				{
-					"rollChance": 0,
-					"value": 2000,
-					
-					"guardUnits": [],
-
-					"rewardSet":
-					{
-						"rewardSetShowType": "Invisible",
-						"rewardSetApplyType": "ForAll",
-						"rewardSetCancelType": "CancelAndDelete",
-						"label": "pandora_box_label",
-						
-						"rewards":
-						[
-							{
-								"rewardType": "MovePointsAdditionReward",
+								"rewardType": "SideResReward",
 								"rewardShowType": "Invisible",
 								"applyRewardFloating": true,
 								
-								"rewardIcon": "default",
-								"rewardName": "default",
-								"rewardDesc": "default",
-								"rewardNotificationDesc": "movePointsReward_notification",
-
-								"parameters": [ "300" ]
-							}
-						]
-					}
-				},
-				{
-					"rollChance": 0,
-					"value": 2000,
-					
-					"guardUnits": [],
-
-					"rewardSet":
-					{
-						"rewardSetShowType": "Invisible",
-						"rewardSetApplyType": "ForAll",
-						"rewardSetCancelType": "CancelAndDelete",
-						"label": "pandora_box_label",
-						
-						"rewards":
-						[
+								"rewardIcon": "Reward_Icon_Gold",
+								"rewardName": "pandora_box_1_1_name",
+								"rewardDesc": "pandora_box_1_1_desc",
+								"rewardNotificationDesc": "resReward_notification",
+								
+								"parameters": [ "gold", "5000" ]
+							},
 							{
-								"rewardType": "ManaAdditionReward",
+								"rewardType": "SideResReward",
 								"rewardShowType": "Invisible",
 								"applyRewardFloating": true,
 								
-								"rewardIcon": "default",
-								"rewardName": "default",
-								"rewardDesc": "default",
-								"rewardNotificationDesc": "manaReward_notification",
-
-								"parameters": [ "1000", "true" ]
-							}
-						]
-					}
-				},
-				{
-					"rollChance": 0,
-					"value": 2000,
-					
-					"guardUnits": [],
-
-					"rewardSet":
-					{
-						"rewardSetShowType": "Invisible",
-						"rewardSetApplyType": "ForAll",
-						"rewardSetCancelType": "CancelAndDelete",
-						"label": "pandora_box_label",
-						
-						"rewards":
-						[
+								"rewardIcon": "Reward_Icon_Res",
+								"rewardName": "pandora_box_1_2_name",
+								"rewardDesc": "pandora_box_1_2_desc",
+								"rewardNotificationDesc": "resReward_notification",
+								
+								"parameters": [ "wood", "3", "ore", "3", "gemstones", "3", "mercury", "3", "crystals", "3" ]
+							},
 							{
-								"rewardType": "ManaPercentSettingReward",
+								"rewardType": "SideResReward",
 								"rewardShowType": "Invisible",
 								"applyRewardFloating": true,
 								
-								"rewardIcon": "default",
-								"rewardName": "default",
-								"rewardDesc": "default",
-								"rewardNotificationDesc": "manaReward_notification",
-
-								"parameters": [ "0.8" ]
+								"rewardIcon": "Reward_Icon_AlchemicalDust",
+								"rewardName": "pandora_box_1_3_name",
+								"rewardDesc": "pandora_box_1_3_desc",
+								"rewardNotificationDesc": "resReward_notification",
+								
+								"parameters": [ "dust", "40" ]
 							}
 						]
 					}
 				},
 				{
-					"rollChance": 0,
-					"value": 2000,
-					
+					"rollChance": 15,
+					"value": 12000,
+
 					"guardUnits": [],
 
 					"rewardSet":
 					{
-						"rewardSetShowType": "Invisible",
-						"rewardSetApplyType": "ForAll",
-						"rewardSetCancelType": "CancelAndDelete",
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
 						"label": "pandora_box_label",
 						
 						"rewards":
 						[
 							{
-								"rewardType": "HeroMagicAdditionReward",
-								"rewardShowType": "InWindow",
-								"applyRewardFloating": false,
+								"rewardType": "SideResReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
 								
-								"rewardIcon": "default",
-								"rewardName": "default",
-								"rewardDesc": "default",
-								"rewardNotificationDesc": "spellReward_notification",
+								"rewardIcon": "Reward_Icon_Gold",
+								"rewardName": "pandora_box_1_1_name",
+								"rewardDesc": "pandora_box_1_1_desc",
+								"rewardNotificationDesc": "resReward_notification",
 
-								"parameters":
-								[
-									"night_2_magic_web",
-									"primal_1_magic_thunderbolt",
-									"primal_4_magic_fire_globe",
-									"day_1_magic_healing_water",
-									"day_8_magic_taunt",
-									"primal_7_magic_wall_of_flame",
-									"night_11_magic_vulnerability",
-									"day_12_magic_radiant_armor",
-									"night_16_magic_shadow_army"
-								]
+								"parameters": [ "gold", "10000" ]
+							},
+							{
+								"rewardType": "SideResReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Res",
+								"rewardName": "pandora_box_1_2_name",
+								"rewardDesc": "pandora_box_1_2_desc",
+								"rewardNotificationDesc": "resReward_notification",
+								
+								"parameters": [ "wood", "6", "ore", "6", "gemstones", "6", "mercury", "6", "crystals", "6" ]
+							},
+							{
+								"rewardType": "SideResReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_AlchemicalDust",
+								"rewardName": "pandora_box_1_3_name",
+								"rewardDesc": "pandora_box_1_3_desc",
+								"rewardNotificationDesc": "resReward_notification",
+								
+								"parameters": [ "dust", "80" ]
 							}
 						]
 					}
 				},
 				{
-					"rollChance": 0,
-					"value": 2000,
+					"rollChance": 15,
+					"value": 18000,
+
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "SideResReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Gold",
+								"rewardName": "pandora_box_1_1_name",
+								"rewardDesc": "pandora_box_1_1_desc",
+								"rewardNotificationDesc": "resReward_notification",
+
+								"parameters": [ "gold", "15000" ]
+							},
+							{
+								"rewardType": "SideResReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Res",
+								"rewardName": "pandora_box_1_2_name",
+								"rewardDesc": "pandora_box_1_2_desc",
+								"rewardNotificationDesc": "resReward_notification",
+								
+								"parameters": [ "wood", "9", "ore", "9", "gemstones", "9", "mercury", "9", "crystals", "9" ]
+							},
+							{
+								"rewardType": "SideResReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_AlchemicalDust",
+								"rewardName": "pandora_box_1_3_name",
+								"rewardDesc": "pandora_box_1_3_desc",
+								"rewardNotificationDesc": "resReward_notification",
+								
+								"parameters": [ "dust", "120" ]
+							}
+						]
+					}
+				},
+				{
+					"rollChance": 15,
+					"value": 24000,
+
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "SideResReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Gold",
+								"rewardName": "pandora_box_1_1_name",
+								"rewardDesc": "pandora_box_1_1_desc",
+								"rewardNotificationDesc": "resReward_notification",
+
+								"parameters": [ "gold", "20000" ]
+							},
+							{
+								"rewardType": "SideResReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Res",
+								"rewardName": "pandora_box_1_2_name",
+								"rewardDesc": "pandora_box_1_2_desc",
+								"rewardNotificationDesc": "resReward_notification",
+								
+								"parameters": [ "wood", "12", "ore", "12", "gemstones", "12", "mercury", "12", "crystals", "12" ]
+							},
+							{
+								"rewardType": "SideResReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_AlchemicalDust",
+								"rewardName": "pandora_box_1_3_name",
+								"rewardDesc": "pandora_box_1_3_desc",
+								"rewardNotificationDesc": "resReward_notification",
+								
+								"parameters": [ "dust", "160" ]
+							}
+						]
+					}
+				},
+
+
+
+				{
+					"rollChance": 30,
+					"value": 7500,
 					
 					"guardUnits": [],
 
 					"rewardSet":
 					{
-						"rewardSetShowType": "Invisible",
-						"rewardSetApplyType": "ForAll",
-						"rewardSetCancelType": "CancelAndDelete",
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
 						"label": "pandora_box_label",
 						
 						"rewards":
 						[
+							{
+								"rewardType": "HeroExpReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_EXP",
+								"rewardName": "pandora_box_2_1_name",
+								"rewardDesc": "pandora_box_2_1_desc",
+								"rewardNotificationDesc": "expReward_notification",
+
+								"parameters": [ "5000" ]
+							},
 							{
 								"rewardType": "SideExpReward",
 								"rewardShowType": "Invisible",
 								"applyRewardFloating": true,
 								
-								"rewardIcon": "default",
-								"rewardName": "default",
-								"rewardDesc": "default",
-								"rewardNotificationDesc": "sideExpReward_notification",
+								"rewardIcon": "Reward_Icon_LawsPoints",
+								"rewardName": "pandora_box_2_2_name",
+								"rewardDesc": "pandora_box_2_2_desc",
+								"rewardNotificationDesc": "expReward_notification",
 
-								"parameters": [ "1000" ]
-							}
-						]
-					}
-				},
-				{
-					"rollChance": 0,
-					"value": 2000,
-					
-					"guardUnits": [],
-
-					"rewardSet":
-					{
-						"rewardSetShowType": "Invisible",
-						"rewardSetApplyType": "ForAll",
-						"rewardSetCancelType": "CancelAndDelete",
-						"label": "pandora_box_label",
-						
-						"rewards":
-						[
+								"parameters": [ "2000" ]
+							},
 							{
-								"rewardType": "SideExpToLevelUpReward",
+								"rewardType": "SideAstrologyExpReward",
 								"rewardShowType": "Invisible",
 								"applyRewardFloating": true,
 								
-								"rewardIcon": "default",
-								"rewardName": "default",
-								"rewardDesc": "default",
-								"rewardNotificationDesc": "default",
+								"rewardIcon": "Reward_Icon_MagicPoints",
+								"rewardName": "pandora_box_2_3_name",
+								"rewardDesc": "pandora_box_2_3_desc",
+								"rewardNotificationDesc": "expReward_notification",
 
-								"parameters": [ "false" ]
+								"parameters": [ "2000" ]
 							}
 						]
 					}
 				},
 				{
-					"rollChance": 0,
-					"value": 2000,
+					"rollChance": 30,
+					"value": 15000,
 					
 					"guardUnits": [],
 
 					"rewardSet":
 					{
-						"rewardSetShowType": "Invisible",
-						"rewardSetApplyType": "ForAll",
-						"rewardSetCancelType": "CancelAndDelete",
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
 						"label": "pandora_box_label",
 						
 						"rewards":
 						[
 							{
-								"rewardType": "HeroRandomItemsReward",
+								"rewardType": "HeroExpReward",
 								"rewardShowType": "Invisible",
 								"applyRewardFloating": true,
 								
-								"rewardIcon": "default",
-								"rewardName": "default",
-								"rewardDesc": "default",
-								"rewardNotificationDesc": "itemReward_notification",
+								"rewardIcon": "Reward_Icon_EXP",
+								"rewardName": "pandora_box_2_1_name",
+								"rewardDesc": "pandora_box_2_1_desc",
+								"rewardNotificationDesc": "expReward_notification",
 
-								"parameters":
-								[
-									"common"
-								]
+								"parameters": [ "10000" ]
+							},
+							{
+								"rewardType": "SideExpReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_LawsPoints",
+								"rewardName": "pandora_box_2_2_name",
+								"rewardDesc": "pandora_box_2_2_desc",
+								"rewardNotificationDesc": "expReward_notification",
+
+								"parameters": [ "4000" ]
+							},
+							{
+								"rewardType": "SideAstrologyExpReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_MagicPoints",
+								"rewardName": "pandora_box_2_3_name",
+								"rewardDesc": "pandora_box_2_3_desc",
+								"rewardNotificationDesc": "expReward_notification",
+
+								"parameters": [ "4000" ]
 							}
 						]
 					}
 				},
 				{
-					"rollChance": 0,
-					"value": 1500,
+					"rollChance": 30,
+					"value": 22500,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroExpReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_EXP",
+								"rewardName": "pandora_box_2_1_name",
+								"rewardDesc": "pandora_box_2_1_desc",
+								"rewardNotificationDesc": "expReward_notification",
+
+								"parameters": [ "15000" ]
+							},
+							{
+								"rewardType": "SideExpReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_LawsPoints",
+								"rewardName": "pandora_box_2_2_name",
+								"rewardDesc": "pandora_box_2_2_desc",
+								"rewardNotificationDesc": "expReward_notification",
+
+								"parameters": [ "6000" ]
+							},
+							{
+								"rewardType": "SideAstrologyExpReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_MagicPoints",
+								"rewardName": "pandora_box_2_3_name",
+								"rewardDesc": "pandora_box_2_3_desc",
+								"rewardNotificationDesc": "expReward_notification",
+
+								"parameters": [ "6000" ]
+							}
+						]
+					}
+				},
+				{
+					"rollChance": 30,
+					"value": 30000,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroExpReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_EXP",
+								"rewardName": "pandora_box_2_1_name",
+								"rewardDesc": "pandora_box_2_1_desc",
+								"rewardNotificationDesc": "expReward_notification",
+
+								"parameters": [ "20000" ]
+							},
+							{
+								"rewardType": "SideExpReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_LawsPoints",
+								"rewardName": "pandora_box_2_2_name",
+								"rewardDesc": "pandora_box_2_2_desc",
+								"rewardNotificationDesc": "expReward_notification",
+
+								"parameters": [ "8000" ]
+							},
+							{
+								"rewardType": "SideAstrologyExpReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_MagicPoints",
+								"rewardName": "pandora_box_2_3_name",
+								"rewardDesc": "pandora_box_2_3_desc",
+								"rewardNotificationDesc": "expReward_notification",
+
+								"parameters": [ "8000" ]
+							}
+						]
+					}
+				},
+
+
+
+				{
+					"rollChance": 12,
+					"value": 5000,
+					"aiValue": 15000,
 					
 					"guardUnits": [],
 
@@ -1414,8 +1598,8 @@
 						"rewards":
 						[
 							{
-								"rewardType": "HeroBoxUnitsReward",
-								"rewardShowType": "InWindow",
+								"rewardType": "HeroBoxOptionalVersionUnitReward",
+								"rewardShowType": "Invisible",
 								"applyRewardFloating": false,
 								
 								"rewardIcon": "default",
@@ -1423,11 +1607,830 @@
 								"rewardDesc": "default",
 								"rewardNotificationDesc": "unitReward_notification",
 
-								"parameters": [ "lich", "flicker", "avatar_of_war" ]
+								"parameters": [ "1" ]
 							}
 						]
 					}
 				},
+				{
+					"rollChance": 12,
+					"value": 7500,
+					"aiValue": 22500,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Invisible",
+						"rewardSetApplyType": "ForAll",
+						"rewardSetCancelType": "CancelAndDelete",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroBoxOptionalVersionUnitReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "default",
+								"rewardName": "default",
+								"rewardDesc": "default",
+								"rewardNotificationDesc": "unitReward_notification",
+
+								"parameters": [ "2" ]
+							}
+						]
+					}
+				},
+				{
+					"rollChance": 12,
+					"value": 10500,
+					"aiValue": 31500,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Invisible",
+						"rewardSetApplyType": "ForAll",
+						"rewardSetCancelType": "CancelAndDelete",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroBoxOptionalVersionUnitReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "default",
+								"rewardName": "default",
+								"rewardDesc": "default",
+								"rewardNotificationDesc": "unitReward_notification",
+
+								"parameters": [ "3" ]
+							}
+						]
+					}
+				},
+				{
+					"rollChance": 12,
+					"value": 14000,
+					"aiValue": 42000,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Invisible",
+						"rewardSetApplyType": "ForAll",
+						"rewardSetCancelType": "CancelAndDelete",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroBoxOptionalVersionUnitReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "default",
+								"rewardName": "default",
+								"rewardDesc": "default",
+								"rewardNotificationDesc": "unitReward_notification",
+
+								"parameters": [ "4" ]
+							}
+						]
+					}
+				},
+				{
+					"rollChance": 12,
+					"value": 18000,
+					"aiValue": 54000,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Invisible",
+						"rewardSetApplyType": "ForAll",
+						"rewardSetCancelType": "CancelAndDelete",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroBoxOptionalVersionUnitReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "default",
+								"rewardName": "default",
+								"rewardDesc": "default",
+								"rewardNotificationDesc": "unitReward_notification",
+
+								"parameters": [ "5" ]
+							}
+						]
+					}
+				},
+				{
+					"rollChance": 12,
+					"value": 22500,
+					"aiValue": 67500,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Invisible",
+						"rewardSetApplyType": "ForAll",
+						"rewardSetCancelType": "CancelAndDelete",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroBoxOptionalVersionUnitReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "default",
+								"rewardName": "default",
+								"rewardDesc": "default",
+								"rewardNotificationDesc": "unitReward_notification",
+
+								"parameters": [ "6" ]
+							}
+						]
+					}
+				},
+				{
+					"rollChance": 12,
+					"value": 27500,
+					"aiValue": 82500,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Invisible",
+						"rewardSetApplyType": "ForAll",
+						"rewardSetCancelType": "CancelAndDelete",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroBoxOptionalVersionUnitReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "default",
+								"rewardName": "default",
+								"rewardDesc": "default",
+								"rewardNotificationDesc": "unitReward_notification",
+
+								"parameters": [ "7" ]
+							}
+						]
+					}
+				},
+
+
+
+				{
+					"rollChance": 5,
+					"value": 8000,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroStatsReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Attack",
+								"rewardName": "pandora_box_4_1_name",
+								"rewardDesc": "pandora_box_4_1_desc_1",
+								"rewardNotificationDesc": "statReward_notification",
+
+								"parameters": [ "offence", "4" ]
+							},
+							{
+								"rewardType": "HeroStatsReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "all_stats",
+								"rewardName": "pandora_box_4_7_name",
+								"rewardDesc": "pandora_box_4_7_desc_1",
+								"rewardNotificationDesc": "statReward_notification",
+
+								"parameters": [ "offence", "2", "defence", "2" ]
+							},
+							{
+								"rewardType": "HeroStatsReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Defence",
+								"rewardName": "pandora_box_4_2_name",
+								"rewardDesc": "pandora_box_4_2_desc_1",
+								"rewardNotificationDesc": "statReward_notification",
+
+								"parameters": [ "defence", "4" ]
+							}
+						]
+					}
+				},
+
+
+
+				{
+					"rollChance": 5,
+					"value": 8000,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroStatsReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Spellpower",
+								"rewardName": "pandora_box_4_3_name",
+								"rewardDesc": "pandora_box_4_3_desc_1",
+								"rewardNotificationDesc": "statReward_notification",
+
+								"parameters": [ "spellPower", "4" ]
+							},
+							{
+								"rewardType": "HeroStatsReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "all_stats",
+								"rewardName": "pandora_box_4_8_name",
+								"rewardDesc": "pandora_box_4_8_desc_1",
+								"rewardNotificationDesc": "statReward_notification",
+
+								"parameters": [ "spellPower", "2", "intelligence", "2" ]
+							},
+							{
+								"rewardType": "HeroStatsReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Intelligence",
+								"rewardName": "pandora_box_4_4_name",
+								"rewardDesc": "pandora_box_4_4_desc_1",
+								"rewardNotificationDesc": "statReward_notification",
+
+								"parameters": [ "intelligence", "4" ]
+							}
+						]
+					}
+				},
+
+
+
+				{
+					"rollChance": 5,
+					"value": 12000,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroStatsReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Attack",
+								"rewardName": "pandora_box_4_1_name",
+								"rewardDesc": "pandora_box_4_1_desc_2",
+								"rewardNotificationDesc": "statReward_notification",
+
+								"parameters": [ "offence", "6" ]
+							},
+							{
+								"rewardType": "HeroStatsReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "all_stats",
+								"rewardName": "pandora_box_4_7_name",
+								"rewardDesc": "pandora_box_4_7_desc_2",
+								"rewardNotificationDesc": "statReward_notification",
+
+								"parameters": [ "offence", "3", "defence", "3" ]
+							},
+							{
+								"rewardType": "HeroStatsReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Defence",
+								"rewardName": "pandora_box_4_2_name",
+								"rewardDesc": "pandora_box_4_2_desc_2",
+								"rewardNotificationDesc": "statReward_notification",
+
+								"parameters": [ "defence", "6" ]
+							}
+						]
+					}
+				},
+
+
+
+				{
+					"rollChance": 5,
+					"value": 12000,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroStatsReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Spellpower",
+								"rewardName": "pandora_box_4_3_name",
+								"rewardDesc": "pandora_box_4_3_desc_2",
+								"rewardNotificationDesc": "statReward_notification",
+
+								"parameters": [ "spellPower", "6" ]
+							},
+							{
+								"rewardType": "HeroStatsReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "all_stats",
+								"rewardName": "pandora_box_4_8_name",
+								"rewardDesc": "pandora_box_4_8_desc_2",
+								"rewardNotificationDesc": "statReward_notification",
+
+								"parameters": [ "spellPower", "3", "intelligence", "3" ]
+							},
+							{
+								"rewardType": "HeroStatsReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Intelligence",
+								"rewardName": "pandora_box_4_4_name",
+								"rewardDesc": "pandora_box_4_4_desc_2",
+								"rewardNotificationDesc": "statReward_notification",
+
+								"parameters": [ "intelligence", "6" ]
+							}
+						]
+					}
+				},
+
+
+
+
+
+				{
+					"rollChance": 10,
+					"value": 6000,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_DayMagic",
+								"rewardName": "pandora_box_5_1_name",
+								"rewardDesc": "pandora_box_5_1_desc_1",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "day", "any", "1" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_NightMagic",
+								"rewardName": "pandora_box_5_2_name",
+								"rewardDesc": "pandora_box_5_2_desc_1",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "night", "any", "1" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_ArcaneMagic",
+								"rewardName": "pandora_box_5_3_name",
+								"rewardDesc": "pandora_box_5_3_desc_1",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "space", "any", "1" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_PrimalMagic",
+								"rewardName": "pandora_box_5_4_name",
+								"rewardDesc": "pandora_box_5_4_desc_1",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "primal", "any", "1" ]
+							},
+							{
+								"rewardType": "ManaPercentAdditionReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Mana",
+								"rewardName": "pandora_box_4_6_name",
+								"rewardDesc": "pandora_box_4_6_desc_1",
+								"rewardNotificationDesc": "manaReward_description",
+								
+								"parameters": [ "0.2", "false" ]
+							}
+						]
+					}
+				},
+
+				{
+					"rollChance": 9,
+					"value": 8000,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_DayMagic",
+								"rewardName": "pandora_box_5_1_name",
+								"rewardDesc": "pandora_box_5_1_desc_2",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "day", "any", "2" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_NightMagic",
+								"rewardName": "pandora_box_5_2_name",
+								"rewardDesc": "pandora_box_5_2_desc_2",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "night", "any", "2" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_ArcaneMagic",
+								"rewardName": "pandora_box_5_3_name",
+								"rewardDesc": "pandora_box_5_3_desc_2",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "space", "any", "2" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_PrimalMagic",
+								"rewardName": "pandora_box_5_4_name",
+								"rewardDesc": "pandora_box_5_4_desc_2",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "primal", "any", "2" ]
+							},
+							{
+								"rewardType": "ManaPercentAdditionReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Mana",
+								"rewardName": "pandora_box_4_6_name",
+								"rewardDesc": "pandora_box_4_6_desc_2",
+								"rewardNotificationDesc": "manaReward_description",
+								
+								"parameters": [ "0.4", "false" ]
+							}
+						]
+					}
+				},
+
+				{
+					"rollChance": 8,
+					"value": 12000,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_DayMagic",
+								"rewardName": "pandora_box_5_1_name",
+								"rewardDesc": "pandora_box_5_1_desc_3",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "day", "any", "3" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_NightMagic",
+								"rewardName": "pandora_box_5_2_name",
+								"rewardDesc": "pandora_box_5_2_desc_3",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "night", "any", "3" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_ArcaneMagic",
+								"rewardName": "pandora_box_5_3_name",
+								"rewardDesc": "pandora_box_5_3_desc_3",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "space", "any", "3" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_PrimalMagic",
+								"rewardName": "pandora_box_5_4_name",
+								"rewardDesc": "pandora_box_5_4_desc_3",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "primal", "any", "3" ]
+							},
+							{
+								"rewardType": "ManaPercentAdditionReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Mana",
+								"rewardName": "pandora_box_4_6_name",
+								"rewardDesc": "pandora_box_4_6_desc_3",
+								"rewardNotificationDesc": "manaReward_description",
+								
+								"parameters": [ "0.6", "false" ]
+							}
+						]
+					}
+				},
+
+				{
+					"rollChance": 7,
+					"value": 18000,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_DayMagic",
+								"rewardName": "pandora_box_5_1_name",
+								"rewardDesc": "pandora_box_5_1_desc_4",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "day", "any", "4" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_NightMagic",
+								"rewardName": "pandora_box_5_2_name",
+								"rewardDesc": "pandora_box_5_2_desc_4",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "night", "any", "4" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_ArcaneMagic",
+								"rewardName": "pandora_box_5_3_name",
+								"rewardDesc": "pandora_box_5_3_desc_4",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "space", "any", "4" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_PrimalMagic",
+								"rewardName": "pandora_box_5_4_name",
+								"rewardDesc": "pandora_box_5_4_desc_4",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "primal", "any", "4" ]
+							},
+							{
+								"rewardType": "ManaPercentAdditionReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Mana",
+								"rewardName": "pandora_box_4_6_name",
+								"rewardDesc": "pandora_box_4_6_desc_4",
+								"rewardNotificationDesc": "manaReward_description",
+								
+								"parameters": [ "0.8", "false" ]
+							}
+						]
+					}
+				},
+
+				{
+					"rollChance": 6,
+					"value": 24000,
+					
+					"guardUnits": [],
+
+					"rewardSet":
+					{
+						"rewardSetShowType": "Directly",
+						"rewardSetApplyType": "OnlySelected",
+						"rewardSetCancelType": "CantCancel",
+						"label": "pandora_box_label",
+						
+						"rewards":
+						[
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_DayMagic",
+								"rewardName": "pandora_box_5_1_name",
+								"rewardDesc": "pandora_box_5_1_desc_5",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "day", "any", "5" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_NightMagic",
+								"rewardName": "pandora_box_5_2_name",
+								"rewardDesc": "pandora_box_5_2_desc_5",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "night", "any", "5" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_ArcaneMagic",
+								"rewardName": "pandora_box_5_3_name",
+								"rewardDesc": "pandora_box_5_3_desc_5",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "space", "any", "5" ]
+							},
+							{
+								"rewardType": "HeroMagicMassAdditionReward",
+								"rewardShowType": "InWindow",
+								"applyRewardFloating": false,
+								
+								"rewardIcon": "Reward_Icon_PrimalMagic",
+								"rewardName": "pandora_box_5_4_name",
+								"rewardDesc": "pandora_box_5_4_desc_5",
+								"rewardNotificationDesc": "spellReward_notification",
+
+								"parameters": [ "primal", "any", "5" ]
+							},
+							{
+								"rewardType": "ManaPercentAdditionReward",
+								"rewardShowType": "Invisible",
+								"applyRewardFloating": true,
+								
+								"rewardIcon": "Reward_Icon_Mana",
+								"rewardName": "pandora_box_4_6_name",
+								"rewardDesc": "pandora_box_4_6_desc_5",
+								"rewardNotificationDesc": "manaReward_description",
+								
+								"parameters": [ "1.0", "false" ]
+							}
+						]
+					}
+				},
+
+
+
+
+
+
 				{
 					"rollChance": 0,
 					"value": 6000,
@@ -1457,38 +2460,7 @@
 							}
 						]
 					}
-				},
-				{
-					"rollChance": 0,
-					"value": 45000,
-					
-					"guardUnits": [],
-
-					"rewardSet":
-					{
-						"rewardSetShowType": "Invisible",
-						"rewardSetApplyType": "ForAll",
-						"rewardSetCancelType": "CancelAndDelete",
-						"label": "pandora_box_label",
-						
-						"rewards":
-						[
-							{
-								"rewardType": "HeroMagicMassAdditionReward",
-								"rewardShowType": "InWindow",
-								"applyRewardFloating": false,
-								
-								"rewardIcon": "default",
-								"rewardName": "default",
-								"rewardDesc": "default",
-								"rewardNotificationDesc": "spellReward_notification",
-
-								"parameters": [ "any", "any", "any" ]
-							}
-						]
-					}
 				}
-
 			]
 		}
 	]

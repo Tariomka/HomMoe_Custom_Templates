@@ -17,14 +17,15 @@
 				{
 					"rollChance": 25,
 					"value": 4000,
+					"aiValue": 20000,
 					"customGuardValue": 5850,
 
 					"guardUnits":
 					[
-						{ "sid": "druid", "amount": 4 },
-						{ "sid": "druid", "amount": 4 },
-						{ "sid": "druid", "amount": 4 },
-						{ "sid": "druid", "amount": 4 }
+						{ "sid": "druid", "amount": 6 },
+						{ "sid": "druid", "amount": 6 },
+						{ "sid": "druid", "amount": 6 },
+						{ "sid": "druid", "amount": 6 }
 					],
 
 					"rewardSet":
@@ -53,14 +54,15 @@
 				{
 					"rollChance": 25,
 					"value": 8000,
+					"aiValue": 40000,
 					"customGuardValue": 5850,
 
 					"guardUnits":
 					[
-						{ "sid": "druid_upg", "amount": 8 },
-						{ "sid": "druid", "amount": 8 },
-						{ "sid": "druid", "amount": 8 },
-						{ "sid": "druid_upg_alt", "amount": 8 }
+						{ "sid": "druid", "amount": 11 },
+						{ "sid": "druid", "amount": 11 },
+						{ "sid": "druid", "amount": 11 },
+						{ "sid": "druid", "amount": 11 }
 					],
 
 					"rewardSet":
@@ -89,14 +91,15 @@
 				{
 					"rollChance": 25,
 					"value": 12000,
+					"aiValue": 60000,
 					"customGuardValue": 5850,
 
 					"guardUnits":
 					[
-						{ "sid": "druid", "amount": 11 },
-						{ "sid": "druid_upg", "amount": 11 },
-						{ "sid": "druid_upg_alt", "amount": 11 },
-						{ "sid": "druid", "amount": 11 }
+						{ "sid": "druid", "amount": 15 },
+						{ "sid": "druid_upg", "amount": 15 },
+						{ "sid": "druid_upg_alt", "amount": 15 },
+						{ "sid": "druid", "amount": 15 }
 					],
 
 					"rewardSet":
@@ -125,14 +128,15 @@
 				{
 					"rollChance": 15,
 					"value": 16000,
+					"aiValue": 80000,
 					"customGuardValue": 5850,
 
 					"guardUnits":
 					[
-						{ "sid": "druid_upg", "amount": 14 },
-						{ "sid": "druid_upg_alt", "amount": 14 },
-						{ "sid": "druid_upg_alt", "amount": 14 },
-						{ "sid": "druid_upg", "amount": 14 }
+						{ "sid": "druid_upg", "amount": 18 },
+						{ "sid": "druid_upg_alt", "amount": 18 },
+						{ "sid": "druid_upg_alt", "amount": 18 },
+						{ "sid": "druid_upg", "amount": 18 }
 					],
 
 					"rewardSet":

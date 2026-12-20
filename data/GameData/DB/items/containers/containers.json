@@ -30,6 +30,13 @@
 			[
 				{ "type": "any" }
 			]
+		},
+		{
+			"id":"alliance_inventory",
+			"slots":
+			[
+				{ "type": "any" }
+			]
 		}
 	]
 }

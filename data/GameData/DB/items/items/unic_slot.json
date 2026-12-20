@@ -12,6 +12,7 @@
 			"narrativeDescription": "holy_sigil_of_uurdt_artifact_narrativeDescription",
 
 			"goodsValue": 21000,
+			"aiValue": 84000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -32,6 +33,10 @@
 					"type": "heroTemporallyActiveSubSkills",
 					"parameters": [ "skill_trainer" ]
 				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_first_aid" ]
+				},
 
 
 
@@ -47,18 +52,9 @@
 					"type": "heroTemporallyActiveSubSkills",
 					"parameters": [ "arena_skill_trainer" ]
 				},
-
 				{
 					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_protection" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_magic_primal" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_trainer" ]
+					"parameters": [ "arena_first_aid" ]
 				}
 			]
 		},
@@ -74,6 +70,7 @@
 			"narrativeDescription": "holy_sigil_of_the_second_man_artifact_narrativeDescription",
 
 			"goodsValue": 21000,
+			"aiValue": 84000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -116,23 +113,6 @@
 				{
 					"type": "heroTemporallyActiveSubSkills",
 					"parameters": [ "arena_skill_battle_artistry" ]
-				},
-				
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_assault" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_summoner" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_siege" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_battle_artistry" ]
 				}
 			]
 		},
@@ -148,6 +128,7 @@
 			"narrativeDescription": "holy_sigil_of_the_seven_magi_artifact_narrativeDescription",
 
 			"goodsValue": 21000,
+			"aiValue": 84000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -182,19 +163,6 @@
 				{
 					"type": "heroTemporallyActiveSubSkills",
 					"parameters": [ "arena_skill_resistance" ]
-				},
-				
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_sorcery" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_magic_night" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_resistance" ]
 				}
 			]
 		},
@@ -210,6 +178,7 @@
 			"narrativeDescription": "holy_sigil_of_quix_artifact_narrativeDescription",
 
 			"goodsValue": 21000,
+			"aiValue": 84000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -252,23 +221,6 @@
 				{
 					"type": "heroTemporallyActiveSubSkills",
 					"parameters": [ "arena_skill_wisdom" ]
-				},
-				
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_magic_space" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_scouting" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_formation" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_wisdom" ]
 				}
 			]
 		},
@@ -284,6 +236,7 @@
 			"narrativeDescription": "holy_sigil_of_insara_artifact_narrativeDescription",
 
 			"goodsValue": 21000,
+			"aiValue": 84000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -326,23 +279,6 @@
 				{
 					"type": "heroTemporallyActiveSubSkills",
 					"parameters": [ "arena_skill_tactics" ]
-				},
-				
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_leadership" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_enlightenment" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_diplomacy" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_tactics" ]
 				}
 			]
 		},
@@ -358,6 +294,7 @@
 			"narrativeDescription": "holy_sigil_of_mearea_artifact_narrativeDescription",
 
 			"goodsValue": 21000,
+			"aiValue": 84000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -392,19 +329,6 @@
 				{
 					"type": "heroTemporallyActiveSubSkills",
 					"parameters": [ "arena_skill_magic_day" ]
-				},
-				
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_luck" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_economy" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_magic_day" ]
 				}
 			]
 		},
@@ -420,6 +344,7 @@
 			"narrativeDescription": "holy_sigil_of_eridore_artifact_narrativeDescription",
 
 			"goodsValue": 21000,
+			"aiValue": 84000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -454,19 +379,6 @@
 				{
 					"type": "heroTemporallyActiveSubSkills",
 					"parameters": [ "arena_skill_mastery" ]
-				},
-				
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_logistic" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_battlemage" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_mastery" ]
 				}
 			]
 		},
@@ -482,6 +394,7 @@
 			"narrativeDescription": "holy_sigil_of_roph_artifact_narrativeDescription",
 
 			"goodsValue": 21000,
+			"aiValue": 84000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -540,31 +453,6 @@
 				{
 					"type": "heroTemporallyActiveSubSkills",
 					"parameters": [ "arena_skill_faction_dungeon" ]
-				},
-				
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_faction_humans" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_faction_undead" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_faction_nature" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_faction_unfrozen" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_faction_demons" ]
-				},
-				{
-					"type": "heroTemporallyActiveSubSkills",
-					"parameters": [ "campaign_skill_faction_dungeon" ]
 				}
 			]
 		},
@@ -583,6 +471,7 @@
 			"narrativeDescription": "campaign_empty_crystal_item_narrativeDescription",
 
 			"goodsValue": 21000,
+			"aiValue": 84000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -606,6 +495,7 @@
 			"narrativeDescription": "campaign_ichor_item_narrativeDescription",
 
 			"goodsValue": 21000,
+			"aiValue": 84000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -629,6 +519,7 @@
 			"narrativeDescription": "campaign_M3_freed_priestesses_item_narrativeDescription",
 
 			"goodsValue": 21000,
+			"aiValue": 84000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -651,6 +542,7 @@
 			"narrativeDescription": "campaign_M3_captured_priestesses_item_narrativeDescription",
 
 			"goodsValue": 21000,
+			"aiValue": 84000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -673,6 +565,7 @@
 			"narrativeDescription": "campaign_M5_friend_item_narrativeDescription",
 
 			"goodsValue": 21000,
+			"aiValue": 84000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -695,6 +588,7 @@
 			"narrativeDescription": "campaign_M9_phoenix_egg_narrativeDescription",
 
 			"goodsValue": 21000,
+			"aiValue": 84000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -703,6 +597,280 @@
 			"bonuses":
 			[
 
+			]
+		},
+
+		{
+			"id" :"holy_sigil_of_beelzebub_artifact", "slot_": "unic_slot", "rarity": "mythical",
+
+			"icon": "holy_sigil_of_beelzebub_artifact",
+
+			"name": "holy_sigil_of_beelzebub_artifact",
+			"description": "holy_sigil_of_beelzebub_art_description",
+			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
+			"narrativeDescription": "holy_sigil_of_beelzebub_art_narrativeDescription",
+
+			"goodsValue": 96000,
+			"aiValue": 240000,
+
+			"costBase": 120,
+			"costPerLevel": 80,
+			"rewardForDestroy": 80,
+			"maxLevel": 1,
+
+			"bonuses":
+			[
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_protection" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_magic_primal" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_trainer" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_first_aid" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_assault" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_summoner" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_siege" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_battle_artistry" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_sorcery" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_magic_night" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_resistance" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_magic_space" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_scouting" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_formation" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_wisdom" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_leadership" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_enlightenment" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_diplomacy" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_tactics" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_luck" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_economy" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_magic_day" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_logistic" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_battlemage" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_mastery" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_faction_humans" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_faction_undead" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_faction_nature" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_faction_unfrozen" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_faction_demons" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "skill_faction_dungeon" ]
+				},
+
+
+				
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_protection" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_magic_primal" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_trainer" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_first_aid" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_assault" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_summoner" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_siege" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_battle_artistry" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_sorcery" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_magic_night" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_resistance" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_magic_space" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_scouting" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_formation" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_wisdom" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_leadership" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_enlightenment" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_diplomacy" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_tactics" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_luck" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_economy" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_magic_day" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_logistic" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_battlemage" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_mastery" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_faction_humans" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_faction_undead" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_faction_nature" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_faction_unfrozen" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_faction_demons" ]
+				},
+				{
+					"type": "heroTemporallyActiveSubSkills",
+					"parameters": [ "arena_skill_faction_dungeon" ]
+				}
 			]
 		}
 	]

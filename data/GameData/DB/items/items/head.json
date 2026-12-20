@@ -12,6 +12,7 @@
 			"narrativeDescription": "beelzebubs_blessing_demon_crest_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -52,6 +53,7 @@
 			"narrativeDescription": "crown_of_the_supreme_magi_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 60,
 			"costPerLevel": 60,
@@ -83,6 +85,7 @@
 			"narrativeDescription": "ethereal_knowledge_third_eye_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -145,6 +148,7 @@
 			"narrativeDescription": "power_of_the_dragon_father_dragon_crest_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -175,7 +179,7 @@
 		},
 
 		{
-			"id" :"two_faced_mask_artifact", "slot_": "head", "rarity": "legendary",
+			"id" :"two_faced_mask_artifact", "slot_": "head", "rarity": "mythical",
 
 			"icon": "two_faced_mask_artifact",
 
@@ -184,11 +188,12 @@
 			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
 			"narrativeDescription": "two_faced_mask_artifact_narrativeDescription",
 
-			"goodsValue": 24000,
+			"goodsValue": 96000,
+			"aiValue": 240000,
 
-			"costBase": 60,
-			"costPerLevel": 40,
-			"rewardForDestroy": 40,
+			"costBase": 120,
+			"costPerLevel": 80,
+			"rewardForDestroy": 80,
 			"maxLevel": 1,
 
 			"bonuses":
@@ -211,6 +216,7 @@
 			"narrativeDescription": "tranquility_brightmind_tiara_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -242,6 +248,7 @@
 			"narrativeDescription": "angelic_alliance_helm_of_heavenly_enlightenment_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -300,6 +307,7 @@
 			"narrativeDescription": "shamaniac_soul_gemwood_mask_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -331,6 +339,7 @@
 			"narrativeDescription": "knights_honor_armet_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 10,
@@ -362,6 +371,7 @@
 			"narrativeDescription": "head_torch_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 10,
@@ -388,6 +398,7 @@
 			"narrativeDescription": "paupers_glory_straw_hat_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 10,
@@ -419,6 +430,7 @@
 			"narrativeDescription": "inner_song_fancy_mask_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 10,
@@ -452,6 +464,7 @@
 			"narrativeDescription": "rule_of_shadow_nostrias_gaze_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -484,6 +497,7 @@
 			"narrativeDescription": "scholars_wisdom_scholars_tiara_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -515,6 +529,7 @@
 			"narrativeDescription": "spellbinders_hat_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -526,6 +541,37 @@
 				{
 					"type": "heroMagicAdditionMass",
 					"parameters": [ "any", "any", "5" ]
+				}
+			]
+		},	
+
+		{ 
+			"id" :"archmage_hood_artifact", "slot_": "head", "rarity": "epic",
+
+			"icon": "archmage_hood_artifact",
+
+			"name": "archmage_hood_artifact",
+			"description": "archmage_hood_art_description",
+			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
+			"narrativeDescription": "archmage_hood_art_narrativeDescription",
+
+			"goodsValue": 12000,
+			"aiValue": 60000,
+
+			"costBase": 45,
+			"costPerLevel": 30,
+			"rewardForDestroy": 30,
+			"maxLevel": 1,
+
+			"bonuses":
+			[
+				{
+					"type": "heroStat",
+					"parameters": [ "defence", "3" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "intelligence", "3" ]
 				}
 			]
 		}

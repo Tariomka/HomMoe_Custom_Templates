@@ -155,7 +155,7 @@
 			"bonuses":
 			[
 				{
-					"type": "heroStat",
+					"type": "heroMovePointsToMax",
 					"parameters": [ "movementBonus", "40" ]
 				}
 			]
@@ -192,7 +192,7 @@
 			[
 				{
 					"type": "heroStat",
-					"parameters": [ "enableSavePartyByEscape", "true" ]
+					"parameters": [ "enableSaveHeroByKill", "true" ]
 				}
 			]
 		},

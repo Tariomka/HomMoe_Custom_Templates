@@ -17,15 +17,17 @@
 				{
 					"rollChance": 30,
 					"value": 7000,
+					"aiValue": 21000,
 					"customGuardValue": 3600,
 
 					"guardUnits":
 					[
-						{ "sid": "kitten_horn", "amount": 3 },
-						{ "sid": "kitten_horn", "amount": 3 },
-						{ "sid": "fairy_dragon", "amount": 10 },
-						{ "sid": "kitten_horn", "amount": 3 },
-						{ "sid": "kitten_horn", "amount": 3 }					
+						{ "sid": "kitten_horn", "amount": 4 },
+						{ "sid": "fairy_dragon", "amount": 6 },
+						{ "sid": "kitten_horn", "amount": 4 },
+						{ "sid": "kitten_horn", "amount": 4 },
+						{ "sid": "fairy_dragon", "amount": 6 },
+						{ "sid": "kitten_horn", "amount": 4 }					
 					],
 
 					"rewardSet":
@@ -54,15 +56,17 @@
 				{
 					"rollChance": 30,
 					"value": 8750,
+					"aiValue": 26000,
 					"customGuardValue": 3600,
 
 					"guardUnits":
 					[				
-						{ "sid": "kitten_horn", "amount": 3 },
-						{ "sid": "kitten_horn", "amount": 3 },
-						{ "sid": "fairy_dragon", "amount": 13 },
-						{ "sid": "kitten_horn", "amount": 3 },
-						{ "sid": "kitten_horn", "amount": 3 }	
+						{ "sid": "kitten_horn", "amount": 4 },
+						{ "sid": "fairy_dragon", "amount": 8 },
+						{ "sid": "kitten_horn", "amount": 4 },
+						{ "sid": "kitten_horn", "amount": 4 },
+						{ "sid": "fairy_dragon", "amount": 8 },
+						{ "sid": "kitten_horn", "amount": 4 }	
 					],
 
 					"rewardSet":
@@ -91,15 +95,17 @@
 				{
 					"rollChance": 25,
 					"value": 10500,
+					"aiValue": 32000,
 					"customGuardValue": 3600,
 
 					"guardUnits":
 					[						
-						{ "sid": "kitten_horn", "amount": 3 },
-						{ "sid": "kitten_horn", "amount": 3 },
-						{ "sid": "fairy_dragon", "amount": 16 },
-						{ "sid": "kitten_horn", "amount": 3 },
-						{ "sid": "kitten_horn", "amount": 3 }
+						{ "sid": "kitten_horn", "amount": 4 },
+						{ "sid": "fairy_dragon", "amount": 10 },
+						{ "sid": "kitten_horn", "amount": 4 },
+						{ "sid": "kitten_horn", "amount": 4 },
+						{ "sid": "fairy_dragon", "amount": 10 },
+						{ "sid": "kitten_horn", "amount": 4 }
 					],
 
 					"rewardSet":
@@ -128,15 +134,17 @@
 				{
 					"rollChance": 15,
 					"value": 12250,
+					"aiValue": 37000,
 					"customGuardValue": 3600,
 
 					"guardUnits":
 					[						
-						{ "sid": "kitten_horn", "amount": 3 },
-						{ "sid": "kitten_horn", "amount": 3 },
-						{ "sid": "fairy_dragon", "amount": 20 },
-						{ "sid": "kitten_horn", "amount": 3 },
-						{ "sid": "kitten_horn", "amount": 3 }
+						{ "sid": "kitten_horn", "amount": 4 },
+						{ "sid": "fairy_dragon", "amount": 12 },
+						{ "sid": "kitten_horn", "amount": 4 },
+						{ "sid": "kitten_horn", "amount": 4 },
+						{ "sid": "fairy_dragon", "amount": 12 },
+						{ "sid": "kitten_horn", "amount": 4 }
 					],
 
 					"rewardSet":

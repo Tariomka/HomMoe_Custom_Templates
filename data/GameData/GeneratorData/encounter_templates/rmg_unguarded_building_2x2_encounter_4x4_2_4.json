@@ -1,7 +1,7 @@
 {
     "name": "rmg_unguarded_building_2x2_encounter_4x4_2_4",
     "encounterType": 4,
-    "relativeFrequency": 3.0,
+    "relativeFrequency": 17.0,
     "allowMirrorX": true,
     "allowMirrorY": false,
     "width": 4,

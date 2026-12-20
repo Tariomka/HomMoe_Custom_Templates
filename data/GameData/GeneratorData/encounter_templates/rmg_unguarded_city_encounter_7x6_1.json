@@ -1,7 +1,7 @@
 {
     "name": "rmg_unguarded_city_encounter_7x6_1",
     "encounterType": 3,
-    "relativeFrequency": 1.0,
+    "relativeFrequency": 6.0,
     "allowMirrorX": true,
     "allowMirrorY": false,
     "width": 7,

@@ -30,6 +30,8 @@
 		{
 			"id": "sentinel_buff_1",
 
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
 			"aiValue": 8560,
 			"aiValuePerDuration": 856,
 			
@@ -52,6 +54,8 @@
 		},
 		{
 			"id": "sentinel_buff_2",
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"aiValue": 7060,
 			"aiValuePerDuration": 706,
@@ -125,6 +129,8 @@
 
 		{
 			"id": "gorilla_stun",
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"aiValue": 8560,
 			"aiValuePerDuration": 856,
@@ -225,7 +231,7 @@
 			"aiValue": 8560,
 			"aiValuePerDuration": 856,
 			
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"icon": "frog_debuff_icon",
 			"name_": "giant_frog_passive_1_name",
@@ -254,7 +260,7 @@
 			"icon": "frog_poison_icon",
 			"name_": "giant_frog_passive_1_name",
 			"description_": "frog_poison_description",
-			"tags": [ "negative", "overTime_effect", "overTime_effect_poison" ],
+			"tags": [ "negative", "overTime_effect", "overTime_effect_poison", "activate_all_buff_actions_damage" ],
 			"isPositive": false,
 
 			"addition": "none",
@@ -273,7 +279,7 @@
 					
 					"damageDealer": 
 					{
-						"tags": [ "passive", "magic_damage", "overTime_effect", "overTime_effect_poison" ],
+						"tags": [ "passive", "magic_damage", "overTime_effect", "overTime_effect_poison", "activate_all_buff_actions_damage" ],
 						"triggerCounter": false,
 
 						"attackPatternSid": "attack_single_x100",
@@ -315,7 +321,7 @@
 			"icon": "dragon_hunter_blood_icon",
 			"name_": "dragon_hunter_passive_1_name",
 			"description_": "dragon_hunter_blood_description",
-			"tags": [ "negative", "overTime_effect", "overTime_effect_blood" ],
+			"tags": [ "negative", "overTime_effect", "overTime_effect_blood", "activate_all_buff_actions_damage" ],
 			"isPositive": false,
 
 			"addition": "none",
@@ -334,7 +340,7 @@
 					
 					"damageDealer": 
 					{
-						"tags": [ "passive", "normal_damage", "overTime_effect", "overTime_effect_blood" ],
+						"tags": [ "passive", "normal_damage", "overTime_effect", "overTime_effect_blood", "activate_all_buff_actions_damage" ],
 						"triggerCounter": false,
 
 						"attackPatternSid": "attack_single_x100",
@@ -370,7 +376,7 @@
 		{
 			"id": "dragon_hunter_buff",
 
-			"maxDuration": 2,
+			"maxDuration": 2, "ignoreDurationBuffs": true,
 
 			"aiValue": 5560,
 			"aiValuePerDuration": 556,
@@ -385,7 +391,28 @@
 			"addition": "duration",
 
 			"data": {
-				"immunities":  [  { "type": "magic_level", "tags": [ "5" ] }, { "type": "ability_rank", "tags": [ "5" ] } ]
+				"immunities":  [  { "type": "magic_level", "tags": [ "5" ] } ]
+			}
+		},
+		{
+			"id": "trickster_buff",
+
+			"infinite": true, "canDispel": true, "keepOnDeath": true, "dontMimic": true,
+
+			"aiValue": 5560,
+			"aiValuePerDuration": 556,
+			
+			"icon": "trickster_buff_icon",
+			"name_": "trickster_ability_2_name",
+			"description_": "trickster_buff_description",
+
+			"tags": [ "positive" ],
+			"isPositive": true,
+
+			"addition": "data",
+
+			"data": {	
+				"stats": { "actionPoints": 1, "maxAddedApPerRound": 1 }	
 			}
 		},
 
@@ -429,16 +456,241 @@
 					}
 				]
 			}
+		},
+
+		{
+			"id": "mummy_cultist_curse",
+
+			"aiValue": 5560,
+			"aiValuePerDuration": 556,
+			
+			"icon": "mummy_cultist_curse_icon",
+			"name_": "mummy_ability_1_name",
+			"description_": "unfrozen_cultist_curse_description",
+			"tags": [ "negative", "overTime_effect", "overTime_effect_curse", "activate_all_buff_actions_damage" ],
+			"isPositive": false,
+
+			"addition": "none",
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive", "absolute_damage", "overTime_effect", "overTime_effect_curse", "activate_all_buff_actions_damage" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":   
+						{ 
+							"targetTags": [ "unit" ],
+							"castTarget_": "self",
+							"targetCondition_": "alive",
+							"selection": "object"
+						},
+
+						"affectTargetParams":   
+						{ 
+							"targetTags": [ "unit" ],
+							"castTarget_": "self",
+							"targetCondition_": "alive",
+							"selection": "object"
+						},
+
+						"damageTarget_": "all",
+						"damageType_": "absolute",
+						"statDmgMult": 0.0,
+
+						"minBaseDmg": 12,
+						"maxBaseDmg": 12,
+						"minStackDmg": 4,
+						"maxStackDmg": 4
+					}
+				}
+			]
 		},	
 		
 		
+
+		{
+			"id": "rage_dragon_freeze_debuff",
+
+			"maxDuration": 2, "ignoreDurationBuffs": true,
+
+			"aiValue": 8560,
+			"aiValuePerDuration": 856,
+			
+			"icon": "rage_dragon_freeze_debuff_icon",
+			"name_": "rage_dragon_passive_3_name",
+			"description_": "rage_dragon_freeze_debuff_description",
+
+			"tags": [ "negative" ],
+			"isPositive": false,
+
+			"addition": "duration",
+
+			"statOverrides": [ { "stat": "initiative", "value": 0 } ]
+		},
+
+		{
+			"id": "mirage_dragon_poison",
+
+			"aiValue": 7060,
+			"aiValuePerDuration": 706,
+			
+			"icon": "mirage_dragon_poison_icon",
+			"name_": "mirage_dragon_passive_2_name",
+			"description_": "mirage_dragon_poison_description",
+			"tags": [ "negative", "overTime_effect", "overTime_effect_poison", "activate_all_buff_actions_damage" ],
+			"isPositive": false,
+
+			"addition": "none",
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive", "magic_damage", "overTime_effect", "overTime_effect_poison", "activate_all_buff_actions_damage" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":   
+						{ 
+							"targetTags": [ "unit" ],
+							"castTarget_": "self",
+							"targetCondition_": "alive",
+							"selection": "object"
+						},
+
+						"affectTargetParams":   
+						{ 
+							"targetTags": [ "unit" ],
+							"castTarget_": "self",
+							"targetCondition_": "alive",
+							"selection": "object"
+						},
+
+						"damageTarget_": "all",
+						"damageType_": "magic_pure",
+						"statDmgMult": 0.0,
+
+						"minBaseDmg": 48,
+						"maxBaseDmg": 48,
+						"minStackDmg": 24,
+						"maxStackDmg": 24
+					}
+				}
+			]
+		},
+
+		{
+			"id": "magic_dragon_burn",
+
+			"aiValue": 10060,
+			"aiValuePerDuration": 1006,
+			
+			"icon": "magic_dragon_burn_icon",
+			"name_": "magic_dragon_ability_1_name",
+			"description_": "magic_dragon_burn_description",
+			"tags": [ "negative", "overTime_effect", "overTime_effect_fire", "activate_all_buff_actions_damage" ],
+			"isPositive": false,
+
+			"addition": "none",
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive", "magic_damage", "overTime_effect", "overTime_effect_fire", "activate_all_buff_actions_damage" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":   
+						{ 
+							"targetTags": [ "unit" ],
+							"castTarget_": "self",
+							"targetCondition_": "alive",
+							"selection": "object"
+						},
+
+						"affectTargetParams":   
+						{ 
+							"targetTags": [ "unit" ],
+							"castTarget_": "self",
+							"targetCondition_": "alive",
+							"selection": "object"
+						},
+
+						"damageTarget_": "all",
+						"damageType_": "magic_pure",
+						"statDmgMult": 0.0,
+
+						"minBaseDmg": 150,
+						"maxBaseDmg": 150,
+						"minStackDmg": 15,
+						"maxStackDmg": 15
+					}
+				}
+			]
+		},
+
+		{
+			"id": "magic_dragon_freeze",
+
+			"aiValue": 8560,
+			"aiValuePerDuration": 856,
+			
+			"icon": "magic_dragon_freeze_icon",
+			"name_": "magic_dragon_ability_3_name",
+			"description_": "magic_dragon_freeze_description",
+
+			"tags": [ "negative", "movementNegative" ],
+			"isPositive": false,
+
+			"data":
+			{
+				"sequenceEffect": "skip_turn"
+			}
+		},
 
 		{
 			"id": "avatar_carapace_effect",
 
 			"infinite": true, 
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"aiValue": 9400,
 			"aiValuePerDuration": 470,

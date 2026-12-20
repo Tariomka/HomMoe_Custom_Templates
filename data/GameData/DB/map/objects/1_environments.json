@@ -4193,7 +4193,7 @@
 				1
 			]
 		},
-
+		
 		{
 			"id": "campaign_M9_block_angel",
 			"tag": "Environment",
@@ -4216,6 +4216,46 @@
 			"nodes": 
 			[
 				1
+			]
+		},
+
+		{
+			"id": "campaign_necromancy_amplifier",
+			"tag": "Environment",
+			"biome": "Deathland",
+			"prefs": [ "interactive/campaign_necromancy_enhancer" ],
+			"randomRotation": false,
+			"canBeMirrored": true,
+
+			"sizeX": 2, "sizeZ": 2,
+			"pivotX": 0, "pivotZ": 0,
+			"offsetX": 0.5, "offsetZ": 0.5,
+			"flippedOffset": 1,
+			"nodes": 
+			[
+				1, 1,
+				1, 1
+			]
+		},
+		
+		{
+			"id": "campaign_undead_city_prop",
+			"tag": "Environment",
+			"biome": "Deathland",
+			"prefs": [ "interactive/necropolis" ],
+			"randomRotation": false,
+			"canBeMirrored": true,
+
+			"sizeX": 3, "sizeZ": 3,
+			"pivotX": 1, "pivotZ": 1,
+			"offsetX": 0, "offsetZ": 0,
+			"flippedOffset": 1,
+			"nodes": 
+			[
+				1, 1, 1,
+				1, 1, 1,
+				1, 1, 1
+				 
 			]
 		}
 	]

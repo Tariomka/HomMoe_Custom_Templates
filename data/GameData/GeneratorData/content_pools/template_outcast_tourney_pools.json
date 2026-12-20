@@ -8,7 +8,7 @@
 		[
 			{ 	"weight": 75000,
 				"includeLists": 	[ "content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 7500,
@@ -94,7 +94,7 @@
 		[
 			{ 	"weight": 75000,
 				"includeLists": 	[ "content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 7500,
@@ -180,7 +180,7 @@
 		[
 			{ 	"weight": 75000,
 				"includeLists": 	[ "content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 7500,
@@ -267,7 +267,7 @@
 		[
 			{ 	"weight": 12500,
 				"includeLists": 	[ "content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 5000,
@@ -332,7 +332,7 @@
 		[
 			{ 	"weight": 12500,
 				"includeLists": 	[ "content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 5000,
@@ -397,7 +397,7 @@
 		[
 			{ 	"weight": 12500,
 				"includeLists": 	[ "content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 5000,
@@ -462,7 +462,7 @@
 		[
 			{ 	"weight": 200000,
 				"includeLists": 	[ "content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 20 }, { "sid" : "random_item_rare", "weight": 30 }, { "sid" : "random_item_epic", "weight": 90 }, { "sid" : "random_item_legendary", "weight": 150 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 20 }, { "sid" : "random_item_rare", "weight": 30 }, { "sid" : "random_item_epic", "weight": 90 }, { "sid" : "random_item_legendary", "weight": 150 }, { "sid" : "random_item_mythical", "weight": 6 } ]
 			},
 
 			{ 	"weight": 12500,
@@ -474,11 +474,11 @@
 			{ 	"weight": 45000,
 				"includeLists": 	[ "basic_content_list_pickup_mythic_scroll_box" ]
 			},
-			{ 	"weight": 400000,
+			{ 	"weight": 300000,
 				"includeLists":		[ "content_list_pickup_pandora_box_army_high_tier" ],
 				"content": 			[
-									{ "sid" : "pandora_box", "variant": 8,"weight": 0},{ "sid" : "pandora_box", "variant": 9,"weight": 0	},{ "sid" : "pandora_box", "variant": 10,"weight": 0	},{ "sid" : "pandora_box", "variant": 11,"weight": 0	},
-									{ "sid" : "pandora_box", "variant": 12,"weight": 40},{ "sid" : "pandora_box", "variant": 13,"weight": 110	},{ "sid" : "pandora_box", "variant": 14,"weight": 80	}
+									{ "sid" : "pandora_box", "variant": 44,"weight": 0},{ "sid" : "pandora_box", "variant": 45,"weight": 0	},{ "sid" : "pandora_box", "variant": 46,"weight": 0	},{ "sid" : "pandora_box", "variant": 47,"weight": 0	},
+									{ "sid" : "pandora_box", "variant": 48,"weight": 40},{ "sid" : "pandora_box", "variant": 49,"weight": 110	},{ "sid" : "pandora_box", "variant": 50,"weight": 80	}
 									]
 			},
 

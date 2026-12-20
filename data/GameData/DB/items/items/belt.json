@@ -12,6 +12,7 @@
 			"narrativeDescription": "magic_key_ring_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -42,6 +43,7 @@
 			"narrativeDescription": "milos_curse_skull_of_milos_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -73,6 +75,7 @@
 			"narrativeDescription": "power_of_the_dragon_father_slithering_sash_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -113,6 +116,7 @@
 			"narrativeDescription": "angelic_alliance_celestial_sash_of_bliss_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -171,6 +175,7 @@
 			"narrativeDescription": "gifts_of_dwarven_lords_protective_belt_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -207,6 +212,7 @@
 			"narrativeDescription": "spyglass_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -233,6 +239,7 @@
 			"narrativeDescription": "elixir_of_life_flask_of_oblivion_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -264,6 +271,7 @@
 			"narrativeDescription": "endless_bag_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -290,6 +298,7 @@
 			"narrativeDescription": "paupers_glory_rope_belt_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 10,
@@ -321,6 +330,7 @@
 			"narrativeDescription": "soulless_sash_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 10,
@@ -348,6 +358,7 @@
 			"narrativeDescription": "warriors_strength_warriors_belt_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -379,6 +390,7 @@
 			"narrativeDescription": "spells_in_a_bottle_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 45,
@@ -390,6 +402,135 @@
 				{
 					"type": "heroMagicAdditionMass",
 					"parameters": [ "any", "any", "4" ]
+				}
+			]
+		},
+
+
+
+
+		{
+			"id" :"ambassadors_word_ambassadors_sash_artifact", "slot_": "belt", "rarity": "legendary", "itemSet": "ambassadors_word_item_set",
+
+			"icon": "ambassadors_word_ambassadors_sash_artifact",
+
+			"name": "ambassadors_word_ambassadors_sash_artifact_name",
+			"description": "ambassadors_word_ambassadors_sash_artifact_description",
+			"upgradeDescription": "ambassadors_word_ambassadors_sash_artifact_upgradeDescription",
+			"narrativeDescription": "ambassadors_word_ambassadors_sash_artifact_narrativeDescription",
+
+			"goodsValue": 24000,
+			"aiValue": 120000,
+
+			"costBase": 60,
+			"costPerLevel": 40,
+			"rewardForDestroy": 40,
+			"maxLevel": 2,
+
+			"bonuses":
+			[
+				{
+					"type": "heroStat",
+					"parameters": [ "diplomacyEfficiencyPerBonus", "0.10" ]
+				},
+				{
+					"activationLevel": 2,
+
+					"type": "heroStat",
+					"parameters": [ "diplomacyEfficiencyPerBonus", "0.05" ]
+				}
+			]
+		},
+
+
+
+		
+
+		{ 
+			"id" :"kergar_buckle_artifact", "slot_": "belt", "rarity": "epic",
+
+			"icon": "kergar_buckle_artifact",
+
+			"name": "kergar_buckle_artifact",
+			"description": "kergar_buckle_art_description",
+			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
+			"narrativeDescription": "kergar_buckle_art_narrativeDescription",
+
+			"goodsValue": 12000,
+			"aiValue": 60000,
+
+			"costBase": 45,
+			"costPerLevel": 30,
+			"rewardForDestroy": 30,
+			"maxLevel": 1,
+
+			"bonuses":
+			[
+				{
+					"type": "heroStat",
+					"parameters": [ "offence", "3" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "spellPower", "3" ]
+				}
+			]
+		},		
+
+		{ 
+			"id" :"battle_mage_belt_artifact", "slot_": "belt", "rarity": "rare",
+
+			"icon": "battle_mage_belt_artifact",
+
+			"name": "battle_mage_belt_artifact",
+			"description": "battle_mage_belt_art_description",
+			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
+			"narrativeDescription": "battle_mage_belt_art_narrativeDescription",
+
+			"goodsValue": 6000,
+			"aiValue": 30000,
+
+			"costBase": 30,
+			"costPerLevel": 20,
+			"rewardForDestroy": 20,
+			"maxLevel": 1,
+
+			"bonuses":
+			[
+				{
+					"type": "heroStat",
+					"parameters": [ "offence", "2" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "intelligence", "2" ]
+				}
+			]
+		},
+
+		{
+			"id" :"scrolls_of_secret_magic_artifact", "slot_": "belt", "rarity": "mythical",
+
+			"icon": "scrolls_of_secret_magic_artifact",
+
+			"name": "scrolls_of_secret_magic_artifact",
+			"description": "scrolls_of_secret_magic_art_description",
+			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
+			"narrativeDescription": "scrolls_of_secret_magic_art_narrativeDescription",
+
+			"goodsValue": 96000,
+			"aiValue": 240000,
+
+			"costBase": 120,
+			"costPerLevel": 80,
+			"rewardForDestroy": 80,
+			"maxLevel": 1,
+
+			"bonuses":
+			[
+				{
+					"type": "heroStat",
+					"parameters": [ "magicUsageLimitBonus", "1" ]
 				}
 			]
 		}

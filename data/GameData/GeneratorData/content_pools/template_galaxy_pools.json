@@ -8,7 +8,7 @@
     [
 		{ 	"weight": 12500,
 		"includeLists": 	[ "content_list_pickup_random_items" ],
-		"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 30 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+		"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 30 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 	},
 	{ 	"weight": 7500,
 		"includeLists": 	[ "content_list_pickup_scroll_box" ]
@@ -28,7 +28,7 @@
 		"includeLists": 	[ "content_list_building_common_interact_no_imbalance" ]
 	},
 	{ 	"weight": 10000,
-		"includeLists": 	[ "content_list_pickup_pandora_box" ]
+		"includeLists": 	[ "basic_content_list_pickup_pandora_box_exp" ]
 	},
 	
 	{ 	"weight": 25000,
@@ -60,7 +60,7 @@
     [
         { 	"weight": 12500,
             "includeLists": 	[ "content_list_pickup_random_items" ],
-            "content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+            "content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
         },
 
         { 	"weight": 5000,
@@ -88,13 +88,13 @@
   	{
         "name": "content_pool_template_galaxy_guarded_side_zone",
 
-		"valueDistribution": { "priceBounds": [ 3999, 6999, 9999 ], "weights": [ 3, 14, 14, 3 ] },
+		"valueDistribution": { "priceBounds": [ 3999, 6999, 9999 ], "weights": [ 3, 14, 10, 1 ] },
 
 		"groups":
 		[
 			{ 	"weight": 25000,
 				"includeLists": 	[ "content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 25 }, { "sid" : "random_item_rare", "weight": 75 }, { "sid" : "random_item_epic", "weight": 50 }, { "sid" : "random_item_legendary", "weight": 25 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 25 }, { "sid" : "random_item_rare", "weight": 75 }, { "sid" : "random_item_epic", "weight": 50 }, { "sid" : "random_item_legendary", "weight": 25 }, { "sid" : "random_item_mythical", "weight": 4 } ]
 			},
 
 			{ 	"weight": 7500,
@@ -175,7 +175,7 @@
 		[
 			{ 	"weight": 12500,
 				"includeLists": 	[ "content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 5000,
@@ -199,9 +199,6 @@
 
 			{ 	"weight": 7500,
 				"includeLists": 	[ "content_list_building_common_guarded_resource_bank_fix" ]
-			},
-			{ 	"weight": 15000,
-				"includeLists": 	[ "content_list_building_uncommon_guarded_resource_banks" ]
 			}
 		],
 		"bans": []
@@ -214,11 +211,7 @@
 		[
 			{ 	"weight": 90000,
 			"includeLists": 	[ "content_list_pickup_random_items" ],
-			"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 } ]
-		},
-
-		{ 	"weight": 40000,
-			"includeLists": 	[ "content_list_pickup_prison" ]
+			"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 }, { "sid" : "random_item_mythical", "weight": 6 } ]
 		},
 
 		{ 	"weight": 7500,
@@ -229,7 +222,7 @@
 		},
 
 		{ 	"weight": 30000,
-			"includeLists":		[ "content_list_pickup_pandora_box" ]
+			"includeLists":		[ "basic_content_list_pickup_pandora_box_all_stats" ]
 		},
 
 		{ 	"weight": 7500,
@@ -265,13 +258,9 @@
 			"includeLists": 	[ "content_list_building_commons_magic" ]
 		},
 
-		{ 	"weight": 5000,
-			"includeLists": 	[ "content_list_pickup_prison" ]
-		},
-
 		{ 	"weight": 80000,
 			"includeLists": 	[ "content_list_building_random_hires" ],
-			"content": 			[ { "sid" : "random_hire_4", "weight": 225 }, { "sid" : "random_hire_5", "weight": 200 }, { "sid" : "random_hire_6", "weight": 200 }, { "sid" : "random_hire_7", "weight": 175 } ]
+			"content": 			[ { "sid" : "random_hire_1", "weight": 0 },{ "sid" : "random_hire_2", "weight": 0 },{ "sid" : "random_hire_3", "weight": 0 },{ "sid" : "random_hire_4", "weight": 225 }, { "sid" : "random_hire_5", "weight": 200 }, { "sid" : "random_hire_6", "weight": 200 }, { "sid" : "random_hire_7", "weight": 175 } ]
 		},
 
 		{ 	"weight": 7500,
@@ -306,12 +295,9 @@
 		[
 			{ 	"weight": 90000,
 			"includeLists": 	[ "content_list_pickup_random_items" ],
-			"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 } ]
+			"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 }, { "sid" : "random_item_mythical", "weight": 6 } ]
 		},
 
-		{ 	"weight": 40000,
-			"includeLists": 	[ "content_list_pickup_prison" ]
-		},
 
 		{ 	"weight": 7500,
 			"includeLists": 	[ "content_list_pickup_scroll_box" ]
@@ -321,16 +307,13 @@
 		},
 
 		{ 	"weight": 30000,
-			"includeLists":		[ "content_list_pickup_pandora_box" ]
+			"includeLists":		[ "basic_content_list_pickup_pandora_box_all_stats" ]
 		},
 
 		{ 	"weight": 7500,
 			"includeLists": 	[ "content_list_pickup_scroll_box_tier_1", "content_list_pickup_scroll_box_tier_2", "content_list_pickup_scroll_box_tier_3", "content_list_pickup_scroll_box_tier_4", "content_list_pickup_scroll_box_tier_5" ]
 		},
 
-		{ 	"weight": 10000,
-			"includeLists": 	[ "content_list_building_common_interact_no_imbalance" ]
-		},
 
 		{ 	"weight": 20000,
 			"includeLists": 	[ "content_list_building_uncommon_interact" ]
@@ -344,10 +327,6 @@
 				"content": 			[ { "sid" : "fort", "weight": 200 }, { "sid" : "orb_observatory", "weight": 200 }, { "sid" : "college_of_wonder", "weight": 100 } ]
 			},
 
-		{ 	"weight": 20000,
-			"includeLists": 	[ "content_list_building_common_hero_buffs" ],
-			"content": 			[ { "sid" : "stables", "weight": 0 }, { "sid" : "quixs_path", "weight": 0 } ]
-		},
 
 		{ 	"weight": 25000,
 			"includeLists": 	[ "content_list_building_uncommon_hero_banks" ]
@@ -356,29 +335,11 @@
 		{ 	"weight": 25000,
 			"includeLists": 	[ "content_list_building_commons_magic" ]
 		},
-
-		{ 	"weight": 5000,
-			"includeLists": 	[ "content_list_pickup_prison" ]
-		},
-
 		{ 	"weight": 20000,
 			"includeLists": 	[ "content_list_building_random_hires" ],
-			"content": 			[ { "sid" : "random_hire_4", "weight": 225 }, { "sid" : "random_hire_5", "weight": 200 }, { "sid" : "random_hire_6", "weight": 200 }, { "sid" : "random_hire_7", "weight": 175 } ]
+			"content": 			[ { "sid" : "random_hire_1", "weight": 0 },{ "sid" : "random_hire_2", "weight": 0 },{ "sid" : "random_hire_3", "weight": 0 },{ "sid" : "random_hire_4", "weight": 225 }, { "sid" : "random_hire_5", "weight": 200 }, { "sid" : "random_hire_6", "weight": 200 }, { "sid" : "random_hire_7", "weight": 175 } ]
 		},
 
-		{ 	"weight": 7500,
-			"includeLists": 	[ "content_list_building_common_resource_banks" ]
-		},
-		{ 	"weight": 30000,
-			"includeLists": 	[ "content_list_building_uncommon_resource_banks_fix" ]
-		},
-
-		{ 	"weight": 5000,
-			"includeLists": 	[ "content_list_building_common_guarded_resource_bank_fix" ]
-		},
-		{ 	"weight": 30000,
-			"includeLists": 	[ "content_list_building_uncommon_guarded_resource_banks" ]
-		},
 		{ 	"weight": 15000,
 			"includeLists": 	[ "content_list_building_epic_guarded_resource_banks" ],
 			"content": 			[ { "sid" : "troglodyte_throne", "weight": 40 }, { "sid" : "twilight_bloom", "weight": 80 }, { "sid" : "unstable_ruins", "weight": 100 },{ "sid" : "dragon_utopia", "weight": 200 }]

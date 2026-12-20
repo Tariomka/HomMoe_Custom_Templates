@@ -1,10 +1,11 @@
 ﻿{
 	"array":
 	[
-		{
-			"id": "market",
-			"aiIgnore": true,
-			"goodsValue": 5000
-		}
+        {
+            "aiIgnore": true,
+            "applyMultipleInteraction": true,
+            "goodsValue": 5000,
+            "id": "market"
+        }
 	]
 }

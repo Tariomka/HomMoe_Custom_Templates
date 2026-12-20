@@ -1740,8 +1740,7 @@
                         {
                             "name": "hill 2x2",
                             "sids": [
-                                "hill_autumn_5",
-                                "hill_autumn_6"
+                                "hill_autumn_5"
                             ],
                             "weight": 4.0,
                             "rules": [

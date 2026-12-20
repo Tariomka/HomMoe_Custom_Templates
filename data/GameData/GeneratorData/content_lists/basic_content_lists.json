@@ -139,7 +139,8 @@
 			{ "sid" : "random_item_common",		"weight": 100	},
 			{ "sid" : "random_item_rare",		"weight": 100	},
 			{ "sid" : "random_item_epic",		"weight": 100	},
-			{ "sid" : "random_item_legendary",	"weight": 100	}
+			{ "sid" : "random_item_legendary",	"weight": 100	},
+			{ "sid" : "random_item_mythical",	"weight": 8	}
 		]
 	},
 
@@ -279,8 +280,13 @@
 		"content": 
 		[
 			{ "sid": "tree_of_abundance",		"weight": 100	},
-			{ "sid": "eternal_dragon",			"weight": 100	},			
-			{ "sid": "fickle_shrine",			"weight": 100	}
+			{ "sid": "eternal_dragon",			"weight": 100	},
+			{ "sid": "fickle_shrine",			"weight": 100	},
+
+			{ "sid": "rage_dragon_bank",		"weight": 75	},
+			{ "sid": "mirage_dragon_bank",		"weight": 75	},
+			{ "sid": "time_dragon_bank",		"weight": 75	},
+			{ "sid": "magic_dragon_bank",		"weight": 75	}
 		]
 	},
 
@@ -347,7 +353,7 @@
 		"name": "basic_content_list_building_resource_banks_tier_2",
 		"content": 
 		[
-			{ "sid": "monty_hall",				"weight": 100	},
+			{ "sid": "monty_hall",				"weight": 300	},
 			{ "sid": "heros_crypt",				"weight": 100	}
 		]
 	},
@@ -375,8 +381,6 @@
 			{ "sid": "overgrown_grave",			"weight": 100	},
 			{ "sid": "legions_memorial",		"weight": 100	},
 			{ "sid": "alvars_eye",				"weight": 100	},
-			{ "sid": "cursed_old_house",		"weight": 125	},
-			{ "sid": "abnormal_structure",		"weight": 125	},
 			{ "sid": "prismatic_lair",			"weight": 100	},
 			{ "sid": "uncanny_rite",			"weight": 150	},
 			{ "sid": "circle_of_life",			"weight": 150	},
@@ -416,12 +420,35 @@
 	{
 		"name": "basic_content_list_building_guarded_resource_banks_tier_3",
 		"content": 
-		[			
+		[		
+			{ "sid": "cursed_old_house",		"weight": 150	},
+			{ "sid": "abnormal_structure",		"weight": 150	},	
 			{ "sid": "troglodyte_throne",		"weight": 100	},
 			{ "sid": "twilight_bloom",			"weight": 100	},
 			{ "sid": "unstable_ruins",			"weight": 100	},
 			{ "sid": "dragon_utopia",			"weight": 100	},
 			{ "sid": "research_laboratory",		"weight": 100	}			
+		]
+	},
+
+	{
+		"name": "basic_content_list_building_guarded_resource_banks_tier_3_base",
+		"content": 
+		[		
+			{ "sid": "cursed_old_house",		"weight": 150	},
+			{ "sid": "abnormal_structure",		"weight": 150	},	
+			{ "sid": "troglodyte_throne",		"weight": 100	},
+			{ "sid": "twilight_bloom",			"weight": 100	}			
+		]
+	},
+
+	{
+		"name": "basic_content_list_building_guarded_resource_banks_tier_3_pro",
+		"content": 
+		[		
+			{ "sid": "unstable_ruins",			"weight": 75	},
+			{ "sid": "dragon_utopia",			"weight": 100	},
+			{ "sid": "research_laboratory",		"weight": 50	}			
 		]
 	},
 
@@ -440,6 +467,27 @@
 			{ "sid": "random_hire_5",			"weight": 100	},
 			{ "sid": "random_hire_6",			"weight": 100	},
 			{ "sid": "random_hire_7",			"weight": 100	}
+		]
+	},
+
+	{
+		"name": "basic_content_list_building_random_hires_tier_1_2_3_4",
+		"content":
+		[
+			{ "sid" : "random_hire_1",			"weight": 250	},
+			{ "sid" : "random_hire_2",			"weight": 225	},
+			{ "sid" : "random_hire_3",			"weight": 200	},
+			{ "sid" : "random_hire_4",			"weight": 175	}
+		]
+	},
+
+	{
+		"name": "basic_content_list_building_random_hires_tier_5_6_7",
+		"content":
+		[
+			{ "sid" : "random_hire_5",			"weight": 200	},
+			{ "sid" : "random_hire_6",			"weight": 175	},
+			{ "sid" : "random_hire_7",			"weight": 150	}
 		]
 	},
 
@@ -492,6 +540,149 @@
 			{ "sid": "boreal_call",				"weight": 1000, 	"biome": "Snow"			},
 			{ "sid": "the_gorge",				"weight": 1000, 	"biome": "Lava"			},
 			{ "sid": "point_of_balance",		"weight": 1000, 	"biome": "Sand"			}
+		]
+	},
+
+
+
+
+	{
+		"name": "basic_content_list_all_content",
+		"content": 
+		[
+			{ "sid": "resource_gold",			"weight": 100	},
+			{ "sid": "resource_wood",			"weight": 100	},
+			{ "sid": "resource_ore",			"weight": 100	},
+			{ "sid": "resource_crystals",		"weight": 100	},
+			{ "sid": "resource_mercury",		"weight": 100	},
+			{ "sid": "resource_gemstones",		"weight": 100	},
+			{ "sid": "resource_dust",			"weight": 100	},
+			{ "sid": "chest",					"weight": 100	},
+			{ "sid": "camp_fire",				"weight": 100	},
+			{ "sid": "mine_gold",				"weight": 100	},
+			{ "sid": "mine_wood",				"weight": 100	},
+			{ "sid": "mine_ore",				"weight": 100	},
+			{ "sid": "mine_gemstones",			"weight": 100	},
+			{ "sid": "mine_crystals",			"weight": 100	},
+			{ "sid": "mine_mercury",			"weight": 100	},
+			{ "sid": "alchemy_lab",				"weight": 100	},
+			{ "sid": "storage_wood",			"weight": 100	},
+			{ "sid": "storage_ore",				"weight": 100	},
+			{ "sid": "storage_gold",			"weight": 100	},
+			{ "sid": "storage_gemstones",		"weight": 100	},
+			{ "sid": "storage_crystals",		"weight": 100	},
+			{ "sid": "storage_mercury",			"weight": 100	},
+			{ "sid": "storage_dust",			"weight": 100	},
+			{ "sid": "mirage",					"weight": 100	},
+			{ "sid": "eternal_dragon",			"weight": 100	},
+			{ "sid": "insaras_eye",				"weight": 100	},
+			{ "sid": "remote_foothold",			"weight": 100	},
+			{ "sid": "abandoned_outpost",		"weight": 100	},
+			{ "sid": "market",					"weight": 100	},
+			{ "sid": "forge",					"weight": 100	},
+			{ "sid": "tavern",					"weight": 100	},
+			{ "sid": "flattering_mirror",		"weight": 100	},
+			{ "sid": "watchtower",				"weight": 100	},
+			{ "sid": "wind_rose",				"weight": 100	},
+			{ "sid": "random_item_common",		"weight": 100	},
+			{ "sid": "random_item_rare",		"weight": 100	},
+			{ "sid": "random_item_epic",		"weight": 100	},
+			{ "sid": "random_item_legendary",	"weight": 100	},
+			{ "sid": "random_item_mythical",	"weight": 100	},
+			{ "sid": "prison",					"weight": 100	},
+			{ "sid": "pandora_box",				"weight": 100	},
+			{ "sid": "scroll_box",				"weight": 100	},
+			{ "sid": "enchanted_scroll_box",	"weight": 100	},
+			{ "sid": "mythic_scroll_box",		"weight": 100	},
+			{ "sid": "learning_stone",			"weight": 100	},
+			{ "sid": "lost_library",			"weight": 100	},
+			{ "sid": "tree_of_knowledge",		"weight": 100	},
+			{ "sid": "mystical_tower",			"weight": 100	},
+			{ "sid": "celestial_sphere",		"weight": 100	},
+			{ "sid": "altar_of_magic_1",		"weight": 100	},
+			{ "sid": "altar_of_magic_2",		"weight": 100	},
+			{ "sid": "altar_of_magic_3",		"weight": 100	},
+			{ "sid": "altar_of_magic_4",		"weight": 100	},
+			{ "sid": "magic_amplifier_1",		"weight": 100	},
+			{ "sid": "magic_amplifier_2",		"weight": 100	},
+			{ "sid": "magic_amplifier_3",		"weight": 100	},
+			{ "sid": "magic_amplifier_4",		"weight": 100	},
+			{ "sid": "mana_well",				"weight": 100	},
+			{ "sid": "fountain",				"weight": 100	},
+			{ "sid": "fountain_2",				"weight": 100	},
+			{ "sid": "stables",					"weight": 100	},
+			{ "sid": "tear_of_truth",			"weight": 100	},
+			{ "sid": "beer_fountain",			"weight": 100	},
+			{ "sid": "quixs_path",				"weight": 100	},
+			{ "sid": "pile_of_books",			"weight": 100	},
+			{ "sid": "mysterious_stone",		"weight": 100	},
+			{ "sid": "crystal_trail",			"weight": 100	},
+			{ "sid": "mercenary_guild",			"weight": 100	},
+			{ "sid": "sacrificial_shrine",		"weight": 100	},
+			{ "sid": "chimerologist",			"weight": 100	},
+			{ "sid": "arena",					"weight": 100	},
+			{ "sid": "tree_of_abundance",		"weight": 100	},
+			{ "sid": "fickle_shrine",			"weight": 100	},
+			{ "sid": "rage_dragon_bank",		"weight": 100	},
+			{ "sid": "mirage_dragon_bank",		"weight": 100	},
+			{ "sid": "time_dragon_bank",		"weight": 100	},
+			{ "sid": "magic_dragon_bank",		"weight": 100	},
+			{ "sid": "stinging_sword",			"weight": 100	},
+			{ "sid": "armory_automaton",		"weight": 100	},
+			{ "sid": "magic_wheel",				"weight": 100	},
+			{ "sid": "knowledge_garden",		"weight": 100	},
+			{ "sid": "wise_owl",				"weight": 100	},
+			{ "sid": "fort",					"weight": 100	},
+			{ "sid": "orb_observatory",			"weight": 100	},
+			{ "sid": "university",				"weight": 100	},
+			{ "sid": "circus",					"weight": 100	},
+			{ "sid": "infernal_cirque",			"weight": 100	},
+			{ "sid": "maze",					"weight": 100	},
+			{ "sid": "trial_scales",			"weight": 100	},
+			{ "sid": "college_of_wonder",		"weight": 100	},
+			{ "sid": "gardener",				"weight": 100	},
+			{ "sid": "windmill",				"weight": 100	},
+			{ "sid": "village",					"weight": 100	},
+			{ "sid": "gingerbread_house",		"weight": 100	},
+			{ "sid": "peasant_cart",			"weight": 100	},
+			{ "sid": "abandoned_corpse",		"weight": 100	},
+			{ "sid": "crow_nest",				"weight": 100	},
+			{ "sid": "goblin_cache",			"weight": 100	},
+			{ "sid": "monty_hall",				"weight": 100	},
+			{ "sid": "heros_crypt",				"weight": 100	},
+			{ "sid": "black_tower",				"weight": 100	},
+			{ "sid": "abandoned_mansion",		"weight": 100	},
+			{ "sid": "mereas_shrine",			"weight": 100	},
+			{ "sid": "shady_den",				"weight": 100	},
+			{ "sid": "raiders_camp",			"weight": 100	},
+			{ "sid": "overgrown_grave",			"weight": 100	},
+			{ "sid": "legions_memorial",		"weight": 100	},
+			{ "sid": "alvars_eye",				"weight": 100	},
+			{ "sid": "prismatic_lair",			"weight": 100	},
+			{ "sid": "uncanny_rite",			"weight": 100	},
+			{ "sid": "circle_of_life",			"weight": 100	},
+			{ "sid": "iridescent_abbey",		"weight": 100	},
+			{ "sid": "cursed_old_house",		"weight": 100	},
+			{ "sid": "abnormal_structure",		"weight": 100	},
+			{ "sid": "troglodyte_throne",		"weight": 100	},
+			{ "sid": "twilight_bloom",			"weight": 100	},
+			{ "sid": "unstable_ruins",			"weight": 100	},
+			{ "sid": "dragon_utopia",			"weight": 100	},
+			{ "sid": "research_laboratory",		"weight": 100	},
+			{ "sid": "random_hire_1",			"weight": 100	},
+			{ "sid": "random_hire_2",			"weight": 100	},
+			{ "sid": "random_hire_3",			"weight": 100	},
+			{ "sid": "random_hire_4",			"weight": 100	},
+			{ "sid": "random_hire_5",			"weight": 100	},
+			{ "sid": "random_hire_6",			"weight": 100	},
+			{ "sid": "random_hire_7",			"weight": 100	},
+			{ "sid": "jousting_range",			"weight": 100	},
+			{ "sid": "unforgotten_grave",		"weight": 100	},
+			{ "sid": "petrified_memorial",		"weight": 100	},
+			{ "sid": "ritual_pyre",				"weight": 100	},
+			{ "sid": "boreal_call",				"weight": 100	},
+			{ "sid": "the_gorge",				"weight": 100	},
+			{ "sid": "point_of_balance",		"weight": 100	}
 		]
 	}
 ]

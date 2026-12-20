@@ -10,7 +10,7 @@
 			"icon": "flicker_curse_icon",
 			"name_": "flicker_passive_2_name",
 			"description_": "flicker_curse_description",
-			"tags": [ "negative", "overTime_effect", "overTime_effect_curse" ],
+			"tags": [ "negative", "overTime_effect", "overTime_effect_curse", "activate_all_buff_actions_damage" ],
 			"isPositive": false,
 
 			"addition": "none",
@@ -29,7 +29,7 @@
 					
 					"damageDealer": 
 					{
-						"tags": [ "passive", "absolute_damage", "overTime_effect", "overTime_effect_curse" ],
+						"tags": [ "passive", "absolute_damage", "overTime_effect", "overTime_effect_curse", "activate_all_buff_actions_damage" ],
 						"triggerCounter": false,
 
 						"attackPatternSid": "attack_single_x100",
@@ -62,6 +62,63 @@
 				}
 			]
 		},
+
+		{
+			"id": "flicker_copy_buff",
+
+			"aiValue": 8560,
+			"aiValuePerDuration": 856,
+			
+			"icon": "flicker_copy_buff_icon",
+			"name_": "flicker_ability_2_name",
+			"description_": "flicker_copy_buff_description",
+
+			"tags": [ "negative" ],
+			
+			"isPositive": false, 
+			
+			"infinite": true, "hidden": true, "canDispel": false, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": true,
+
+			"actions":
+			[
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions": [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					"damageDealer" : 
+					{
+						"tags": [ "buff_attack" ],
+						"triggerCounter" : false,
+						"attackPatternSid" : "attack_single_x100",
+
+						"castTargetParams":   
+						{ 
+							"targetTags": [ "unit" ],
+							"castTarget_": "self",
+							"targetCondition_": "alive",
+							"selection": "object"
+						},
+
+						"affectTargetParams":   
+						{ 
+							"targetTags": [ "unit" ],
+							"castTarget_": "self",
+							"targetCondition_": "alive",
+							"selection": "object"
+						},
+
+						"damageTarget_": "none",
+						"damageType_": "normal",
+
+						"targetMechanics" : [ { "mech": "destroy_self", "values": [ ], "afterAttack": false  } ]
+					}
+				}
+			],
+
+			"data": {
+
+			}
+		},
+
 		{
 			"id": "pet_buff",
 
@@ -143,7 +200,7 @@
 			"icon": "pet_blood_icon",
 			"name_": "pet_passive_3_name",
 			"description_": "pet_blood_description",
-			"tags": [ "negative", "overTime_effect", "overTime_effect_blood" ],
+			"tags": [ "negative", "overTime_effect", "overTime_effect_blood", "activate_all_buff_actions_damage" ],
 			"isPositive": false,
 
 			"addition": "none",
@@ -162,7 +219,7 @@
 					
 					"damageDealer": 
 					{
-						"tags": [ "passive", "normal_damage", "overTime_effect", "overTime_effect_blood" ],
+						"tags": [ "passive", "normal_damage", "overTime_effect", "overTime_effect_blood", "activate_all_buff_actions_damage" ],
 						"triggerCounter": false,
 
 						"attackPatternSid": "attack_single_x100",
@@ -226,7 +283,7 @@
 			"icon": "graverobber_poison_icon",
 			"name_": "graverobber_passive_2_name",
 			"description_": "graverobber_poison_description",
-			"tags": [ "negative", "overTime_effect", "overTime_effect_poison" ],
+			"tags": [ "negative", "overTime_effect", "overTime_effect_poison", "activate_all_buff_actions_damage" ],
 			"isPositive": false,
 
 			"addition": "none",
@@ -245,7 +302,7 @@
 					
 					"damageDealer": 
 					{
-						"tags": [ "passive", "magic_damage", "overTime_effect", "overTime_effect_poison" ],
+						"tags": [ "passive", "magic_damage", "overTime_effect", "overTime_effect_poison", "activate_all_buff_actions_damage" ],
 						"triggerCounter": false,
 
 						"attackPatternSid": "attack_single_x100",
@@ -300,11 +357,40 @@
 				[
 					{ "type": "mechanic", "tags": [ "heal" ] },
 					{ "type": "mechanic", "tags": [ "heal_percent" ] },
+					{ "type": "mechanic", "tags": [ "heal_by_hero" ] },
 					{ "type": "mechanic", "tags": [ "vampirism" ] },
-					{ "type": "mechanic", "tags": [ "revive" ] }
+					{ "type": "mechanic", "tags": [ "revive" ] },
+					{ "type": "mechanic", "tags": [ "revive_percent" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_heal" ] },
+					{ "type": "mechanic", "tags": [ "destroy_corpse_and_change_mana" ] }
+				],
+
+				"disablers": 
+				[ 
+					{ "mech": "vampirism" },
+					{ "mech": "destroy_corpse_and_heal" },
+					{ "mech": "destroy_corpse_and_change_mana" }
 				]
 			}
 		},
+
+		{
+			"id": "lich_activate_all_buff_actions_debuff",
+			
+			"vfxList": [ "effects/status/poisoning_unit" ],
+
+			"icon": "lich_debuff_icon",
+			"name_": "lich_ability_2_name",
+			"description_": "lich_debuff_description",
+
+			"tags": [ "negative", "lich_activate_all_buff_actions_debuff" ],
+			"isPositive": false,
+
+			"addition": "duration", 
+
+			"data": {	"stats": 	{	"inDmgMods":	{	"list":		[	{ "t": "activate_all_buff_actions_damage", "v": -0.5 }		]	}	}	}
+		},
+
 		{
 			"id": "avatar_of_war_buff",
 

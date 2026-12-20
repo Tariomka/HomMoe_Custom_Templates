@@ -1,14 +1,14 @@
 ﻿{	
 	"array":
 	[
-		{
-			"id": "alchemy_lab",
-			"aiIgnore": true,
-			"goodsValue": 5000,
-
-			"spentResources": [ "mercury", "crystals", "gemstones" ],
-			"receivableResource": "dust",
-			"exchangeRate": 15
-		}
+        {
+            "aiIgnore": true,
+            "applyMultipleInteraction": true,
+            "exchangeRate": 15,
+            "goodsValue": 5000,
+            "id": "alchemy_lab",
+            "receivableResource": "dust",
+            "spentResources": [ "mercury", "crystals", "gemstones" ]
+        }
 	]
 }

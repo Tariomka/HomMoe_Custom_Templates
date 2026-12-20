@@ -1,7 +1,7 @@
 {
     "name": "rmg_pickups_2_encounter_3x5_1",
     "encounterType": 0,
-    "relativeFrequency": 48.0,
+    "relativeFrequency": 275.0,
     "allowMirrorX": true,
     "allowMirrorY": false,
     "width": 3,

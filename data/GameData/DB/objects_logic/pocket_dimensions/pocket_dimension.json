@@ -5,7 +5,7 @@
 			"id": "pocket_dimension",
 			"aiIgnore": true,
 			"goodsValue": 5000,
-
+			"applyMultipleInteraction": true,
 			"viewRadius": 6
 		}
 	]

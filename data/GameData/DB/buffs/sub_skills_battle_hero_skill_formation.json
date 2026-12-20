@@ -230,14 +230,14 @@
 
 			"tags": [ "skill_formation_1_offence_buff" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
 			"data": {
 				"stats":
 				{
-					"offencePerc": 0.20
+					"offencePerc": 0.10
 				}
 			}
 		},
@@ -253,14 +253,14 @@
 
 			"tags": [ "skill_formation_2_offence_buff" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
 			"data": {
 				"stats":
 				{
-					"offencePerc": 0.30
+					"offencePerc": 0.15
 				}
 			}
 		},
@@ -276,14 +276,14 @@
 
 			"tags": [ "skill_formation_3_offence_buff" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
 			"data": {
 				"stats":
 				{
-					"offencePerc": 0.40
+					"offencePerc": 0.20
 				}
 			}
 		},
@@ -299,14 +299,14 @@
 
 			"tags": [ "skill_formation_1_defence_buff" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
 			"data": {
 				"stats":
 				{
-					"defencePerc": 0.20
+					"defencePerc": 0.10
 				}
 			}
 		},
@@ -322,14 +322,14 @@
 
 			"tags": [ "skill_formation_2_defence_buff" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
 			"data": {
 				"stats":
 				{
-					"defencePerc": 0.30
+					"defencePerc": 0.15
 				}
 			}
 		},
@@ -345,14 +345,154 @@
 
 			"tags": [ "skill_formation_3_defence_buff" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
 			"data": {
 				"stats":
 				{
-					"defencePerc": 0.40
+					"defencePerc": 0.20
+				}
+			}
+		},
+
+
+
+
+
+
+
+
+
+
+
+		{
+			"id": "sub_skill_formation_1_unit_bonus",
+
+			"infinite": true, "hidden": true, "canDispel": false, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": true,
+
+			"actions": 
+			[
+				{
+					"trigger": "unit_wait",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					"damageDealer": 
+					{
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":   
+						{ 
+							"castTarget_": "self"
+						},
+
+						"affectTargetParams":   
+						{ 
+							"castTarget_": "self"
+						},
+
+						"buffTarget_": "all",
+						"buff":
+						{
+							"sid": "sub_skill_formation_1_buff",
+							"duration": 1
+						}
+					}
+				}
+			]
+		},
+
+		{
+			"id": "sub_skill_formation_2_unit_bonus",
+
+			"infinite": true, "hidden": true, "canDispel": false, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": true,
+
+			"actions": 
+			[
+				{
+					"trigger": "unit_skip",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					"damageDealer": 
+					{
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":   
+						{ 
+							"castTarget_": "self"
+						},
+
+						"affectTargetParams":   
+						{ 
+							"castTarget_": "self"
+						},
+
+						"buffTarget_": "all",
+						"buff":
+						{
+							"sid": "sub_skill_formation_2_buff",
+							"duration": 1
+						}
+					}
+				}
+			]
+		},
+
+
+
+		{
+			"id": "sub_skill_formation_1_buff",
+
+			"hidden": true, "canDispel": true, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": false, "positive": true,
+
+			"icon": "skill_hero_wait_turn_buff_icon",
+			"name_": "skill_hero_wait_turn_buff_name",
+			"description_": "skill_hero_wait_turn_buff_description",
+
+			"tags": [ "positive", "skill_hero_wait_turn_buff" ],
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"addition": "duration",
+
+			"data": {
+				"stats":
+				{
+					"speed": 1
+				}
+			}
+		},
+
+		{
+			"id": "sub_skill_formation_2_buff",
+
+			"hidden": true, "canDispel": true, "dontMimic": true, "dontTriggerAction": true, "keepOnDeath": false, "positive": true,
+
+			"icon": "skill_hero_skip_turn_buff_icon",
+			"name_": "skill_hero_skip_turn_buff_name",
+			"description_": "skill_hero_skip_turn_buff_description",
+
+			"tags": [ "positive", "skill_hero_skip_turn_buff" ],
+
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"addition": "duration",
+
+			"data": {
+				"stats":
+				{
+					"defencePerc": 0.20
 				}
 			}
 		},
@@ -462,7 +602,7 @@
 
 			"tags": [ "sub_skill_formation_4_overwatch_buff" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 
@@ -523,7 +663,7 @@
 
 			"tags": [ "sub_skill_formation_5_preparation_buff" ],
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"addition": "duration",
 

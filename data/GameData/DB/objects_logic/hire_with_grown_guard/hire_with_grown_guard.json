@@ -1,0 +1,60 @@
+{
+	"array":
+	[
+		{
+			"id": "rage_dragon_bank",
+			"goodsValue": 40000,
+			"customGuardValue": 40000,
+			"aiValue": 40000,
+
+			"viewRadius": 3,
+			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
+
+			"unitsData":  {  "units": [ { "sids": [ "rage_dragon" ], "weeklyIncrement": 1 } ]  },
+			"guardUnits": [ { "sid": "rage_dragon", "amount": 2 } ]
+		},
+
+        {
+			"id": "mirage_dragon_bank",
+			"goodsValue": 40000,
+			"customGuardValue": 40000,
+			"aiValue": 40000,
+
+			"viewRadius": 3,
+			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
+
+			"unitsData":  {  "units": [ { "sids": [ "mirage_dragon" ], "weeklyIncrement": 1 } ]  },
+			"guardUnits": [ { "sid": "mirage_dragon", "amount": 2 } ]
+		},
+
+        {
+			"id": "time_dragon_bank",
+			"goodsValue": 40000,
+			"customGuardValue": 40000,
+			"aiValue": 40000,
+
+			"viewRadius": 3,
+			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
+
+			"unitsData":  {  "units": [ { "sids": [ "time_dragon" ], "weeklyIncrement": 1 } ]  },
+			"guardUnits": [ { "sid": "time_dragon", "amount": 2 } ]
+		},
+
+        {
+			"id": "magic_dragon_bank",
+			"goodsValue": 40000,
+			"customGuardValue": 40000,
+			"aiValue": 40000,
+
+			"viewRadius": 3,
+			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
+
+			"unitsData":  {  "units": [ { "sids": [ "magic_dragon" ], "weeklyIncrement": 1 } ]  },
+			"guardUnits": [ { "sid": "magic_dragon", "amount": 2 } ]
+		}
+	]
+}

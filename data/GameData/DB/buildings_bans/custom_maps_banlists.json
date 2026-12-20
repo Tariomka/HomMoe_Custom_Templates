@@ -76,7 +76,6 @@
 				{ "sid": "Build_Tier_7",				 	"level": 2 }
 			]
 		},
-
 		{
 			"id": "if_buildings_ban_2",
 			"buildings":
@@ -98,6 +97,46 @@
 			"buildings":
 			[				
 				{ "sid": "Build_Tavern",				 	"level": 1 }
+			]
+		},
+		
+		{
+			"id": "ba_buildings_ban_1",
+			"buildings":
+			[
+				
+			]
+		},
+		{
+			"id": "ba_buildings_ban_2",
+			"buildings":
+			[
+				{ "sid": "Build_Tavern",				 	"level": 1 }
+			]
+		},
+
+		{
+			"id": "tmi_general_ban",
+			"buildings":
+			[
+				{ "sid": "Build_Artifact_Market",		 	"level": 1 },
+				
+				{ "sid": "Build_Mycelium_Roots", 		 	"level": 1 }			
+			]
+		},
+		{
+			"id": "tmi_res_generation_ban",
+			"buildings":
+			[
+				{ "sid": "Build_Bank",					 	"level": 1 },
+				{ "sid": "Build_Treasury", 				 	"level": 1 },
+
+				{ "sid": "Build_Artifact_Market",		 	"level": 1 },
+				{ "sid": "Build_Resource_Depot",		 	"level": 1 },
+				{ "sid": "Build_Resource_Depot_level_2",	"level": 1 },
+
+				{ "sid": "Build_Mycelium_Roots", 		 	"level": 1 }
+				
 			]
 		}
 	]

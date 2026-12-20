@@ -1,18 +1,23 @@
 ﻿{
 	"array":
 	[
-		{
+        {
 			"id": "chimerologist",
 			"goodsValue": 7500,
-			"coef": -0.15,
-			"unitBlockedArray":
-			{
-				"unitBlockeds":
-				[
-					{ "sid": "avatar" },
-					{ "sid": "avatar_nature" },
-					{ "sid": "avatar_unfrozen" },
+			"coef": -0.1,
+            "costResArray": [
+                {
+                    "name": "gold",
+                    "cost": 2500
+                }
+            ],
+            "unitBlockedArray": {
+                "unitBlockeds": [
+                    { "sid": "avatar" },
+                    { "sid": "avatar_nature" },
+                    { "sid": "avatar_unfrozen" },
 
+					{ "sid": "kitten_skeleton" },
 					{ "sid": "undead_peasant" },
 					{ "sid": "peasant_normal" },
 					{ "sid": "lava_larva" },
@@ -21,15 +26,16 @@
 					{ "sid": "dragon_upg" },
 					{ "sid": "dragon_upg_alt" },
 
-					{ "sid": "lich_dragon" },
+                    { "sid": "dragon" },
+                    { "sid": "dragon_upg" },
+                    { "sid": "dragon_upg_alt" },
 
-					{ "sid": "gnat" }
-				]
-			},
-			"costResArray":
-			[
-				{ "name": "gold", "cost": 2500 }
-			]
-		}
+                    { "sid": "lich_dragon" },
+                    { "sid": "mirage_dragon_copy" },
+
+                    { "sid": "gnat" }
+                ]
+            }
+        }
 	]
 }

@@ -4,7 +4,7 @@
 		{
 			"id": "seal_of_silence_artifact_debuff",
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"vfxList": [ "effects/status/silence_unit" ],
 
@@ -52,7 +52,7 @@
 		{
 			"id": "sub_skill_warrior_1_debuff",
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"vfxList": [ "effects/status/silence_unit" ],
 
@@ -80,7 +80,7 @@
 		{
 			"id": "sub_skill_warrior_2_debuff",
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"icon": "sub_skill_warrior_2_debuff_icon",
 			"name_": "sub_skill_warrior_2_name",
@@ -123,13 +123,13 @@
 		{
 			"id": "sub_skill_mage_2_debuff",
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"icon": "sub_skill_mage_2_debuff_icon",
 			"name_": "sub_skill_mage_2_name",
 			"description_": "sub_skill_mage_2_debuff_description",
 
-			"tags": [ "negative" ],
+			"tags": [ "negative", "movementNegative" ],
 			"isPositive": false,
 
 			"addition": "data",
@@ -148,7 +148,7 @@
 
 			"hidden": false, "canDispel": false, "dontMimic": true,
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"icon": "sub_skill_faction_nature_4_ability_effect_icon",
 			"name_": "sub_skill_faction_humans_5_name",
@@ -224,7 +224,7 @@
 
 			"hidden": false, "canDispel": false,
 
-			"maxDuration": 1,
+			"maxDuration": 1, "ignoreDurationBuffs": true,
 
 			"icon": "sub_skill_sub_skill_faction_humans_5_effect_icon",
 			"name_": "sub_skill_faction_humans_5_alt_name",
@@ -334,7 +334,7 @@
 			"name_": "skill_hero_attack_ability_name",
 			"description_": "skill_dungeon_hero_3_attack_ability_description",
 
-			"tags": [ "negative", "overTime_effect_poison" ],
+			"tags": [ "negative" ],
 			"isPositive": false,
 
 			"addition": "none",
@@ -353,7 +353,7 @@
 					
 					"damageDealer": 
 					{
-						"tags": [ "passive", "magic_damage", "overTime_effect_poison" ],
+						"tags": [ "passive", "magic_damage" ],
 						"triggerCounter": false,
 
 						"attackPatternSid": "attack_single_x100",
@@ -381,6 +381,2415 @@
 						"minBaseDmg": 20,
 						"maxBaseDmg": 20,
 						"damageMultiplerPerHeroLevel": 0.1
+					}
+				}
+			]
+		},
+
+
+
+
+
+
+
+
+
+
+		{
+			"id": "skill_faction_human_ability_offence_1_base_buff",
+
+			"infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_unfrozen_hero_14_debuff_icon",
+			"name_": "skill_faction_human_ability_offence_1_base_buff_name",
+			"description_": "skill_faction_human_ability_offence_1_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_offence_1_base_buff" ],
+			"isPositive": true,
+
+			"addition": "data",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "ally" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none",
+						
+						"targetMechanics" : 
+						[ 
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_offence_1_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_defence_1_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_spellpower_1_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_intelligent_1_buff" ] }
+						]
+					}
+				},
+
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_offence_1_buff", "duration": 1 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_offence_1_buff", "duration": 1 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_offence_1_buff",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_offence_1_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"data": { "stats": { "offence": 2, "heroOffenceModifier": 0.5 } }
+		},
+
+		{
+			"id": "skill_faction_human_ability_defence_1_base_buff",
+
+			"infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_unfrozen_hero_14_debuff_icon",
+			"name_": "skill_faction_human_ability_defence_1_base_buff_name",
+			"description_": "skill_faction_human_ability_defence_1_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_defence_1_base_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "ally" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none",
+						
+						"targetMechanics" : 
+						[ 
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_offence_1_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_defence_1_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_spellpower_1_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_intelligent_1_buff" ] }
+						]
+					}
+				},
+
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_defence_1_buff", "duration": 1 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_defence_1_buff", "duration": 1 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_defence_1_buff",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_defence_1_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"data": { "stats": { "defence": 2, "heroDefenceModifier": 0.5 } }
+		},
+
+		{
+			"id": "skill_faction_human_ability_spellpower_1_base_buff",
+
+			"infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_unfrozen_hero_14_debuff_icon",
+			"name_": "skill_faction_human_ability_spellpower_1_base_buff_name",
+			"description_": "skill_faction_human_ability_spellpower_1_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_spellpower_1_base_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "ally" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none",
+						
+						"targetMechanics" : 
+						[ 
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_offence_1_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_defence_1_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_spellpower_1_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_intelligent_1_buff" ] }
+						]
+					}
+				},
+
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_spellpower_1_buff", "duration": 1 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_spellpower_1_buff", "duration": 1 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_spellpower_1_buff",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_spellpower_1_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"data": { "stats": { "offence": 2, "heroSpellPowerModifier": 0.5 } }
+		},
+
+		{
+			"id": "skill_faction_human_ability_intelligent_1_base_buff",
+
+			"infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_unfrozen_hero_14_debuff_icon",
+			"name_": "skill_faction_human_ability_intelligent_1_base_buff_name",
+			"description_": "skill_faction_human_ability_intelligent_1_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_intelligent_1_base_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "ally" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none",
+						
+						"targetMechanics" : 
+						[ 
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_offence_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_defence_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_spellpower_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_intelligent_2_buff" ] }
+						]
+					}
+				},
+
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_intelligent_1_buff", "duration": 1 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_intelligent_1_buff", "duration": 1 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_intelligent_1_buff",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_intelligent_1_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"data": { "stats": { "defence": 2, "heroIntelligenceModifier": 0.5 } }
+		},
+
+
+
+
+
+		{
+			"id": "skill_faction_human_ability_offence_2_base_buff",
+
+			"infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_unfrozen_hero_14_debuff_icon",
+			"name_": "skill_faction_human_ability_offence_2_base_buff_name",
+			"description_": "skill_faction_human_ability_offence_2_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_offence_2_base_buff" ],
+			"isPositive": true,
+
+			"addition": "data",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "ally" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none",
+						
+						"targetMechanics" : 
+						[ 
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_offence_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_defence_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_spellpower_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_intelligent_2_buff" ] }
+						]
+					}
+				},
+
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_offence_2_buff", "duration": 2 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_offence_2_buff", "duration": 2 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_offence_2_buff",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_offence_2_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"data": { "stats": { "offence": 3, "heroOffenceModifier": 0.5 } }
+		},
+
+		{
+			"id": "skill_faction_human_ability_defence_2_base_buff",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_unfrozen_hero_14_debuff_icon",
+			"name_": "skill_faction_human_ability_defence_2_base_buff_name",
+			"description_": "skill_faction_human_ability_defence_2_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_defence_2_base_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "ally" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none",
+						
+						"targetMechanics" : 
+						[ 
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_offence_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_defence_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_spellpower_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_intelligent_2_buff" ] }
+						]
+					}
+				},
+
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_defence_2_buff", "duration": 2 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_defence_2_buff", "duration": 2 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_defence_2_buff",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_defence_2_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"data": { "stats": { "defence": 3, "heroDefenceModifier": 0.5 } }
+		},
+
+		{
+			"id": "skill_faction_human_ability_spellpower_2_base_buff",
+
+			"infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_unfrozen_hero_14_debuff_icon",
+			"name_": "skill_faction_human_ability_spellpower_2_base_buff_name",
+			"description_": "skill_faction_human_ability_spellpower_2_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_spellpower_2_base_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "ally" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none",
+						
+						"targetMechanics" : 
+						[ 
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_offence_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_defence_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_spellpower_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_intelligent_2_buff" ] }
+						]
+					}
+				},
+
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_spellpower_2_buff", "duration": 2 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_spellpower_2_buff", "duration": 2 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_spellpower_2_buff",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_spellpower_2_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"data": { "stats": { "offence": 3, "heroSpellPowerModifier": 0.5 } }
+		},
+
+		{
+			"id": "skill_faction_human_ability_intelligent_2_base_buff",
+
+			"infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_unfrozen_hero_14_debuff_icon",
+			"name_": "skill_faction_human_ability_intelligent_2_base_buff_name",
+			"description_": "skill_faction_human_ability_intelligent_2_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_intelligent_2_base_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "ally" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none",
+						
+						"targetMechanics" : 
+						[ 
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_offence_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_defence_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_spellpower_2_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_intelligent_2_buff" ] }
+						]
+					}
+				},
+
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_intelligent_2_buff", "duration": 2 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_intelligent_2_buff", "duration": 2 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_intelligent_2_buff",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_intelligent_2_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"data": { "stats": { "defence": 3, "heroIntelligenceModifier": 0.5 } }
+		},
+
+
+
+
+
+		{
+			"id": "skill_faction_human_ability_offence_3_base_buff",
+
+			"infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_unfrozen_hero_14_debuff_icon",
+			"name_": "skill_faction_human_ability_offence_3_base_buff_name",
+			"description_": "skill_faction_human_ability_offence_3_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_offence_3_base_buff" ],
+			"isPositive": true,
+
+			"addition": "data",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "ally" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none",
+						
+						"targetMechanics" : 
+						[ 
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_offence_3_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_defence_3_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_spellpower_3_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_intelligent_3_buff" ] }
+						]
+					}
+				},
+
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_offence_3_buff", "duration": 3 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_offence_3_buff", "duration": 3 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_offence_3_buff",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_offence_3_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"data": { "stats": { "offence": 4, "heroOffenceModifier": 0.5 } }
+		},
+
+		{
+			"id": "skill_faction_human_ability_defence_3_base_buff",
+
+			"infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_unfrozen_hero_14_debuff_icon",
+			"name_": "skill_faction_human_ability_defence_3_base_buff_name",
+			"description_": "skill_faction_human_ability_defence_3_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_defence_3_base_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "ally" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none",
+						
+						"targetMechanics" : 
+						[ 
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_offence_3_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_defence_3_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_spellpower_3_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_intelligent_3_buff" ] }
+						]
+					}
+				},
+
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_defence_3_buff", "duration": 3 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_defence_3_buff", "duration": 3 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_defence_3_buff",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_defence_3_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"data": { "stats": { "defence": 4, "heroDefenceModifier": 0.5 } }
+		},
+
+		{
+			"id": "skill_faction_human_ability_spellpower_3_base_buff",
+
+			"infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_unfrozen_hero_14_debuff_icon",
+			"name_": "skill_faction_human_ability_spellpower_3_base_buff_name",
+			"description_": "skill_faction_human_ability_spellpower_3_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_spellpower_3_base_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "ally" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none",
+						
+						"targetMechanics" : 
+						[ 
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_offence_3_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_defence_3_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_spellpower_3_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_intelligent_3_buff" ] }
+						]
+					}
+				},
+
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_spellpower_3_buff", "duration": 3 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_spellpower_3_buff", "duration": 3 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_spellpower_3_buff",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_spellpower_3_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"data": { "stats": { "offence": 4, "heroSpellPowerModifier": 0.5 } }
+		},
+
+		{
+			"id": "skill_faction_human_ability_intelligent_3_base_buff",
+
+			"infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_unfrozen_hero_14_debuff_icon",
+			"name_": "skill_faction_human_ability_intelligent_3_base_buff_name",
+			"description_": "skill_faction_human_ability_intelligent_3_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_intelligent_3_base_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "ally" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none",
+						
+						"targetMechanics" : 
+						[ 
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_offence_3_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_defence_3_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_spellpower_3_buff" ] },
+							{ "mech": "dispel", "values":  [ "skill_faction_human_ability_intelligent_3_buff" ] }
+						]
+					}
+				},
+
+				{
+					"trigger": "start_turn",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_intelligent_3_buff", "duration": 3 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait",
+					"triggerConditions": 
+					[
+						{
+							"checkFunction": "allegiance",
+							"values": [ "self" ]
+						}
+					],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_intelligent_3_buff", "duration": 3 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_intelligent_3_buff",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_intelligent_3_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"data": { "stats": { "defence": 4, "heroIntelligenceModifier": 0.5 } }
+		},
+
+
+
+
+
+
+
+
+
+
+		{
+			"id": "skill_faction_human_ability_sun_damage_1_base_buff",
+
+			"hidden": true, "infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_faction_human_ability_sun_damage_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_damage_name",
+			"description_": "skill_faction_human_ability_sun_damage_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_damage_1_base_buff" ],
+			"isPositive": true,
+
+			"addition": "data",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn", "triggerConditions":  [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_damage_1_buff", "duration": 1 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait", "triggerConditions": [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_damage_1_buff", "duration": 1 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_damage_1_buff",
+
+			"icon": "skill_faction_human_ability_sun_damage_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_damage_name",
+			"description_": "skill_faction_human_ability_sun_damage_buff_description",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "positive", "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_damage_1_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "hidden": false, "dontMimic": true, "dontTriggerAction": true, "infinite": true,
+
+			"actions":
+			[
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions":  [ { "checkFunction": "allegiance_both", "values": [ "self", "enemy" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "noself", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "noself", "targetCondition_": "alive" },
+
+						"targetMechanics": [ { "mech": "damage_by_hero", "values": [ "8", "4", "2", "none", "0", "true" ] } ]
+					}
+				},
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions":  [ { "checkFunction": "allegiance_both", "values": [ "self", "enemy" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ { "mech": "dispel", "values":  [ "skill_faction_human_ability_sun_damage_1_buff" ] } ]
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_damage_2_base_buff",
+
+			"hidden": true, "infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_faction_human_ability_sun_damage_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_damage_name",
+			"description_": "skill_faction_human_ability_sun_damage_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_damage_2_base_buff" ],
+			"isPositive": true,
+
+			"addition": "data",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn", "triggerConditions":  [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_damage_2_buff", "duration": 1 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait", "triggerConditions": [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_damage_2_buff", "duration": 1 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_damage_2_buff",
+
+			"icon": "skill_faction_human_ability_sun_damage_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_damage_name",
+			"description_": "skill_faction_human_ability_sun_damage_buff_description",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "positive", "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_damage_2_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "hidden": false, "dontMimic": true, "dontTriggerAction": true, "infinite": true,
+
+			"actions":
+			[
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions":  [ { "checkFunction": "allegiance_both", "values": [ "self", "enemy" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "noself", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "noself", "targetCondition_": "alive" },
+
+						"targetMechanics": [ { "mech": "damage_by_hero", "values": [ "8", "8", "2", "none", "0", "true" ] } ]
+					}
+				},
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions":  [ { "checkFunction": "allegiance_both", "values": [ "self", "enemy" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ { "mech": "dispel", "values":  [ "skill_faction_human_ability_sun_damage_2_buff" ] } ]
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_damage_3_base_buff",
+
+			"hidden": true, "infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_faction_human_ability_sun_damage_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_damage_name",
+			"description_": "skill_faction_human_ability_sun_damage_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_damage_3_base_buff" ],
+			"isPositive": true,
+
+			"addition": "data",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn", "triggerConditions":  [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_damage_3_buff", "duration": 1 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait", "triggerConditions": [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_damage_3_buff", "duration": 1 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_damage_3_buff",
+
+			"icon": "skill_faction_human_ability_sun_damage_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_damage_name",
+			"description_": "skill_faction_human_ability_sun_damage_buff_description",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "positive", "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_damage_3_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "hidden": false, "dontMimic": true, "dontTriggerAction": true, "infinite": true,
+
+			"actions":
+			[
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions":  [ { "checkFunction": "allegiance_both", "values": [ "self", "enemy" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "noself", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "noself", "targetCondition_": "alive" },
+
+						"targetMechanics": [ { "mech": "damage_by_hero", "values": [ "8", "12", "2", "none", "0", "true" ] } ]
+					}
+				},
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions":  [ { "checkFunction": "allegiance_both", "values": [ "self", "enemy" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ { "mech": "dispel", "values":  [ "skill_faction_human_ability_sun_damage_3_buff" ] } ]
+					}
+				}
+			]
+		},
+
+
+
+		{
+			"id": "skill_faction_human_ability_sun_curing_1_base_buff",
+
+			"hidden": true, "infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_faction_human_ability_sun_curing_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_curing_name",
+			"description_": "skill_faction_human_ability_sun_curing_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_curing_1_base_buff" ],
+			"isPositive": true,
+
+			"addition": "data",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn", "triggerConditions":  [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_curing_1_buff", "duration": 1 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait", "triggerConditions": [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_curing_1_buff", "duration": 1 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_curing_1_buff",
+
+			"icon": "skill_faction_human_ability_sun_curing_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_curing_name",
+			"description_": "skill_faction_human_ability_sun_curing_buff_description",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "positive", "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_curing_1_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "hidden": false, "dontMimic": true, "dontTriggerAction": true, "infinite": true,
+
+			"actions":
+			[
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions":  [ { "checkFunction": "allegiance_both", "values": [ "enemy", "self" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ {	"mech": "heal_by_hero",	"values":	[ "12" ,  "4" ,  "6" , "until start amount", "false", "false", "ally", "true" ] } ]
+					}
+				},
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions":  [ { "checkFunction": "allegiance_both", "values": [ "enemy", "self" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ { "mech": "dispel", "values":  [ "skill_faction_human_ability_sun_curing_1_buff" ] } ]
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_curing_2_base_buff",
+
+			"hidden": true, "infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_faction_human_ability_sun_curing_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_curing_name",
+			"description_": "skill_faction_human_ability_sun_curing_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_curing_2_base_buff" ],
+			"isPositive": true,
+
+			"addition": "data",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn", "triggerConditions":  [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_curing_2_buff", "duration": 1 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait", "triggerConditions": [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_curing_2_buff", "duration": 1 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_curing_2_buff",
+
+			"icon": "skill_faction_human_ability_sun_curing_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_curing_name",
+			"description_": "skill_faction_human_ability_sun_curing_buff_description",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "positive", "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_curing_2_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "hidden": false, "dontMimic": true, "dontTriggerAction": true, "infinite": true,
+
+			"actions":
+			[
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions":  [ { "checkFunction": "allegiance_both", "values": [ "enemy", "self" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ {	"mech": "heal_by_hero",	"values":	[ "12" ,  "4" ,  "12" , "until start amount", "false", "false", "ally", "true" ] } ]
+					}
+				},
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions":  [ { "checkFunction": "allegiance_both", "values": [ "enemy", "self" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ { "mech": "dispel", "values":  [ "skill_faction_human_ability_sun_curing_2_buff" ] } ]
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_curing_3_base_buff",
+
+			"hidden": true, "infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_faction_human_ability_sun_curing_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_curing_name",
+			"description_": "skill_faction_human_ability_sun_curing_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_curing_3_base_buff" ],
+			"isPositive": true,
+
+			"addition": "data",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn", "triggerConditions":  [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_curing_3_buff", "duration": 1 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait", "triggerConditions": [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_curing_3_buff", "duration": 1 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_curing_3_buff",
+
+			"icon": "skill_faction_human_ability_sun_curing_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_curing_name",
+			"description_": "skill_faction_human_ability_sun_curing_buff_description",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "positive", "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_curing_3_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "hidden": false, "dontMimic": true, "dontTriggerAction": true, "infinite": true,
+
+			"actions":
+			[
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions":  [ { "checkFunction": "allegiance_both", "values": [ "enemy", "self" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ {	"mech": "heal_by_hero",	"values":	[ "12" ,  "4" ,  "18" , "until start amount", "false", "false", "ally", "true" ] } ]
+					}
+				},
+				{
+					"trigger": "unit_took_damage",
+					"triggerConditions":  [ { "checkFunction": "allegiance_both", "values": [ "enemy", "self" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ { "mech": "dispel", "values":  [ "skill_faction_human_ability_sun_curing_3_buff" ] } ]
+					}
+				}
+			]
+		},
+
+
+
+		{
+			"id": "skill_faction_human_ability_sun_effect_1_base_buff",
+
+			"hidden": true, "infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_faction_human_ability_sun_effect_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_effect_name",
+			"description_": "skill_faction_human_ability_sun_effect_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_effect_1_base_buff" ],
+			"isPositive": true,
+
+			"addition": "data",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn", "triggerConditions":  [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_effect_1_buff", "duration": 1 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait", "triggerConditions": [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_effect_1_buff", "duration": 1 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_effect_1_buff",
+
+			"icon": "skill_faction_human_ability_sun_effect_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_effect_name",
+			"description_": "skill_faction_human_ability_sun_effect_buff_description_alt",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "positive", "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_effect_1_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "hidden": false, "dontMimic": true, "dontTriggerAction": true, "infinite": true,
+
+			"actions":
+			[
+				{
+					"trigger": "unit_cast_ability",
+					"triggerConditions":  [ { "checkFunction": "ability_and_allegiance", "values": [ "self", "ability" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ {	"mech": "add_buff_duration_by_hero", "values":  [ "positive", "1", "1", "10", "positive" ] } ]
+					}
+				},
+				{
+					"trigger": "unit_cast_ability",
+					"triggerConditions":  [ { "checkFunction": "ability_and_allegiance", "values": [ "self", "ability" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ { "mech": "dispel", "values":  [ "skill_faction_human_ability_sun_effect_1_buff" ] } ]
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_effect_2_base_buff",
+
+			"hidden": true, "infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_faction_human_ability_sun_effect_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_effect_name",
+			"description_": "skill_faction_human_ability_sun_effect_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_effect_2_base_buff" ],
+			"isPositive": true,
+
+			"addition": "data",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn", "triggerConditions":  [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_effect_2_buff", "duration": 1 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait", "triggerConditions": [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_effect_2_buff", "duration": 1 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_effect_2_buff",
+
+			"icon": "skill_faction_human_ability_sun_effect_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_effect_name",
+			"description_": "skill_faction_human_ability_sun_effect_buff_description_alt",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "positive", "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_effect_2_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "hidden": false, "dontMimic": true, "dontTriggerAction": true, "infinite": true,
+
+			"actions":
+			[
+				{
+					"trigger": "unit_cast_ability",
+					"triggerConditions":  [ { "checkFunction": "ability_and_allegiance", "values": [ "self", "ability" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ {	"mech": "add_buff_duration_by_hero", "values":  [ "positive", "1", "1", "8", "positive" ] } ]
+					}
+				},
+				{
+					"trigger": "unit_cast_ability",
+					"triggerConditions":  [ { "checkFunction": "ability_and_allegiance", "values": [ "self", "ability" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ { "mech": "dispel", "values":  [ "skill_faction_human_ability_sun_effect_2_buff" ] } ]
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_effect_3_base_buff",
+
+			"hidden": true, "infinite": true, "dontMimic": true, "dontTriggerAction": true,
+
+			"icon": "skill_faction_human_ability_sun_effect_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_effect_name",
+			"description_": "skill_faction_human_ability_sun_effect_base_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_effect_3_base_buff" ],
+			"isPositive": true,
+
+			"addition": "data",
+			"maxDuration": 1, "ignoreDurationBuffs": true,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn", "triggerConditions":  [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_effect_3_buff", "duration": 1 }
+					}
+				},
+
+				{
+					"trigger": "continue_after_wait", "triggerConditions": [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "buffTarget_": "all",
+						"buff":  { "sid": "skill_faction_human_ability_sun_effect_3_buff", "duration": 1 }
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_effect_3_buff",
+
+			"icon": "skill_faction_human_ability_sun_effect_base_buff_icon",
+			"name_": "skill_faction_human_ability_sun_effect_name",
+			"description_": "skill_faction_human_ability_sun_effect_buff_description_alt",
+
+			"vfxList": [ "effects/status/buff_light_clone_unit" ],
+
+			"tags": [ "positive", "skill_faction_human_ability_buff", "skill_faction_human_ability_sun_effect_3_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "hidden": false, "dontMimic": true, "dontTriggerAction": true, "infinite": true,
+
+			"actions":
+			[
+				{
+					"trigger": "unit_cast_ability",
+					"triggerConditions":  [ { "checkFunction": "ability_and_allegiance", "values": [ "self", "ability" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ {	"mech": "add_buff_duration_by_hero", "values":  [ "positive", "1", "1", "6", "positive" ] } ]
+					}
+				},
+				{
+					"trigger": "unit_cast_ability",
+					"triggerConditions":  [ { "checkFunction": "ability_and_allegiance", "values": [ "self", "ability" ] } ],
+
+					"damageDealer": 
+					{
+						"tags": [ "passive" ], "triggerCounter": false, "damageTarget_": "none", "statDmgMult": 0.0,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+						"affectTargetParams":  { "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive" },
+
+						"targetMechanics": [ { "mech": "dispel", "values":  [ "skill_faction_human_ability_sun_effect_3_buff" ] } ]
+					}
+				}
+			]
+		},
+
+		{
+			"id": "skill_faction_human_ability_sun_mana_buff",
+
+			"icon": "skill_faction_human_ability_sun_mana_buff",
+			"name_": "skill_faction_human_ability_sun_mana_buff_name",
+			"description_": "skill_faction_human_ability_sun_mana_buff_description",
+
+			"tags": [ "skill_faction_human_ability_buff" ],
+			"isPositive": true,
+
+			"addition": "duration",
+			"maxDuration": 1, "ignoreDurationBuffs": true, "dontMimic": true, "dontTriggerAction": true, "hidden": true, "canDispel": false,
+
+			"actions":
+			[
+				{
+					"trigger": "start_turn", "triggerConditions":  [ { "checkFunction": "allegiance", "values": [ "self" ] } ],
+					
+					"damageDealer": 
+					{
+						"tags": [ "passive" ],
+						"triggerCounter": false,
+
+						"attackPatternSid": "attack_single_x100",
+
+						"castTargetParams":    {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+						"affectTargetParams":  {  "targetTags": [ "unit" ], "castTarget_": "self", "targetCondition_": "alive", "selection": "object" },
+
+						"damageTarget_": "none", "targetMechanics" : [ { "mech": "change_mana", "values": [ "add", "ally", "1", "0", "0", "true" ] } ]
 					}
 				}
 			]
