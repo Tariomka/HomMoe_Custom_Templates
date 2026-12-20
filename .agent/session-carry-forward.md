@@ -1,8 +1,47 @@
-# Carry-forward: Batch N COMPLETE, awaiting owner review (review §2.7 + §2.9); next: template schema update, then Batch O
+# Carry-forward: GameData cleanup COMPLETE, awaiting owner review; Batch N CLOSED; next: template schema update, then Batch O
 
 Date: 2026-12-20.
 
-## Batch N (COMPLETE, awaiting the owner's review and commit)
+## GameData cleanup (COMPLETE, awaiting the owner's review and commit)
+
+Owner request: go through `data/GameData`, delete (never edit) what is irrelevant to template
+generation, remove empty folders, and document the relevant content under `data/`.
+
+- **Result:** 1128 → **291** JSON files (6.63 MB → 3.94 MB); **837 files deleted**, **373 empty
+  folders removed** (354 pre-existing + 19 emptied), 63 folders remain, none empty. No kept file
+  was modified (`git diff --diff-filter=M -- data/GameData` is empty).
+- **Inventory:** [data/GameData/README.md](../data/GameData/README.md) (rules, keep criteria,
+  layout, per-folder tables with template field and registry file, gaps, dangling references,
+  the removal log, an update procedure). The root [README.md](../README.md) tree and "Related"
+  entry point at it.
+- **Owner decisions (one question round):** keep `DB/objects_logic/cities` and
+  `DB/difficulties*.json`; delete `GeneratorData/encounter_templates` (642), biome decoration
+  (`generator_environment_assets.json`, `map/objects/1_environments.json`, `2_animals.json`) and
+  campaign data (`campaign_objects`, `M*`/`custom_maps` presets, `M*`/`Tutorial*`/`custom_maps`
+  ban lists). Document location `data/GameData/README.md`.
+- **Keep criteria:** a template names the id; or the file defines what such an id means for
+  generation; or it enumerates a value set the registry mirrors. Pools and lists no example
+  uses stay (valid names).
+- **Verification:** every pool (228 guarded, 222 unguarded, 13 resource), include list (49 + 14)
+  and limit/override sid in the 67 examples still resolves; `go build ./...` and
+  `go test ./test/unit/... -count=1` green; nothing staged.
+- **Scratch (gitignored):** `.agent/memories/gamedata-cleanup/` holds `files-before.tsv`,
+  `delete-list.tsv` (group, size, path of all 837) and the Node analysis scripts
+  (`references.js`, `gaps.js`, `inventory_facts.js`, `verify_doc.js`). No Python on this machine.
+- **Findings reported to the owner, not acted on (read-only areas):**
+  1. `internal/registry/bonusReceiversFilterValues.go` has `StartingHero: "starting_hero"`; the
+     game's `map_bonuses.json` and all 31 uses in the example templates say **`start_hero`**.
+     Predates the data drop.
+  2. `extra_poor_buildings_construction` is used by a template and defined nowhere.
+  3. The root README still says "57 reference templates"; there are 67.
+  4. New template fields for the schema update: `descBlocks.blocks[] {type, p[]}`,
+     `gameRules.globalBans.items[]`, `gameRules.bonuses` as an object, `mandatoryContent[].content[].rules`
+     as an object, root `orientation`, `maxAlliancesCount`, `spawnInfos[].allianceIndex`,
+     `spawnInfos[].isAllianceLocked`, `contentPools[]`, `metaContent[]`,
+     `zones[].matched(Un)GuardedContentPool[]`. `TestRmgTemplate_RoundTripAllExamples` fails
+     until the entity is updated (expected by the owner).
+
+## Batch N (CLOSED: owner commits `7aa20ff` and `4dbc7d7`; the text below is historical)
 
 Plan and source of truth: [batch-n-panel-state-organization.md](plans/batch-n-panel-state-organization.md)
 (owner decisions N1–N20, design D1–D9, review logs, phase summaries, Final Recap, Deployment
@@ -1055,7 +1094,13 @@ in-game behaviour.
 
 ## 6. Git status snapshot
 
-**Current (2026-12-20):** branch **`AD/state_organization`**, HEAD **`7aa20ff`** ("First
+**Current (2026-12-20, after the GameData cleanup):** branch **`AD/state_organization`**, HEAD
+**`115af29`** (merge), then `7e6fb5c` ("New template data"), `4dbc7d7` (Batch N Phases 2–6),
+`7aa20ff`, `ed77b5d`, `09bd0cb`; in sync with origin. `git status --short`: **839 entries**:
+837 ` D` under `data/GameData`, ` M README.md`, `?? data/GameData/README.md` (plus this
+handoff). **Nothing staged.** The assistant performed no Git mutation.
+
+**Previous (2026-12-20, end of Batch N, historical):** branch **`AD/state_organization`**, HEAD **`7aa20ff`** ("First
 phases intermediate commit": Batch N Phases 0–1 plus the plan and an owner note), then
 `09bd0cb`, `2440fa8` (PR #54, Batches L and M). `origin/AD/state_organization` holds `ed77b5d`
 (new game data) instead of `7aa20ff`: the branch is **ahead 1, behind 1** by the owner's local
@@ -1310,6 +1355,23 @@ Other pending decisions: arena/manual invalidation and effective-mode aliases (�
 
 ## 9. Next recommended actions
 
+**The GameData cleanup is complete.** In order:
+1. **Owner:** review the 837 deletions against the "Removed in the cleanup" table of
+   [data/GameData/README.md](../data/GameData/README.md) and commit. Anything wrongly removed
+   comes back with `git restore -- <path>`.
+2. **Template schema update** (next task, owner-confirmed): inventory every field of the 67
+   examples that `internal/entities/template_entity` does not model (list in the cleanup
+   section above), propose the entity change in chat, edit only after explicit approval, then
+   make `TestRmgTemplate_RoundTripAllExamples` pass. Follow AGENTS.md §3.1 (questions, plan in
+   `.agent/plans/`, GPT-6.3 Astra review per N17, approval, baseline).
+3. Batch O (review §2.8, §2.10), then Batch P (§4.1).
+
+**Owner follow-ups (not assigned):** the `starting_hero` / `start_hero` registry mismatch; the
+"57 reference templates" count in the root README; the root `go mod tidy -diff` failure; the
+content dialog's regrouping on open; `NewLayoutPanel`'s unread `previewHandler`.
+
+### Batch N closing actions (historical)
+
 **Batch N is complete.** In order:
 1. **Owner:** review the working tree against the plan's Phase 2–6 summaries and commit.
    `.agent/memories/batch-n/gate.ps1 -Phase recheck` re-runs the whole gate (GPU needed).
@@ -1387,7 +1449,33 @@ commits, merges and releases. Native Linux and Steam Deck remain unmeasured.
 > Read [AGENTS.md](../AGENTS.md) first, then [this handoff](session-carry-forward.md). It is
 > self-contained.
 >
-> **Batches A–M are CLOSED** (merged to `master` up to PR #54, `2440fa8`). Never revisit them.
+> **Batches A–N are CLOSED** (A–M merged to `master` up to PR #54, `2440fa8`; N committed as
+> `7aa20ff` and `4dbc7d7` on `AD/state_organization`). Never revisit them.
+>
+> **The GameData cleanup is COMPLETE and awaits the owner's review.** 837 files deleted from
+> `data/GameData` (291 remain), 373 empty folders removed, inventory in
+> [data/GameData/README.md](../data/GameData/README.md); all uncommitted. Details and the
+> findings for the owner are in the first section of this handoff. **Do not start new work
+> before the owner has reviewed it.**
+>
+> **After that, in the owner's order:** (1) the template schema update for the new game data
+> (`descBlocks`, alliances, template-local `contentPools`/`metaContent`; `data/` and
+> `internal/entities/template_entity` are read-only, so inventory, propose in chat and wait
+> for explicit approval; `TestRmgTemplate_RoundTripAllExamples` fails until then); (2) Batch O
+> (review §2.8, §2.10); (3) Batch P (§4.1).
+>
+> **Hard rules (AGENTS.md §2), one line each:** never modify `data/`, the template schema or
+> the registry without the owner's explicit approval; keep Windows and Linux working; test
+> every non-trivial change and check coverage before and after; plans are durable files under
+> `.agent/plans/`; never stage, unstage, commit, push, stash or switch branches; never
+> bulk-rewrite; never change or persist the machine-detected output directory.
+>
+> **State:** branch `AD/state_organization`, HEAD `115af29`, in sync with origin. 839
+> uncommitted entries (837 deletions under `data/GameData`, the root README, the new
+> inventory document). Nothing staged. Coverage 72.99% total, lint 0. Preserve the owner's
+> state exactly.
+>
+> **Historical (the Batch N prompt follows; it no longer directs work).**
 >
 > **Batch N is COMPLETE and awaits the owner's review.** Phases 0–1 are committed
 > (`7aa20ff`); Phases 2–6 are uncommitted in the working tree. Everything is in

@@ -32,15 +32,16 @@ Generated template preview:
 ├── data/
 │   ├── ExampleTemplates/                    # 57 reference .rmg.json templates
 │   ├── Images/                              # Preview images of the reference templates
-│   └── GameData/
-│       ├── DB/                              # Extracted game database (buffs, AI picks…)
+│   └── GameData/                            # Game files a template can reference (see data/GameData/README.md)
+│       ├── README.md                        # Inventory: what is kept, what it backs, what was removed
+│       ├── DB/                              # Extracted game database (objects, items, spells, building presets…)
 │       └── GeneratorData/                   # Game configuration & content pools
 │           ├── generator_config.json
-│           ├── generator_environment_assets.json
+│           ├── generator_schema_advanced_settings.json
+│           ├── generator_schema_debug_start.json
 │           ├── generator_stats_config.json
 │           ├── content_lists/
 │           ├── content_pools/
-│           ├── encounter_templates/
 │           └── zone_layouts/
 ├── app/                                     # Front-ends (presentation only)
 │   ├── gui/                                 # Gio desktop GUI
@@ -323,7 +324,8 @@ go tool pprof -http :42069 cpu.prof
 
 - [data/ExampleTemplates/](data/ExampleTemplates) - 57 reference templates
   from the game itself, invaluable when reasoning about the on-disk schema.
-- [data/GameData/](data/GameData/) - fraction of in-game generator files extracted from `Core.zip`.
+- [data/GameData/](data/GameData/) - the in-game files a template can reference, extracted from `Core.zip`;
+  inventoried in [data/GameData/README.md](data/GameData/README.md).
 - [QUICKSTART.md](QUICKSTART.md) - short guide for first-time users.
 
 ## License
