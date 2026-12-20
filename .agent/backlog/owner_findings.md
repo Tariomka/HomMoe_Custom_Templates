@@ -146,3 +146,9 @@ in a separate (forth) `Validation` tab.
 
 Additionally need to check [AuroraRMG](https://github.com/sany86russ/AuroraRMG/tree/main) for
 validation, missing features and other technical additions.
+
+---
+
+Update the template entity with the newest game template data.
+
+---

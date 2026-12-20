@@ -50,6 +50,15 @@ const (
 	playerCountSliderLeftX   = 200
 	playerCountSliderRightX  = 520
 
+	// factionLawSlider* address the General tab's Rules > "Faction law
+	// experience" slider, the first row of that section. The row band was found
+	// by dragging at successive heights and spans y=305..345; the drag starts on
+	// the track and ends past its right end, which the slider clamps. Confirmed
+	// by asserting EditorState.FactionLawXpPercent reached 200.
+	factionLawSliderCenterY = 325
+	factionLawSliderStartX  = 330
+	factionLawSliderEndX    = 1100
+
 	// mapSizeSelectorTrigger* opens the General tab's map size dropdown.
 	// Confirmed by clicking it and observing the option rows appear.
 	mapSizeSelectorTriggerX = 360
@@ -141,6 +150,16 @@ const (
 	borderGuardSliderCenterY = 873
 	borderGuardSliderStartX  = 324
 	borderGuardSliderEndX    = 510
+
+	// playerZoneSizeSlider* address the Layout & Zones tab's "Player zone size"
+	// slider, the first row of the Zone sizes section, on a topology without a
+	// hub. The row band was found by dragging at successive heights and spans
+	// y=555..585; the drag starts at the default value and ends past the track's
+	// right end, which the slider clamps. Confirmed by asserting
+	// EditorState.PlayerZoneSize reached 2.
+	playerZoneSizeSliderCenterY = 570
+	playerZoneSizeSliderStartX  = 292
+	playerZoneSizeSliderEndX    = 540
 
 	// panelScroll* is a point over the left settings column that carries no
 	// interactive widget, so a wheel event there reaches the panel's list rather
@@ -266,6 +285,43 @@ const (
 	// user drew carries - see connectionRowY. It is one line rather than the zone
 	// panel's two, so it is not the same drop as zoneEditorSidePanelNoteDrop.
 	zoneEditorConnectionNoteDrop = 15
+
+	// layoutPanelViewport* bound the rows of the Layout & Zones tab that are
+	// inside the panel's list and can therefore take a click. The list starts
+	// under the tab strip and ends above the window's bottom inset; the band is
+	// a few pixels narrower than that so a button counts as reachable only when
+	// all of it is on show. The right column runs from layoutPanelColumnSplit to
+	// previewPanelContentLeft. Confirmed by scrolling each content button into
+	// the band, clicking it and asserting the dialog it opens.
+	layoutPanelViewportTop    = 90
+	layoutPanelViewportBottom = 875
+
+	// zoneContentDialogPanel* bound the modal panel DialogHost centers on screen
+	// for the zone content dialog's 640x560 PreferredSize.
+	zoneContentDialogPanelWidth  = 640
+	zoneContentDialogPanelHeight = 560
+	zoneContentDialogPanelLeft   = (WindowWidth - zoneContentDialogPanelWidth) / 2
+	zoneContentDialogPanelTop    = (WindowHeight - zoneContentDialogPanelHeight) / 2
+
+	// contentRulesDialogPanel* bound the modal panel DialogHost centers on screen
+	// for the Manage Rules dialog's 540x500 PreferredSize.
+	contentRulesDialogPanelWidth  = 540
+	contentRulesDialogPanelHeight = 500
+	contentRulesDialogPanelLeft   = (WindowWidth - contentRulesDialogPanelWidth) / 2
+	contentRulesDialogPanelTop    = (WindowHeight - contentRulesDialogPanelHeight) / 2
+
+	// dialogBodyInset is the padding DialogHost draws between a modal panel's
+	// edge and its content. A dialog's list reports the bounds of rows it clips
+	// too, so a button is looked up inside the panel shrunk by this much.
+	dialogBodyInset = 14
+
+	// dialogCloseButtonInset* locate the "X" DialogHost draws in the top right
+	// corner of every modal panel, measured from that corner. The X is a bare
+	// clickable with a text label and publishes no semantic.Button, so it cannot
+	// be addressed by label. Confirmed by clicking it and asserting the dialog
+	// closed.
+	dialogCloseButtonInsetRight = 23
+	dialogCloseButtonInsetTop   = 28
 )
 
 // zoneEditorRect is the modal panel the zone editor is drawn into.
@@ -294,6 +350,31 @@ func topologyOptionsRect() image.Rectangle {
 // which holds the Topology, Connectivity, zone size and difficulty sections.
 func layoutPanelLeftColumnRect() image.Rectangle {
 	return image.Rect(0, tabStripCenterY, layoutPanelColumnSplit, WindowHeight)
+}
+
+// zoneContentDialogRect is the part of the zone content dialog's modal panel
+// its content is drawn into.
+func zoneContentDialogRect() image.Rectangle {
+	return image.Rect(
+		zoneContentDialogPanelLeft, zoneContentDialogPanelTop,
+		zoneContentDialogPanelLeft+zoneContentDialogPanelWidth,
+		zoneContentDialogPanelTop+zoneContentDialogPanelHeight).Inset(dialogBodyInset)
+}
+
+// contentRulesDialogRect is the part of the Manage Rules dialog's modal panel
+// its content is drawn into.
+func contentRulesDialogRect() image.Rectangle {
+	return image.Rect(
+		contentRulesDialogPanelLeft, contentRulesDialogPanelTop,
+		contentRulesDialogPanelLeft+contentRulesDialogPanelWidth,
+		contentRulesDialogPanelTop+contentRulesDialogPanelHeight).Inset(dialogBodyInset)
+}
+
+// dialogCloseButtonPoint is a point on the "X" of the modal panel whose content
+// rectangle is body.
+func dialogCloseButtonPoint(body image.Rectangle) image.Point {
+	panel := body.Inset(-dialogBodyInset)
+	return image.Pt(panel.Max.X-dialogCloseButtonInsetRight, panel.Min.Y+dialogCloseButtonInsetTop)
 }
 
 // fileDialogRect is the modal panel the file explorer is drawn into.

@@ -4,6 +4,8 @@ package integration_common
 
 // The labels the Bonuses & Bans tab's buttons are addressed by.
 const (
+	addBonusButtonLabel       = "+ Add bonus..."
+	confirmBonusButtonLabel   = "Add"
 	addBannedItemButtonLabel  = "+ Add banned item..."
 	addBannedSpellButtonLabel = "+ Add banned spell..."
 	addOverrideButtonLabel    = "+ Add override..."
@@ -15,6 +17,20 @@ const (
 // handler.
 type BonusesAndBansTabHandler struct {
 	*BaseHandler
+}
+
+// AddDefaultBonus opens the bonus picker and confirms the bonus it offers when
+// nothing is changed. A click is consumed on the frame after it is queued, so a
+// frame follows each step.
+func (this *BonusesAndBansTabHandler) AddDefaultBonus() *BonusesAndBansTabHandler {
+	this.runner.tb.Helper()
+	this.runner.NextFrame()
+	this.runner.ClickButtonIn(bonusesPanelRect(), addBonusButtonLabel)
+	this.runner.NextFrame()
+	this.runner.ClickButton(confirmBonusButtonLabel)
+	this.runner.NextFrame()
+	this.commit()
+	return this
 }
 
 // BanItem opens the banned item picker, picks the item with the given sid and

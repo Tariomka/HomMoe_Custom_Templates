@@ -6,12 +6,34 @@ import (
 	"image"
 
 	"gioui.org/f32"
+	"github.com/Tariomka/hommoe_custom_templates/internal/common/common_topologies"
+	"github.com/Tariomka/hommoe_custom_templates/internal/models/neutral_zone"
 )
 
 // randomTopologyOptionLabel is the one topology whose preview is regenerated
 // with fresh randomness on every run, so it is the one SelectTopology must not
 // lift the preview canvas mask for.
 const randomTopologyOptionLabel = "Random"
+
+// The labels the Layout & Zones tab's zone content buttons are addressed by.
+const (
+	playerZoneContentButtonLabel  = "Edit player zone content..."
+	neutralZoneContentButtonLabel = "Edit zone content..."
+)
+
+const (
+	// neutralTierCount is how many neutral tiers carry a zone content button.
+	neutralTierCount = 4
+
+	// contentButtonScrollAttempts bounds how often a content button is scrolled
+	// towards the panel before the lookup gives up: one wheel event centres it,
+	// a second covers a first one the list clamped.
+	contentButtonScrollAttempts = 3
+
+	// scrollToEndFactor turns the window height into a wheel delta no panel is
+	// long enough to absorb, so the list clamps at its end.
+	scrollToEndFactor = 10
+)
 
 // LayoutAndZonesTabHandler drives the Layout & Zones tab. It embeds the pointer,
 // not a copy, so the layout-shift state it records stays visible to every other
@@ -75,6 +97,20 @@ func (this *LayoutAndZonesTabHandler) DragBorderGuardStrengthToMaximum() *Layout
 	return this
 }
 
+// DragPlayerZoneSizeToMaximum drags the Zone sizes section's "Player zone size"
+// slider from its default to past its right end, which the slider clamps to its
+// maximum. The row was measured on a topology without a hub and with the panel
+// unscrolled.
+func (this *LayoutAndZonesTabHandler) DragPlayerZoneSizeToMaximum() *LayoutAndZonesTabHandler {
+	this.runner.tb.Helper()
+	this.runner.NextFrame()
+	this.runner.DragTo(
+		image.Pt(playerZoneSizeSliderStartX, playerZoneSizeSliderCenterY),
+		image.Pt(playerZoneSizeSliderEndX, playerZoneSizeSliderCenterY))
+	this.commit()
+	return this
+}
+
 // ToggleAdvancedZoneControl splits the neutral zone counts into four tier rows.
 // It is what gives this panel a scroll range worth testing: it overflows by only
 // about 18px otherwise, against roughly 386px with the tiers shown.
@@ -100,4 +136,82 @@ func (this *LayoutAndZonesTabHandler) ToggleGenerateRoads() *LayoutAndZonesTabHa
 	this.commit()
 	this.runner.VerifySnapshot()
 	return this
+}
+
+// OpenPlayerZoneContent presses "Edit player zone content..." and returns the
+// handler of the dialog it opens.
+func (this *LayoutAndZonesTabHandler) OpenPlayerZoneContent() *ZoneContentHandler {
+	this.runner.tb.Helper()
+	this.runner.NextFrame()
+	this.clickContentButton(playerZoneContentButtonLabel, 0, 1)
+	return &ZoneContentHandler{BaseHandler: this.BaseHandler}
+}
+
+// OpenNeutralZoneContent presses the "Edit zone content..." button of a
+// neutral tier, or of the Hub for neutral_zone.QualityHighest, and returns the
+// handler of the dialog it opens. The buttons only exist under advanced zone
+// control, so that is switched on first when it is off; the Hub's only exists
+// on a topology with a hub, which the caller has to have selected.
+//
+// Every one of these buttons carries the same label, so a tier is addressed by
+// its rank among them, top to bottom: Lowest, Low, Medium, High, then the Hub.
+func (this *LayoutAndZonesTabHandler) OpenNeutralZoneContent(quality neutral_zone.Quality) *ZoneContentHandler {
+	this.runner.tb.Helper()
+	this.runner.NextFrame()
+	state := this.runner.CurrentState()
+	if !state.AdvancedMode {
+		this.scrollPanelToTop()
+		this.ToggleAdvancedZoneControl()
+	}
+
+	buttonCount := neutralTierCount
+	if common_topologies.GetTopologyCapabilities(state.Topology).UsesHub {
+		buttonCount++
+	}
+	this.clickContentButton(neutralZoneContentButtonLabel, quality.GetIndex(), buttonCount)
+	return &ZoneContentHandler{BaseHandler: this.BaseHandler}
+}
+
+// clickContentButton presses the rank-th button labelled label in the tab's
+// right column, scrolling the panel first when the button is not on show, and
+// lays out the frame that draws the dialog the press opens. It fails the test
+// unless the column holds exactly expectedCount such buttons.
+func (this *LayoutAndZonesTabHandler) clickContentButton(label string, rank int, expectedCount int) {
+	this.runner.tb.Helper()
+	for range contentButtonScrollAttempts {
+		buttons := this.runner.ButtonRectangles(label, layoutPanelColumnSplit, previewPanelContentLeft)
+		if len(buttons) != expectedCount || rank < 0 || rank >= len(buttons) {
+			this.runner.tb.Fatalf("button %d of %d labelled %q wanted, the panel has %d",
+				rank, expectedCount, label, len(buttons))
+			return
+		}
+
+		button := buttons[rank]
+		if button.Min.Y >= layoutPanelViewportTop && button.Max.Y <= layoutPanelViewportBottom {
+			this.runner.clickBounds(button)
+			this.runner.NextFrame()
+			if !this.runner.DialogsOpen() {
+				this.runner.tb.Fatalf("pressing button %d labelled %q opened no dialog", rank, label)
+			}
+			return
+		}
+
+		_, offsetBefore, _ := this.runner.SelectedPanelScrollPosition()
+		center := (button.Min.Y + button.Max.Y) / 2
+		this.runner.Scroll(
+			f32.Pt(panelScrollX, panelScrollY),
+			f32.Pt(0, float32(center-(layoutPanelViewportTop+layoutPanelViewportBottom)/2)))
+		if _, offsetAfter, _ := this.runner.SelectedPanelScrollPosition(); offsetAfter == offsetBefore {
+			break
+		}
+	}
+
+	this.runner.tb.Fatalf("button %d labelled %q cannot be scrolled into the panel", rank, label)
+}
+
+// scrollPanelToTop puts the panel back at its first row, which is where the
+// coordinates of its checkboxes and dropdown triggers were measured.
+func (this *LayoutAndZonesTabHandler) scrollPanelToTop() {
+	this.runner.tb.Helper()
+	this.runner.Scroll(f32.Pt(panelScrollX, panelScrollY), f32.Pt(0, -WindowHeight*scrollToEndFactor))
 }
