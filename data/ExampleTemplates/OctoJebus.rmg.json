@@ -1,31 +1,83 @@
 {
 	"name": "OctoJebus",
+	"description": "templates_description_octojebus",
+	"descBlocks":
+	{
+		"blocks":
+		[
+			{ "type": "text", "p": [ "templates_description_octojebus" ] },
+			{ "type": "spacer" },
+			{ "type": "win_con", "p": [ "winCondition_StartingCapital", "win_condition_sum_3" ] },
+			{ "type": "text_count", "p": [ "template_map_desc_capture_days_0", "3" ] },
+			{ "type": "spacer" },
+			{ "type": "size", "p": [ "size_5", "template_map_desc_size_6", "240", "240" ] },
+			{ "type": "spacer" },
+			{ "type": "players", "p": [ "playersAndCommands_8_8", "template_map_desc_players_0", "8" ] },
+			{ "type": "spacer" },
+			{ "type": "difficulty", "p": [ "difficulty_3", "template_map_desc_diff_4" ] },
+			{ "type": "spacer" },
+			{ "type": "time", "p": [ "other_2", "template_map_desc_game_time_0", "120", "240" ] },
+			{ "type": "spacer" },
+			{ "type": "players", "p": [ "type_Classic", "template_map_desc_hero_start", "6" ] },
+			{ "type": "players", "p": [ "type_Classic", "template_map_desc_hero_max", "10" ] },
+			{ "type": "players", "p": [ "type_OneHero", "template_map_desc_hero_plus", "1" ] },
+			{ "type": "spacer" },
+			{ "type": "text", "p": [ "templates_detailed_description_octojebus" ] },
+			{ "type": "spacer" },
+			{ "type": "tags", "p": [ "map_tags_1,map_tags_2,map_tags_5,map_tags_8,map_tags_10,map_tags_11,map_tags_12,map_tags_15" ] }
+		]
+	},
+
+	"displayWinCondition": "win_condition_3",
 
 	"gameMode": "Classic",
-	"description": "templates_description_octojebus",
-    "displayWinCondition": "win_condition_1",
 
 	"sizeX": 240,
 	"sizeZ": 240,
 
-	"orientation": 
-	{
-		"zeroAngleZone": "Spawn-A",
-		"baseAngleMin": 45,
-		"baseAngleMax": 45,
-		"randomAngleAmplitude": 360,
-		"randomAngleStep": 90
-	},
-
-	"border":
-	{
-		"cornerRadius": 0.0,
-		"obstaclesWidth": 3,
-		"obstaclesNoise": [ {"amp": 1, "freq": 12 } ],
-		"waterWidth": 0,
-		"waterNoise": [ {"amp": 1, "freq": 12 } ],
-		"waterType": "water grass"
-	},
+	"spawnInfos":
+	[
+		{
+			"spawn": "Player1",
+			"allianceIndex": -1,
+			"isAllianceLocked": false
+		},
+		{
+			"spawn": "Player2",
+			"allianceIndex": -1,
+			"isAllianceLocked": false
+		},
+		{
+			"spawn": "Player3",
+			"allianceIndex": -1,
+			"isAllianceLocked": false
+		},
+		{
+			"spawn": "Player4",
+			"allianceIndex": -1,
+			"isAllianceLocked": false
+		},
+		{
+			"spawn": "Player5",
+			"allianceIndex": -1,
+			"isAllianceLocked": false
+		},
+		{
+			"spawn": "Player6",
+			"allianceIndex": -1,
+			"isAllianceLocked": false
+		},
+		{
+			"spawn": "Player7",
+			"allianceIndex": -1,
+			"isAllianceLocked": false
+		},
+		{
+			"spawn": "Player8",
+			"allianceIndex": -1,
+			"isAllianceLocked": false
+		}
+	],
 
 	"gameRules":
 	{
@@ -33,1146 +85,1207 @@
 		"heroCountMax": 10,
 		"heroCountIncrement": 1,
 		"heroHireBan": false,
+
+		"factionLawsExpModifier": 1.0,
+		"astrologyExpModifier": 1.0,
+
 		"encounterHoles": false,
+
+		"bonuses":
+		[
+
+		],
+
 		"winConditions":
 		{
-			"classic" : true,
-			"desertion" : true,
-			"desertionDay" : 3,
-			"desertionValue" : 3000,
-			"heroLighting" : true,
-			"heroLightingDay" : 1,
-			"lostStartCity" : true,
+			"classic": true,
+			"desertion": true,
+			"desertionDay": 3,
+			"desertionValue": 3000,
+			"heroLighting": true,
+			"heroLightingDay": 1,
+
+			"lostStartHero": false,
+
+			"lostStartCity": true,
 			"lostStartCityDay": 3,
-			"lostStartHero" : false
+
+			"cityHold": false,
+			"cityHoldDays": 3,
+			"isResetColdownCityHold": false,
+
+			"championSelectRule": "StartHero",
+
+			"gladiatorArena": false,
+			"gladiatorArenaRegistrationStartWork": false,
+			"gladiatorArenaRegistrationStartFight": true,
+			"gladiatorArenaDaysDelayStart": 21,
+			"gladiatorArenaCountDay": 8,
+
+			"tournament": false,
+			"tournamentPointsToWin": 2,
+			"tournamentSaveArmy": true,
+			"tournamentDays": [ 3, 3, 3 ],
+			"tournamentAnnounceDays": [ 6, 13, 20 ]
 		}
 	},
-	
+
+	"globalBans":
+	{
+		"heroes":	[ ],
+		"skills":	[ ],
+		"magics":	[ ],
+		"items":	[ ],
+		"units":	[ ]
+	},
+
+	"valueOverrides":
+	[
+
+	],
+
 	"variants":
 	[
-		
 		{
 			"orientation":
 			{
-				"mode": "MinimalBoundingSquare"
+				"mode": "MinimalBoundingSquare",
+				"zeroAngleZone": "Spawn-A",
+				"baseAngleMin": 0,
+				"baseAngleMax": 0,
+				"randomAngleAmplitude": 0,
+				"randomAngleStep": 0
 			},
-			
-	"zones": 
-	[
-		{
-			"name": "Center",
 
-			"size": 2.0,
-			"layout": "zone_layout_center",
+			"border":
+			{
+				"cornerRadius": 0.0,
+				"obstaclesWidth": 3,
+				"obstaclesNoise": [ { "amp": 1, "freq": 12 } ],
+				"waterWidth": 0,
+				"waterNoise": [ { "amp": 1, "freq": 12 } ],
+				"waterType": "water grass"
+			},
 
-			"guardCutoffValue": 1500,
-    		"guardRandomization": 0.05,
-			"guardMultiplier": 1.6,
-			"guardWeeklyIncrement": 0.20,
-			"guardReactionDistribution": [ 3, 2, 0, 0, 0, 0 ],
+			"river":
+			{
+				"createRiverSystem": true,
+				"tributarySpacing": 25
+			},
 
-			"mainObjects": 
+			"zones":
 			[
 				{
-					"type": "City",
-					"guardChance": 1.0,
-					"guardValue": 20000,
+					"name": "Center",
+
+					"size": 2.0,
+					"layout": "zone_layout_center",
+
+					"zoneBiome":		{ "type": "FromList", "args": [ "Sand" ] },
+					"contentBiome":		{ "type": "MatchZone", "args": [ ] },
+					"metaObjectsBiome":	{ "type": "MatchMainObject", "args": [ "0" ] },
+
+					"mainObjects":
+					[
+						{
+							"type": "City",
+
+							"placement": "Center",
+
+							"faction": { "type": "FromList", "args": [ ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 1.0,
+							"guardValue": 20000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Connection",
+							"placementArgs": [ "Center-A-Main" ],
+
+							"faction": { "type": "FromList", "args": [ ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 1.0,
+							"guardValue": 10000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Connection",
+							"placementArgs": [ "Center-B-Main" ],
+
+							"faction": { "type": "FromList", "args": [ ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 1.0,
+							"guardValue": 10000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Connection",
+							"placementArgs": [ "Center-C-Main" ],
+
+							"faction": { "type": "FromList", "args": [ ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 1.0,
+							"guardValue": 10000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Connection",
+							"placementArgs": [ "Center-D-Main" ],
+
+							"faction": { "type": "FromList", "args": [ ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 1.0,
+							"guardValue": 10000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Connection",
+							"placementArgs": [ "Center-E-Main" ],
+
+							"faction": { "type": "FromList", "args": [ ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 1.0,
+							"guardValue": 10000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Connection",
+							"placementArgs": [ "Center-F-Main" ],
+
+							"faction": { "type": "FromList", "args": [ ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 1.0,
+							"guardValue": 10000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Connection",
+							"placementArgs": [ "Center-G-Main" ],
+
+							"faction": { "type": "FromList", "args": [ ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 1.0,
+							"guardValue": 10000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Connection",
+							"placementArgs": [ "Center-H-Main" ],
+
+							"faction": { "type": "FromList", "args": [ ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 1.0,
+							"guardValue": 10000,
+							"guardWeeklyIncrement": 0.20
+						}
+					],
+
+					"crossroadsPosition": 0,
+
+					"roads":
+					[
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-A-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-B-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-C-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-D-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-E-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-F-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-G-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-H-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "1" ] }, "to": { "type": "Connection", "args": [ "Center-A-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "2" ] }, "to": { "type": "Connection", "args": [ "Center-B-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "3" ] }, "to": { "type": "Connection", "args": [ "Center-C-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "4" ] }, "to": { "type": "Connection", "args": [ "Center-D-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "5" ] }, "to": { "type": "Connection", "args": [ "Center-E-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "6" ] }, "to": { "type": "Connection", "args": [ "Center-F-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "7" ] }, "to": { "type": "Connection", "args": [ "Center-G-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "8" ] }, "to": { "type": "Connection", "args": [ "Center-H-Main" ] } }
+					],
+
+					"mandatoryContent":		[ "mandatory_content_center" ],
+					"contentCountLimits":	[ "content_limits_center" ],
+
+					"guardedContentPool":	[ "template_pool_octojebus_guarded_center_zone" ],
+					"unguardedContentPool":	[ "template_pool_octojebus_unguarded_center_zone" ],
+					"resourcesContentPool":	[ "content_pool_general_resources_treasure_zone_rich_no_scrolls" ],
+
+					"guardedContentValue": 8000000,
+					"guardedContentValuePerArea": 20000,
+					"unguardedContentValue": 0,
+					"unguardedContentValuePerArea": 0,
+					"resourcesValue": 0,
+					"resourcesValuePerArea": 0,
+
+					"randomHireEnableWeeklyUnitIncrement":				[ true, true, true, true, true, true, true ],
+					"randomHireEnableModificatorWeeklyUnitIncrement":	[ true, true, true, true, true, true, true ],
+					"randomHireInitialUnitIncrement":					[ 1, 1, 1, 1, 1, 1, 1 ],
+
+					"diplomacyModifier": -0.5,
+					"guardReactionDistribution": [ 3, 2, 0, 0, 0, 0 ],
+
+					"guardMultiplier": 1.6,
+					"guardRandomization": 0.05,
 					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"faction": { "type": "FromList", "args": [] },
-					"placement": "Center"
+
+					"guardCutoffValue": 1500,
+
+					"encounterHolesSettings": { "affectedEncounters": 0.0, "twoHoleEncounters": 0.0 }
 				},
+
 				{
-					"type": "City",
-					"faction": { "type": "FromList", "args": [] },
-					"guardChance": 1.0,
-					"guardValue": 10000,
+					"name": "Spawn-A",
+
+					"size": 1.0,
+					"layout": "zone_layout_spawns",
+
+					"zoneBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"contentBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"metaObjectsBiome":	{ "type": "MatchMainObject", "args": [ "0" ] },
+
+					"mainObjects":
+					[
+						{
+							"type": "Spawn",	"spawn": "Player1",
+
+							"placement": "Uniform",
+							"placementArgs": [ "true", "0.7", "3" ]
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						}
+					],
+
+					"crossroadsPosition": 0,
+
+					"roads":
+					[
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-A-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "1" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "2" ] } }
+					],
+
+					"mandatoryContent":		[ "mandatory_content_spawn" ],
+					"contentCountLimits":	[ "content_limits_spawn" ],
+
+					"guardedContentPool":	[ "template_pool_octojebus_guarded_start_zone" ],
+					"unguardedContentPool":	[ "template_pool_octojebus_unguarded_start_zone" ],
+					"resourcesContentPool":	[ "content_pool_general_resources_start_zone_rich" ],
+
+					"guardedContentValue": 750000,
+					"guardedContentValuePerArea": 10000,
+					"unguardedContentValue": 250000,
+					"unguardedContentValuePerArea": 0,
+					"resourcesValue": 300000,
+					"resourcesValuePerArea": 0,
+
+					"randomHireEnableWeeklyUnitIncrement":				[ true, true, true, true, true, true, true ],
+					"randomHireEnableModificatorWeeklyUnitIncrement":	[ true, true, true, true, true, true, true ],
+					"randomHireInitialUnitIncrement":					[ 1, 1, 1, 1, 1, 1, 1 ],
+
+					"diplomacyModifier": -0.5,
+					"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
+
+					"guardMultiplier": 1.0,
+					"guardRandomization": 0.05,
 					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Connection",
-					"placementArgs": [ "Center-A-Main" ]
+
+					"guardCutoffValue": 1500,
+
+					"encounterHolesSettings": { "affectedEncounters": 0.0, "twoHoleEncounters": 0.0 }
 				},
+
 				{
-					"type": "City",
-					"faction": { "type": "FromList", "args": [] },
-					"guardChance": 1.0,
-					"guardValue": 10000,
+					"name": "Spawn-B",
+
+					"size": 1.0,
+					"layout": "zone_layout_spawns",
+
+					"zoneBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"contentBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"metaObjectsBiome":	{ "type": "MatchMainObject", "args": [ "0" ] },
+
+					"mainObjects":
+					[
+						{
+							"type": "Spawn",	"spawn": "Player2",
+
+							"placement": "Uniform",
+							"placementArgs": [ "true", "0.7", "3" ]
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						}
+					],
+
+					"crossroadsPosition": 0,
+
+					"roads":
+					[
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-B-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "1" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "2" ] } }
+					],
+
+					"mandatoryContent":		[ "mandatory_content_spawn" ],
+					"contentCountLimits":	[ "content_limits_spawn" ],
+
+					"guardedContentPool":	[ "template_pool_octojebus_guarded_start_zone" ],
+					"unguardedContentPool":	[ "template_pool_octojebus_unguarded_start_zone" ],
+					"resourcesContentPool":	[ "content_pool_general_resources_start_zone_rich" ],
+
+					"guardedContentValue": 750000,
+					"guardedContentValuePerArea": 10000,
+					"unguardedContentValue": 250000,
+					"unguardedContentValuePerArea": 0,
+					"resourcesValue": 300000,
+					"resourcesValuePerArea": 0,
+
+					"randomHireEnableWeeklyUnitIncrement":				[ true, true, true, true, true, true, true ],
+					"randomHireEnableModificatorWeeklyUnitIncrement":	[ true, true, true, true, true, true, true ],
+					"randomHireInitialUnitIncrement":					[ 1, 1, 1, 1, 1, 1, 1 ],
+
+					"diplomacyModifier": -0.5,
+					"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
+
+					"guardMultiplier": 1.0,
+					"guardRandomization": 0.05,
 					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Connection",
-					"placementArgs": [ "Center-B-Main" ]
+
+					"guardCutoffValue": 1500,
+
+					"encounterHolesSettings": { "affectedEncounters": 0.0, "twoHoleEncounters": 0.0 }
 				},
+
 				{
-					"type": "City",
-					"faction": { "type": "FromList", "args": [] },
-					"guardChance": 1.0,
-					"guardValue": 10000,
+					"name": "Spawn-C",
+
+					"size": 1.0,
+					"layout": "zone_layout_spawns",
+
+					"zoneBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"contentBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"metaObjectsBiome":	{ "type": "MatchMainObject", "args": [ "0" ] },
+
+					"mainObjects":
+					[
+						{
+							"type": "Spawn",	"spawn": "Player3",
+
+							"placement": "Uniform",
+							"placementArgs": [ "true", "0.7", "3" ],
+
+							"guardChance": 1.0,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20,
+							"removeGuardIfHasOwner": true
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						}
+					],
+
+					"crossroadsPosition": 0,
+
+					"roads":
+					[
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-C-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "1" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "2" ] } }
+					],
+
+					"mandatoryContent":		[ "mandatory_content_spawn" ],
+					"contentCountLimits":	[ "content_limits_spawn" ],
+
+					"guardedContentPool":	[ "template_pool_octojebus_guarded_start_zone" ],
+					"unguardedContentPool":	[ "template_pool_octojebus_unguarded_start_zone" ],
+					"resourcesContentPool":	[ "content_pool_general_resources_start_zone_rich" ],
+
+					"guardedContentValue": 750000,
+					"guardedContentValuePerArea": 10000,
+					"unguardedContentValue": 250000,
+					"unguardedContentValuePerArea": 0,
+					"resourcesValue": 300000,
+					"resourcesValuePerArea": 0,
+
+					"randomHireEnableWeeklyUnitIncrement":				[ true, true, true, true, true, true, true ],
+					"randomHireEnableModificatorWeeklyUnitIncrement":	[ true, true, true, true, true, true, true ],
+					"randomHireInitialUnitIncrement":					[ 1, 1, 1, 1, 1, 1, 1 ],
+
+					"diplomacyModifier": -0.5,
+					"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
+
+					"guardMultiplier": 1.0,
+					"guardRandomization": 0.05,
 					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Connection",
-					"placementArgs": [ "Center-C-Main" ]
+
+					"guardCutoffValue": 1500,
+
+					"encounterHolesSettings": { "affectedEncounters": 0.0, "twoHoleEncounters": 0.0 }
 				},
+
 				{
-					"type": "City",
-					"faction": { "type": "FromList", "args": [] },
-					"guardChance": 1.0,
-					"guardValue": 10000,
+					"name": "Spawn-D",
+
+					"size": 1.0,
+					"layout": "zone_layout_spawns",
+
+					"zoneBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"contentBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"metaObjectsBiome":	{ "type": "MatchMainObject", "args": [ "0" ] },
+
+					"mainObjects":
+					[
+						{
+							"type": "Spawn",	"spawn": "Player4",
+
+							"placementArgs": [ "true", "0.7", "3" ],
+
+							"guardChance": 1.0,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20,
+							"removeGuardIfHasOwner": true
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						}
+					],
+
+					"crossroadsPosition": 0,
+
+					"roads":
+					[
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-D-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "1" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "2" ] } }
+					],
+
+					"mandatoryContent":		[ "mandatory_content_spawn" ],
+					"contentCountLimits":	[ "content_limits_spawn" ],
+
+					"guardedContentPool":	[ "template_pool_octojebus_guarded_start_zone" ],
+					"unguardedContentPool":	[ "template_pool_octojebus_unguarded_start_zone" ],
+					"resourcesContentPool":	[ "content_pool_general_resources_start_zone_rich" ],
+
+					"guardedContentValue": 750000,
+					"guardedContentValuePerArea": 10000,
+					"unguardedContentValue": 250000,
+					"unguardedContentValuePerArea": 0,
+					"resourcesValue": 300000,
+					"resourcesValuePerArea": 0,
+
+					"randomHireEnableWeeklyUnitIncrement":				[ true, true, true, true, true, true, true ],
+					"randomHireEnableModificatorWeeklyUnitIncrement":	[ true, true, true, true, true, true, true ],
+					"randomHireInitialUnitIncrement":					[ 1, 1, 1, 1, 1, 1, 1 ],
+
+					"diplomacyModifier": -0.5,
+					"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
+
+					"guardMultiplier": 1.0,
+					"guardRandomization": 0.05,
 					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Connection",
-					"placementArgs": [ "Center-D-Main" ]
+
+					"guardCutoffValue": 1500,
+
+					"encounterHolesSettings": { "affectedEncounters": 0.0, "twoHoleEncounters": 0.0 }
 				},
+
 				{
-					"type": "City",
-					"faction": { "type": "FromList", "args": [] },
-					"guardChance": 1.0,
-					"guardValue": 10000,
+					"name": "Spawn-E",
+
+					"size": 1.0,
+					"layout": "zone_layout_spawns",
+
+					"zoneBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"contentBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"metaObjectsBiome":	{ "type": "MatchMainObject", "args": [ "0" ] },
+
+					"mainObjects":
+					[
+						{
+							"type": "Spawn",	"spawn": "Player5",
+
+							"placementArgs": [ "true", "0.7", "3" ],
+
+							"guardChance": 1.0,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20,
+							"removeGuardIfHasOwner": true
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						}
+					],
+
+					"crossroadsPosition": 0,
+
+					"roads":
+					[
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-E-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "1" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "2" ] } }
+					],
+
+					"mandatoryContent":		[ "mandatory_content_spawn" ],
+					"contentCountLimits":	[ "content_limits_spawn" ],
+
+					"guardedContentPool":	[ "template_pool_octojebus_guarded_start_zone" ],
+					"unguardedContentPool":	[ "template_pool_octojebus_unguarded_start_zone" ],
+					"resourcesContentPool":	[ "content_pool_general_resources_start_zone_rich" ],
+
+					"guardedContentValue": 750000,
+					"guardedContentValuePerArea": 10000,
+					"unguardedContentValue": 250000,
+					"unguardedContentValuePerArea": 0,
+					"resourcesValue": 300000,
+					"resourcesValuePerArea": 0,
+
+					"randomHireEnableWeeklyUnitIncrement":				[ true, true, true, true, true, true, true ],
+					"randomHireEnableModificatorWeeklyUnitIncrement":	[ true, true, true, true, true, true, true ],
+					"randomHireInitialUnitIncrement":					[ 1, 1, 1, 1, 1, 1, 1 ],
+
+					"diplomacyModifier": -0.5,
+					"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
+
+					"guardMultiplier": 1.0,
+					"guardRandomization": 0.05,
 					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Connection",
-					"placementArgs": [ "Center-E-Main" ]
+
+					"guardCutoffValue": 1500,
+
+					"encounterHolesSettings": { "affectedEncounters": 0.0, "twoHoleEncounters": 0.0 }
 				},
+
 				{
-					"type": "City",
-					"faction": { "type": "FromList", "args": [] },
-					"guardChance": 1.0,
-					"guardValue": 10000,
+					"name": "Spawn-F",
+
+					"size": 1.0,
+					"layout": "zone_layout_spawns",
+
+					"zoneBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"contentBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"metaObjectsBiome":	{ "type": "MatchMainObject", "args": [ "0" ] },
+
+					"mainObjects":
+					[
+						{
+							"type": "Spawn",	"spawn": "Player6",
+
+							"placementArgs": [ "true", "0.7", "3" ],
+
+							"guardChance": 1.0,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20,
+							"removeGuardIfHasOwner": true
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						}
+					],
+
+					"crossroadsPosition": 0,
+
+					"roads":
+					[
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-F-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "1" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "2" ] } }
+					],
+
+					"mandatoryContent":		[ "mandatory_content_spawn" ],
+					"contentCountLimits":	[ "content_limits_spawn" ],
+
+					"guardedContentPool":	[ "template_pool_octojebus_guarded_start_zone" ],
+					"unguardedContentPool":	[ "template_pool_octojebus_unguarded_start_zone" ],
+					"resourcesContentPool":	[ "content_pool_general_resources_start_zone_rich" ],
+
+					"guardedContentValue": 750000,
+					"guardedContentValuePerArea": 10000,
+					"unguardedContentValue": 250000,
+					"unguardedContentValuePerArea": 0,
+					"resourcesValue": 300000,
+					"resourcesValuePerArea": 0,
+
+					"randomHireEnableWeeklyUnitIncrement":				[ true, true, true, true, true, true, true ],
+					"randomHireEnableModificatorWeeklyUnitIncrement":	[ true, true, true, true, true, true, true ],
+					"randomHireInitialUnitIncrement":					[ 1, 1, 1, 1, 1, 1, 1 ],
+
+					"diplomacyModifier": -0.5,
+					"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
+
+					"guardMultiplier": 1.0,
+					"guardRandomization": 0.05,
 					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Connection",
-					"placementArgs": [ "Center-F-Main" ]
+
+					"guardCutoffValue": 1500,
+
+					"encounterHolesSettings": { "affectedEncounters": 0.0, "twoHoleEncounters": 0.0 }
 				},
+
 				{
-					"type": "City",
-					"faction": { "type": "FromList", "args": [] },
-					"guardChance": 1.0,
-					"guardValue": 10000,
+					"name": "Spawn-G",
+
+					"size": 1.0,
+					"layout": "zone_layout_spawns",
+
+					"zoneBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"contentBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"metaObjectsBiome":	{ "type": "MatchMainObject", "args": [ "0" ] },
+
+					"mainObjects":
+					[
+						{
+							"type": "Spawn",	"spawn": "Player7",
+
+							"placementArgs": [ "true", "0.7", "3" ],
+
+							"guardChance": 1.0,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20,
+							"removeGuardIfHasOwner": true
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						}
+					],
+
+					"crossroadsPosition": 0,
+
+					"roads":
+					[
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-G-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "1" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "2" ] } }
+					],
+
+					"mandatoryContent":		[ "mandatory_content_spawn" ],
+					"contentCountLimits":	[ "content_limits_spawn" ],
+
+					"guardedContentPool":	[ "template_pool_octojebus_guarded_start_zone" ],
+					"unguardedContentPool":	[ "template_pool_octojebus_unguarded_start_zone" ],
+					"resourcesContentPool":	[ "content_pool_general_resources_start_zone_rich" ],
+
+					"guardedContentValue": 750000,
+					"guardedContentValuePerArea": 10000,
+					"unguardedContentValue": 250000,
+					"unguardedContentValuePerArea": 0,
+					"resourcesValue": 300000,
+					"resourcesValuePerArea": 0,
+
+					"randomHireEnableWeeklyUnitIncrement":				[ true, true, true, true, true, true, true ],
+					"randomHireEnableModificatorWeeklyUnitIncrement":	[ true, true, true, true, true, true, true ],
+					"randomHireInitialUnitIncrement":					[ 1, 1, 1, 1, 1, 1, 1 ],
+
+					"diplomacyModifier": -0.5,
+					"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
+
+					"guardMultiplier": 1.0,
+					"guardRandomization": 0.05,
 					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Connection",
-					"placementArgs": [ "Center-G-Main" ]
-					
+
+					"guardCutoffValue": 1500,
+
+					"encounterHolesSettings": { "affectedEncounters": 0.0, "twoHoleEncounters": 0.0 }
 				},
+
 				{
-					"type": "City",
-					"faction": { "type": "FromList", "args": [] },
-					"guardChance": 1.0,
-					"guardValue": 10000,
+					"name": "Spawn-H",
+
+					"size": 1.0,
+					"layout": "zone_layout_spawns",
+
+					"zoneBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"contentBiome":		{ "type": "MatchMainObject", "args": [ "0" ] },
+					"metaObjectsBiome":	{ "type": "MatchMainObject", "args": [ "0" ] },
+
+					"mainObjects":
+					[
+						{
+							"type": "Spawn",	"spawn": "Player8",
+
+							"placementArgs": [ "true", "0.7", "3" ],
+
+							"guardChance": 1.0,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20,
+							"removeGuardIfHasOwner": true
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						},
+						{
+							"type": "City",
+
+							"placement": "Uniform",
+							"placementArgs": [ "false", "-0.8", "4" ],
+
+							"faction": { "type": "Match", "args": [ "0" ] },
+							"buildingsConstructionSid": "poor_buildings_construction",
+
+							"guardChance": 0.5,
+							"guardValue": 3000,
+							"guardWeeklyIncrement": 0.20
+						}
+					],
+
+					"crossroadsPosition": 0,
+
+					"roads":
+					[
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "Connection", "args": [ "Center-H-Main" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "1" ] } },
+						{ "type": "Stone",	"from": { "type": "MainObject", "args": [ "0" ] }, "to": { "type": "MainObject", "args": [ "2" ] } }
+					],
+
+					"mandatoryContent":		[ "mandatory_content_spawn" ],
+					"contentCountLimits":	[ "content_limits_spawn" ],
+
+					"guardedContentPool":	[ "template_pool_octojebus_guarded_start_zone" ],
+					"unguardedContentPool":	[ "template_pool_octojebus_unguarded_start_zone" ],
+					"resourcesContentPool":	[ "content_pool_general_resources_start_zone_rich" ],
+
+					"guardedContentValue": 750000,
+					"guardedContentValuePerArea": 10000,
+					"unguardedContentValue": 250000,
+					"unguardedContentValuePerArea": 0,
+					"resourcesValue": 300000,
+					"resourcesValuePerArea": 0,
+
+					"randomHireEnableWeeklyUnitIncrement":				[ true, true, true, true, true, true, true ],
+					"randomHireEnableModificatorWeeklyUnitIncrement":	[ true, true, true, true, true, true, true ],
+					"randomHireInitialUnitIncrement":					[ 1, 1, 1, 1, 1, 1, 1 ],
+
+					"diplomacyModifier": -0.5,
+					"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
+
+					"guardMultiplier": 1.0,
+					"guardRandomization": 0.05,
 					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Connection",
-					"placementArgs": [ "Center-H-Main" ]
+
+					"guardCutoffValue": 1500,
+
+					"encounterHolesSettings": { "affectedEncounters": 0.0, "twoHoleEncounters": 0.0 }
 				}
-
-			],
-			"zoneBiome": { "type": "FromList", "args": [ "Sand" ] },
-			"contentBiome": { "type": "MatchZone", "args": [  ] },
-			"metaObjectsBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"crossroadsPosition" : 0,
-			"roads": [
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-A-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-B-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-C-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-D-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-E-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-F-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-G-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-H-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["1"] }, "to": { "type": "Connection", "args": ["Center-A-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["2"] }, "to": { "type": "Connection", "args": ["Center-B-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["3"] }, "to": { "type": "Connection", "args": ["Center-C-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["4"] }, "to": { "type": "Connection", "args": ["Center-D-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["5"] }, "to": { "type": "Connection", "args": ["Center-E-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["6"] }, "to": { "type": "Connection", "args": ["Center-F-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["7"] }, "to": { "type": "Connection", "args": ["Center-G-Main"] }  },
-				{ "type": "Stone", "from": { "type": "MainObject", "args": ["8"] }, "to": { "type": "Connection", "args": ["Center-H-Main"] }  }
 			],
 
-			"guardedContentPool": ["template_pool_octojebus_guarded_center_zone"],
-			"unguardedContentPool": ["template_pool_octojebus_unguarded_center_zone"],
-			"resourcesContentPool": ["content_pool_general_resources_treasure_zone_rich_no_scrolls"],
-
-			"mandatoryContent": ["mandatory_content_center"],
-			"contentCountLimits": ["content_limits_center"],
-					
-			"guardedContentValue": 8000000,
-			"guardedContentValuePerArea": 20000,
-			"unguardedContentValue": 0,
-			"unguardedContentValuePerArea": 0,
-			"resourcesValue": 0,
-			"resourcesValuePerArea": 0
-		},
-		{
-			"name": "Spawn-A",
-
-			"size": 1.0,
-			"layout": "zone_layout_spawns",
-
-			"guardCutoffValue": 1500,
-    		"guardRandomization": 0.05,
-			"guardWeeklyIncrement": 0.20,
-			"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
-
-			"mainObjects": 
+			"connections":
 			[
 				{
-					"type": "Spawn",	"spawn": "Player1",
-					"placement": "Uniform",
-					"placementArgs": [ "true", "0.7", "3" ]
+					"name": "Center-A-Main",
+					"from": "Center", "to": "Spawn-A", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false,
+					"gatePlacement": "Center"
 				},
 				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Uniform",
-					"placementArgs": [ "false", "-0.8", "4" ]
+					"from": "Center", "to": "Spawn-A", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
 				},
 				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Uniform",
-					"placementArgs": [ "false", "-0.8", "4" ]
+					"from": "Center", "to": "Spawn-A", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-A", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-A", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"name": "Center-B-Main",
+					"from": "Center", "to": "Spawn-B", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false,
+					"gatePlacement": "Center"
+				},
+				{
+					"from": "Center", "to": "Spawn-B", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-B", "connectionType": "Direct",
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-B", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-B", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"name": "Center-C-Main",
+					"from": "Center", "to": "Spawn-C", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false,
+					"gatePlacement": "Center"
+				},
+				{
+					"from": "Center", "to": "Spawn-C", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-C", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-C", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-C", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"name": "Center-D-Main",
+					"from": "Center", "to": "Spawn-D", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false,
+					"gatePlacement": "Center"
+				},
+				{
+					"from": "Center", "to": "Spawn-D", "connectionType": "Direct",
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-D", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-D", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-D", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"name": "Center-E-Main",
+					"from": "Center", "to": "Spawn-E", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false,
+					"gatePlacement": "Center"
+				},
+				{
+					"from": "Center", "to": "Spawn-E", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-E", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-E", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-E", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"name": "Center-F-Main",
+					"from": "Center", "to": "Spawn-F", "connectionType": "Direct",
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false,
+					"gatePlacement": "Center"
+				},
+				{
+					"from": "Center", "to": "Spawn-F", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-F", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-F", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-F", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"name": "Center-G-Main",
+					"from": "Center", "to": "Spawn-G", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false,
+					"gatePlacement": "Center"
+				},
+				{
+					"from": "Center", "to": "Spawn-G", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-G", "connectionType": "Direct",
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-G", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-G", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"name": "Center-H-Main",
+					"from": "Center", "to": "Spawn-H", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false,
+					"gatePlacement": "Center"
+				},
+				{
+					"from": "Center", "to": "Spawn-H", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-H", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-H", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"from": "Center", "to": "Spawn-H", "connectionType": "Direct", "simTurnSquad": true,
+					"guardValue": 70000, "guardWeeklyIncrement": 0.20, "guardEscape": false
+				},
+				{
+					"name": "Pseudo-A-B",
+					"from": "Spawn-A", "to": "Spawn-B", "connectionType": "Proximity",
+					"length": 0.94
+				},
+				{
+					"name": "Pseudo-B-C",
+					"from": "Spawn-B", "to": "Spawn-C", "connectionType": "Proximity",
+					"length": 0.94
+				},
+				{
+					"name": "Pseudo-C-D",
+					"from": "Spawn-C", "to": "Spawn-D", "connectionType": "Proximity",
+					"length": 0.94
+				},
+				{
+					"name": "Pseudo-D-E",
+					"from": "Spawn-D", "to": "Spawn-E", "connectionType": "Proximity",
+					"length": 0.94
+				},
+				{
+					"name": "Pseudo-E-F",
+					"from": "Spawn-E", "to": "Spawn-F", "connectionType": "Proximity",
+					"length": 0.94
+				},
+				{
+					"name": "Pseudo-F-G",
+					"from": "Spawn-F", "to": "Spawn-G", "connectionType": "Proximity",
+					"length": 0.94
+				},
+				{
+					"name": "Pseudo-G-H",
+					"from": "Spawn-G", "to": "Spawn-H", "connectionType": "Proximity",
+					"length": 0.94
+				},
+				{
+					"name": "Pseudo-H-A",
+					"from": "Spawn-H", "to": "Spawn-A", "connectionType": "Proximity",
+					"length": 0.94
 				}
-			],
-			"zoneBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"contentBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"metaObjectsBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"crossroadsPosition" : 0,
-			"roads": [
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-A-Main"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["1"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["2"] }  }
-			],
-
-			"guardedContentPool": ["template_pool_octojebus_guarded_start_zone"],
-			"unguardedContentPool": ["template_pool_octojebus_unguarded_start_zone"],
-			"resourcesContentPool": ["content_pool_general_resources_start_zone_rich"],
-
-			"mandatoryContent": ["mandatory_content_spawn"],
-			"contentCountLimits": ["content_limits_spawn"],
-					
-			"guardedContentValue": 750000,
-			"guardedContentValuePerArea": 10000,
-			"unguardedContentValue": 250000,
-			"unguardedContentValuePerArea": 0,
-			"resourcesValue": 300000,
-			"resourcesValuePerArea": 0
-		},
-		{
-			"name": "Spawn-B",
-
-			"size": 1.0,
-			"layout": "zone_layout_spawns",
-
-			"guardCutoffValue": 1500,
-    		"guardRandomization": 0.05,
-			"guardWeeklyIncrement": 0.20,
-			"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
-
-			"mainObjects": 
-			[
-				{
-					"type": "Spawn",	"spawn": "Player2",
-					"placement": "Uniform",
-					"placementArgs": [ "true", "0.7", "3" ]
-				},
-				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Uniform",
-					"placementArgs": [ "false", "-0.8", "4" ]
-				},
-				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Uniform",
-					"placementArgs": [ "false", "-0.8", "4" ]
-				}
-			],
-			"zoneBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"contentBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"metaObjectsBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"crossroadsPosition" : 0,
-			"roads": [
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-B-Main"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["1"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["2"] }  }
-			],
-
-		"guardedContentPool": ["template_pool_octojebus_guarded_start_zone"],
-			"unguardedContentPool": ["template_pool_octojebus_unguarded_start_zone"],
-			"resourcesContentPool": ["content_pool_general_resources_start_zone_rich"],
-			
-			"mandatoryContent": ["mandatory_content_spawn"],
-			"contentCountLimits": ["content_limits_spawn"],
-					
-			"guardedContentValue": 750000,
-			"guardedContentValuePerArea": 10000,
-			"unguardedContentValue": 250000,
-			"unguardedContentValuePerArea": 0,
-			"resourcesValue": 300000,
-			"resourcesValuePerArea": 0
-		},
-		{
-			"name": "Spawn-C",
-
-			"size": 1.0,
-			"layout": "zone_layout_spawns",
-
-			"guardCutoffValue": 1500,
-    		"guardRandomization": 0.05,
-			"guardWeeklyIncrement": 0.20,
-			"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
-
-			"mainObjects": 
-			[
-				{
-					"type": "Spawn",	"spawn": "Player3",
-					"placement": "Uniform",
-					"guardChance": 1.0,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"removeGuardIfHasOwner": true,
-					"placementArgs": [ "true", "0.7", "3" ]
-				},
-				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Uniform",
-					"placementArgs": [ "false", "-0.8", "4" ]
-				},
-				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"placement": "Uniform",
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placementArgs": [ "false", "-0.8", "4" ]
-				}
-			],
-
-			"zoneBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"contentBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"metaObjectsBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"crossroadsPosition" : 0,
-			"roads": [
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-C-Main"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["1"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["2"] }  }
-			],
-
-			"guardedContentPool": ["template_pool_octojebus_guarded_start_zone"],
-			"unguardedContentPool": ["template_pool_octojebus_unguarded_start_zone"],
-			"resourcesContentPool": ["content_pool_general_resources_start_zone_rich"],
-
-			"mandatoryContent": ["mandatory_content_spawn"],
-			"contentCountLimits": ["content_limits_spawn"],
-					
-			"guardedContentValue": 750000,
-			"guardedContentValuePerArea": 10000,
-			"unguardedContentValue": 250000,
-			"unguardedContentValuePerArea": 0,
-			"resourcesValue": 300000,
-			"resourcesValuePerArea": 0
-		},
-		{
-			"name": "Spawn-D",
-
-			"size": 1.0,
-			"layout": "zone_layout_spawns",
-
-			"guardCutoffValue": 1500,
-    		"guardRandomization": 0.05,
-			"guardWeeklyIncrement": 0.20,
-			"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
-
-			"mainObjects": 
-			[
-				{
-					"type": "Spawn",	"spawn": "Player4",
-					"guardChance": 1.0,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"removeGuardIfHasOwner": true,
-					"placementArgs": [ "true", "0.7", "3" ]
-				},
-				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Uniform",
-					"placementArgs": [ "false", "-0.8", "4" ]
-				},
-				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"placement": "Uniform",
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placementArgs": [ "false", "-0.8", "4" ]
-				}
-			],
-
-			"zoneBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"contentBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"metaObjectsBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"crossroadsPosition" : 0,
-			"roads": [
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-D-Main"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["1"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["2"] }  }
-			],
-
-			"guardedContentPool": ["template_pool_octojebus_guarded_start_zone"],
-			"unguardedContentPool": ["template_pool_octojebus_unguarded_start_zone"],
-			"resourcesContentPool": ["content_pool_general_resources_start_zone_rich"],
-
-			"mandatoryContent": ["mandatory_content_spawn"],
-			"contentCountLimits": ["content_limits_spawn"],
-					
-			"guardedContentValue": 750000,
-			"guardedContentValuePerArea": 10000,
-			"unguardedContentValue": 250000,
-			"unguardedContentValuePerArea": 0,
-			"resourcesValue": 300000,
-			"resourcesValuePerArea": 0
-		},
-		{
-			"name": "Spawn-E",
-
-			"size": 1.0,
-			"layout": "zone_layout_spawns",
-
-			"guardCutoffValue": 1500,
-    		"guardRandomization": 0.05,
-			"guardWeeklyIncrement": 0.20,
-			"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
-
-			"mainObjects": 
-			[
-				{
-					"type": "Spawn",	"spawn": "Player5",
-					"guardChance": 1.0,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"removeGuardIfHasOwner": true,
-					"placementArgs": [ "true", "0.7", "3" ]
-				},
-				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Uniform",
-					"placementArgs": [ "false", "-0.8", "4" ]
-				},
-				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"placement": "Uniform",
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placementArgs": [ "false", "-0.8", "4" ]
-				}
-			],
-			"zoneBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"contentBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"metaObjectsBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"crossroadsPosition" : 0,
-			"roads": [
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-E-Main"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["1"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["2"] }  }
-			],
-
-			"guardedContentPool": ["template_pool_octojebus_guarded_start_zone"],
-			"unguardedContentPool": ["template_pool_octojebus_unguarded_start_zone"],
-			"resourcesContentPool": ["content_pool_general_resources_start_zone_rich"],
-
-			"mandatoryContent": ["mandatory_content_spawn"],
-			"contentCountLimits": ["content_limits_spawn"],
-					
-			"guardedContentValue": 750000,
-			"guardedContentValuePerArea": 10000,
-			"unguardedContentValue": 250000,
-			"unguardedContentValuePerArea": 0,
-			"resourcesValue": 300000,
-			"resourcesValuePerArea": 0
-		},
-		{
-			"name": "Spawn-F",
-
-			"size": 1.0,
-			"layout": "zone_layout_spawns",
-
-			"guardCutoffValue": 1500,
-    		"guardRandomization": 0.05,
-			"guardWeeklyIncrement": 0.20,
-			"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
-
-			"mainObjects": 
-			[
-				{
-					"type": "Spawn",	"spawn": "Player6",
-					"guardChance": 1.0,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"removeGuardIfHasOwner": true,
-					"placementArgs": [ "true", "0.7", "3" ]
-				},
-				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Uniform",
-					"placementArgs": [ "false", "-0.8", "4" ]
-				},
-				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"placement": "Uniform",
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placementArgs": [ "false", "-0.8", "4" ]
-				}
-			],
-			"zoneBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"contentBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"metaObjectsBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"crossroadsPosition" : 0,
-			"roads": [
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-F-Main"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["1"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["2"] }  }
-			],
-
-			"guardedContentPool": ["template_pool_octojebus_guarded_start_zone"],
-			"unguardedContentPool": ["template_pool_octojebus_unguarded_start_zone"],
-			"resourcesContentPool": ["content_pool_general_resources_start_zone_rich"],
-
-			"mandatoryContent": ["mandatory_content_spawn"],
-			"contentCountLimits": ["content_limits_spawn"],
-					
-			"guardedContentValue": 750000,
-			"guardedContentValuePerArea": 10000,
-			"unguardedContentValue": 250000,
-			"unguardedContentValuePerArea": 0,
-			"resourcesValue": 300000,
-			"resourcesValuePerArea": 0
-		},
-		{
-			"name": "Spawn-G",
-
-			"size": 1.0,
-			"layout": "zone_layout_spawns",
-
-			"guardCutoffValue": 1500,
-    		"guardRandomization": 0.05,
-			"guardWeeklyIncrement": 0.20,
-			"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
-
-			"mainObjects": 
-			[
-				{
-					"type": "Spawn",	"spawn": "Player7",					
-					"guardChance": 1.0,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"removeGuardIfHasOwner": true,
-					"placementArgs": [ "true", "0.7", "3" ]
-				},
-				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Uniform",
-					"placementArgs": [ "false", "-0.8", "4" ]
-				},
-				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"placement": "Uniform",
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placementArgs": [ "false", "-0.8", "4" ]
-				}
-			],
-			"zoneBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"contentBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"metaObjectsBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"crossroadsPosition" : 0,
-			"roads": [
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-G-Main"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["1"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["2"] }  }
-			],
-
-			"guardedContentPool": ["template_pool_octojebus_guarded_start_zone"],
-			"unguardedContentPool": ["template_pool_octojebus_unguarded_start_zone"],
-			"resourcesContentPool": ["content_pool_general_resources_start_zone_rich"],
-
-			"mandatoryContent": ["mandatory_content_spawn"],
-			"contentCountLimits": ["content_limits_spawn"],
-					
-			"guardedContentValue": 750000,
-			"guardedContentValuePerArea": 10000,
-			"unguardedContentValue": 250000,
-			"unguardedContentValuePerArea": 0,
-			"resourcesValue": 300000,
-			"resourcesValuePerArea": 0
-		},
-		{
-			"name": "Spawn-H",
-
-			"guardCutoffValue": 1500,
-    		"guardRandomization": 0.05,
-			"guardWeeklyIncrement": 0.20,
-			"guardReactionDistribution": [ 2, 2, 1, 1, 0, 0 ],
-
-			"size": 1.0,
-			"layout": "zone_layout_spawns",
-
-			"mainObjects": 
-			[
-				{
-					"type": "Spawn",	"spawn": "Player8",					
-					"guardChance": 1.0,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"removeGuardIfHasOwner": true,
-					"placementArgs": [ "true", "0.7", "3" ]
-				},
-				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placement": "Uniform",
-					"placementArgs": [ "false", "-0.8", "4" ]
-				},
-				{
-					"type": "City",
-					"faction": { "type": "Match", "args": ["0"] },
-					"placement": "Uniform",
-					"guardChance": 0.5,
-					"guardValue": 3000,
-					"guardWeeklyIncrement": 0.20,
-					"buildingsConstructionSid": "poor_buildings_construction",
-					"placementArgs": [ "false", "-0.8", "4" ]
-				}
-			],
-			"zoneBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"contentBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"metaObjectsBiome": { "type": "MatchMainObject", "args": [ "0" ] },
-			"crossroadsPosition" : 0,
-			"roads": [
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "Connection", "args": ["Center-H-Main"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["1"] }  },
-				{ "from": { "type": "MainObject", "args": ["0"] }, "to": { "type": "MainObject", "args": ["2"] }  }
-			],
-
-			"guardedContentPool": ["template_pool_octojebus_guarded_start_zone"],
-			"unguardedContentPool": ["template_pool_octojebus_unguarded_start_zone"],
-			"resourcesContentPool": ["content_pool_general_resources_start_zone_rich"],
-			
-			"mandatoryContent": ["mandatory_content_spawn"],
-			"contentCountLimits": ["content_limits_spawn"],
-					
-			"guardedContentValue": 750000,
-			"guardedContentValuePerArea": 10000,
-			"unguardedContentValue": 250000,
-			"unguardedContentValuePerArea": 0,
-			"resourcesValue": 300000,
-			"resourcesValuePerArea": 0
+			]
 		}
-
-	],
-	"connections": [
-		{
-			"name": "Center-A-Main",
-			"from": "Center",
-			  "to": "Spawn-A",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,
-			"guardWeeklyIncrement": 0.20,					
-			"simTurnSquad": true,
-
-			"gatePlacement": "Center"
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-A",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-A",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-A",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-A",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"name": "Center-B-Main",
-			"from": "Center",
-			  "to": "Spawn-B",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20,
-
-			"gatePlacement": "Center"
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-B",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-B",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-B",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-B",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"name": "Center-C-Main",
-			"from": "Center",
-			  "to": "Spawn-C",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20,
-
-			"gatePlacement": "Center"
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-C",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-C",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-C",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-C",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"name": "Center-D-Main",
-			"from": "Center",
-			  "to": "Spawn-D",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20,
-
-			"gatePlacement": "Center"
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-D",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-D",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-D",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-D",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"name": "Center-E-Main",
-			"from": "Center",
-			  "to": "Spawn-E",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20,
-
-			"gatePlacement": "Center"
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-E",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-E",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-E",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-E",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"name": "Center-F-Main",
-			"from": "Center",
-			  "to": "Spawn-F",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,
-			"guardWeeklyIncrement": 0.20,
-
-			"gatePlacement": "Center"
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-F",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-F",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-F",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-F",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"name": "Center-G-Main",
-			"from": "Center",
-			  "to": "Spawn-G",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20,
-
-			"gatePlacement": "Center"
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-G",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-G",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-G",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-G",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"name": "Center-H-Main",
-			"from": "Center",
-			  "to": "Spawn-H",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20,
-
-			"gatePlacement": "Center"
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-H",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-H",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-H",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"from": "Center",
-			  "to": "Spawn-H",
-			"connectionType": "Direct",
-			"guardValue": 70000,		
-			"guardEscape": false,					
-			"simTurnSquad": true,
-			"guardWeeklyIncrement": 0.20
-		},
-		{
-			"name": "Pseudo-A-G",
-			"from": "Spawn-A",
-			  "to": "Spawn-G",
-			"connectionType": "Proximity",
-			"length": 0.94
-		},
-		{
-			"name": "Pseudo-A-E",
-			"from": "Spawn-A",
-			  "to": "Spawn-E",
-			"connectionType": "Proximity",
-			"length": 0.94
-		},
-
-		{
-			"name": "Pseudo-B-F",
-			"from": "Spawn-B",
-			  "to": "Spawn-F",
-			"connectionType": "Proximity",
-			"length": 0.94
-		},
-		{
-			"name": "Pseudo-B-H",
-			"from": "Spawn-B",
-			  "to": "Spawn-H",
-			"connectionType": "Proximity",
-			"length": 0.94
-		},
-		{
-			"name": "Pseudo-C-E",
-			"from": "Spawn-C",
-			  "to": "Spawn-E",
-			"connectionType": "Proximity",
-			"length": 0.94
-		},
-		{
-			"name": "Pseudo-C-H",
-			"from": "Spawn-C",
-			  "to": "Spawn-H",
-			"connectionType": "Proximity",
-			"length": 0.94
-		},
-
-		{
-			"name": "Pseudo-D-F",
-			"from": "Spawn-D",
-			  "to": "Spawn-F",
-			"connectionType": "Proximity",
-			"length": 0.94
-		},
-		{
-			"name": "Pseudo-D-G",
-			"from": "Spawn-D",
-			  "to": "Spawn-G",
-			"connectionType": "Proximity",
-			"length": 0.94
-		}
-	]
-}
 	],
 
-	"zoneLayouts": 
+	"zoneLayouts":
 	[
 		{
 			"name": "zone_layout_center",
@@ -1180,21 +1293,24 @@
 			"obstaclesFill": 0.24,
 			"obstaclesFillVoid": 0.24,
 			"lakesFill": 0.3,
+			"minLakeArea": 16,
+
 			"elevationClusterScale": 0.16,
-			"elevationModes": [
+			"elevationModes":
+			[
 				{ "weight": 2, "minElevatedFraction": 0.2, "maxElevatedFraction": 0.4 },
 				{ "weight": 1, "minElevatedFraction": 0.6, "maxElevatedFraction": 0.8 }
 			],
+
 			"roadClusterArea": 160,
 
-			"guardedEncounterResourceFractions": 
+			"guardedEncounterResourceFractions":
 			{
-				"countBounds" : [],
-				"fractions": [ 0.5 ]
+				"countBounds": [ ], "fractions": [ 0.5 ]
 			},
 
-			"ambientPickupDistribution": 
-			{  
+			"ambientPickupDistribution":
+			{
 				"repulsion": 1.0,
 				"noise": 0.3,
 				"roadAttraction": 0.5,
@@ -1209,21 +1325,24 @@
 			"obstaclesFill": 0.24,
 			"obstaclesFillVoid": 0.24,
 			"lakesFill": 0.3,
+			"minLakeArea": 16,
+
 			"elevationClusterScale": 0.16,
-			"elevationModes": [
+			"elevationModes":
+			[
 				{ "weight": 2, "minElevatedFraction": 0.2, "maxElevatedFraction": 0.4 },
 				{ "weight": 1, "minElevatedFraction": 0.6, "maxElevatedFraction": 0.8 }
 			],
+
 			"roadClusterArea": 160,
 
-			"guardedEncounterResourceFractions": 
+			"guardedEncounterResourceFractions":
 			{
-				"countBounds" : [],
-				"fractions": [ 0.5 ]
+				"countBounds": [ ], "fractions": [ 0.5 ]
 			},
 
-			"ambientPickupDistribution": 
-			{  
+			"ambientPickupDistribution":
+			{
 				"repulsion": 1.0,
 				"noise": 0.3,
 				"roadAttraction": 0.5,
@@ -1232,122 +1351,103 @@
 			}
 		}
 	],
-	"mandatoryContent": 
+
+	"mandatoryContent":
 	[
 		{
 			"name": "mandatory_content_center",
 			"content":
 			[
-				{ 
-					"sid": "unstable_ruins",
-					"variant": 0,
-					"rules":  [ { "type": "Sid", "args": [ "unstable_ruins" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
-				},
-				{ 
-					"sid": "unstable_ruins",
-					"variant": 1,
-					"rules":  [ { "type": "Sid", "args": [ "unstable_ruins" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
-				},
-				{ 
-					"sid": "unstable_ruins",
-					"variant": 2,
-					"rules":  [ { "type": "Sid", "args": [ "unstable_ruins" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
-				},
-				{ 
-					"sid": "unstable_ruins",
-					"variant": 3,
-					"rules":  [ { "type": "Sid", "args": [ "unstable_ruins" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
+				{
+					"sid": "unstable_ruins", "variant": 0,
+					"rules": [ { "type": "Sid", "args": [ "unstable_ruins" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
 				},
 				{
-					"sid": "dragon_utopia",	
-					"variant": 0,
-					"rules":  [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
+					"sid": "unstable_ruins", "variant": 1,
+					"rules": [ { "type": "Sid", "args": [ "unstable_ruins" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
 				},
 				{
-					"sid": "dragon_utopia",	
-					"variant": 1,
-					"rules":  [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
+					"sid": "unstable_ruins", "variant": 2,
+					"rules": [ { "type": "Sid", "args": [ "unstable_ruins" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
 				},
 				{
-					"sid": "dragon_utopia",	
-					"variant": 2,
-					"rules":  [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
+					"sid": "unstable_ruins", "variant": 3,
+					"rules": [ { "type": "Sid", "args": [ "unstable_ruins" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
 				},
 				{
-					"sid": "dragon_utopia",	
-					"variant": 3,
-					"rules":  [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
+					"sid": "dragon_utopia", "variant": 0,
+					"rules": [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
 				},
 				{
-					"sid": "dragon_utopia",	
-					"variant": 0,
-					"rules":  [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
+					"sid": "dragon_utopia", "variant": 1,
+					"rules": [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
 				},
 				{
-					"sid": "dragon_utopia",	
-					"variant": 1,
-					"rules":  [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
+					"sid": "dragon_utopia", "variant": 2,
+					"rules": [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
 				},
 				{
-					"sid": "dragon_utopia",	
-					"variant": 2,
-					"rules":  [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
+					"sid": "dragon_utopia", "variant": 3,
+					"rules": [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
 				},
 				{
-					"sid": "dragon_utopia",	
-					"variant": 3,
-					"rules":  [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
+					"sid": "dragon_utopia", "variant": 0,
+					"rules": [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
 				},
-				{ 
+				{
+					"sid": "dragon_utopia", "variant": 1,
+					"rules": [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
+				},
+				{
+					"sid": "dragon_utopia", "variant": 2,
+					"rules": [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
+				},
+				{
+					"sid": "dragon_utopia", "variant": 3,
+					"rules": [ { "type": "Sid", "args": [ "dragon_utopia" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
+				},
+				{
 					"sid": "watchtower",
-					"isMine": false,
-					"isGuarded": false,
-					"rules":  [ { "type": "MainObject", "args": [ "1" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
+					"isMine": false, "isGuarded": false,
+					"rules": [ { "type": "MainObject", "args": [ "1" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
 				},
-				{ 
-					"sid": "watchtower",
-					"isMine": false,
-					"isGuarded": false,
-					"rules":  [ { "type": "MainObject", "args": [ "2" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
-				},
-				{ 
-					"sid": "watchtower",
-					"isMine": false,
-					"isGuarded": false,
-					"rules":  [ { "type": "MainObject", "args": [ "3" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
-				},
-				{ 
-					"sid": "watchtower",
-					"isMine": false,
-					"isGuarded": false,
-					"rules":  [ { "type": "MainObject", "args": [ "4" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
-				},	
-				{ 
-					"sid": "watchtower",
-					"isMine": false,
-					"isGuarded": false,
-					"rules":  [ { "type": "MainObject", "args": [ "1" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
-				},
-				{ 
-					"sid": "watchtower",
-					"isMine": false,
-					"isGuarded": false,
-					"rules":  [ { "type": "MainObject", "args": [ "2" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
-				},
-				{ 
-					"sid": "watchtower",
-					"isMine": false,
-					"isGuarded": false,
-					"rules":  [ { "type": "MainObject", "args": [ "3" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
-				},
-				{ 
-					"sid": "watchtower",
-					"isMine": false,
-					"isGuarded": false,
-					"rules":  [ { "type": "MainObject", "args": [ "4" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
-				},	
 				{
-					"sid": "mine_gold",	
+					"sid": "watchtower",
+					"isMine": false, "isGuarded": false,
+					"rules": [ { "type": "MainObject", "args": [ "2" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
+				},
+				{
+					"sid": "watchtower",
+					"isMine": false, "isGuarded": false,
+					"rules": [ { "type": "MainObject", "args": [ "3" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
+				},
+				{
+					"sid": "watchtower",
+					"isMine": false, "isGuarded": false,
+					"rules": [ { "type": "MainObject", "args": [ "4" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
+				},
+				{
+					"sid": "watchtower",
+					"isMine": false, "isGuarded": false,
+					"rules": [ { "type": "MainObject", "args": [ "1" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
+				},
+				{
+					"sid": "watchtower",
+					"isMine": false, "isGuarded": false,
+					"rules": [ { "type": "MainObject", "args": [ "2" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
+				},
+				{
+					"sid": "watchtower",
+					"isMine": false, "isGuarded": false,
+					"rules": [ { "type": "MainObject", "args": [ "3" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
+				},
+				{
+					"sid": "watchtower",
+					"isMine": false, "isGuarded": false,
+					"rules": [ { "type": "MainObject", "args": [ "4" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 3 }, { "type": "Road", "args": [ ], "targetMin": 0.1, "targetMax": 0.15, "weight": 1 } ]
+				},
+				{
+					"sid": "mine_gold",
 					"isMine": true
 				},
 				{
@@ -1400,91 +1500,81 @@
 				}
 			]
 		},
+
 		{
 			"name": "mandatory_content_spawn",
 			"content":
 			[
 				{
-					"sid": "dragon_utopia",
-					"variant": 0,
-					"rules":  [ { "type": "Crossroads", "args": [ ], "targetMin": 0.3, "targetMax": 0.7, "weight": 1 }, { "type": "Road", "args": [ ], "targetMin": 0.2, "targetMax": 0.4, "weight": 1 } ]
+					"sid": "dragon_utopia", "variant": 0,
+					"rules": [ { "type": "Crossroads", "args": [ ], "targetMin": 0.3, "targetMax": 0.7, "weight": 1 }, { "type": "Road", "args": [ ], "targetMin": 0.2, "targetMax": 0.4, "weight": 1 } ]
 				},
 				{
 					"sid": "watchtower",
 					"isGuarded": false,
-					"rules":  [ { "type": "MainObject", "args": [ "0" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 1 }, { "type": "Road", "args": [ ], "targetMin": 0.15, "targetMax": 0.30, "weight": 1 } ]
+					"rules": [ { "type": "MainObject", "args": [ "0" ], "targetMin": 0.15, "targetMax": 0.30, "weight": 1 }, { "type": "Road", "args": [ ], "targetMin": 0.15, "targetMax": 0.30, "weight": 1 } ]
 				},
 				{
 					"sid": "market",
 					"isGuarded": false,
-					"rules":  [ { "type": "Road", "args": [ ], "targetMin": 0.2, "targetMax": 0.4, "weight": 1 } ]
+					"rules": [ { "type": "Road", "args": [ ], "targetMin": 0.2, "targetMax": 0.4, "weight": 1 } ]
 				},
 				{
 					"sid": "tavern",
 					"isGuarded": false,
-					"rules":  [ { "type": "Road", "args": [ ], "targetMin": 0.2, "targetMax": 0.4, "weight": 1 } ]
+					"rules": [ { "type": "Road", "args": [ ], "targetMin": 0.2, "targetMax": 0.4, "weight": 1 } ]
 				},
 				{
 					"sid": "stables",
 					"isGuarded": false,
-					"rules":  [ { "type": "Road", "args": [ ], "targetMin": 0.15, "targetMax": 0.30, "weight": 1 } ]
+					"rules": [ { "type": "Road", "args": [ ], "targetMin": 0.15, "targetMax": 0.30, "weight": 1 } ]
 				},
-
 				{
 					"sid": "university"
 				},
 				{
-					"includeLists": 	[ "content_list_building_uncommon_hero_stats" ]
+					"includeLists": [ "content_list_building_uncommon_hero_stats" ]
 				},
 				{
-					"includeLists": 	[ "content_list_building_uncommon_hero_stats" ]
+					"includeLists": [ "content_list_building_uncommon_hero_stats" ]
 				},
 				{
 					"sid": "college_of_wonder"
 				},
-
-
-
 				{
-					"sid": "prison",
-					"variant": 0,
+					"sid": "prison", "variant": 0,
 					"isGuarded": false
 				},
 				{
-					"sid": "prison",
-					"variant": 1
+					"sid": "prison", "variant": 1
 				},
 				{
-					"sid": "prison",
-					"variant": 3
+					"sid": "prison", "variant": 3
 				},
-
 				{
 					"sid": "random_hire_7"
 				},
 				{
 					"sid": "random_hire_6"
 				},
-
 				{
-					"includeLists": 	[ "content_list_building_random_hires" ]
+					"includeLists": [ "content_list_building_random_hires" ]
 				},
 				{
-					"includeLists": 	[ "content_list_building_random_hires" ]
+					"includeLists": [ "content_list_building_random_hires" ]
 				},
 				{
-					"includeLists": 	[ "content_list_building_random_hires" ]
+					"includeLists": [ "content_list_building_random_hires" ]
 				},
 				{
-					"includeLists": 	[ "content_list_building_uncommon_guarded_units_banks" ]
+					"includeLists": [ "content_list_building_uncommon_guarded_units_banks" ]
 				},
 				{
-					"includeLists": 	[ "content_list_building_uncommon_guarded_units_banks" ]
+					"includeLists": [ "content_list_building_uncommon_guarded_units_banks" ]
 				},
 				{
-					"includeLists": 	[ "content_list_building_uncommon_guarded_units_banks" ]
+					"includeLists": [ "content_list_building_uncommon_guarded_units_banks" ]
 				},
-
 				{
 					"sid": "random_item_legendary"
 				},
@@ -1497,83 +1587,68 @@
 				{
 					"sid": "random_item_epic"
 				},
-
 				{
-					"sid": "pandora_box",
-					"variant": 0
+					"sid": "pandora_box", "variant": 36
 				},
 				{
-					"sid": "pandora_box",
-					"variant": 1
+					"sid": "pandora_box", "variant": 37
 				},
 				{
-					"sid": "pandora_box",
-					"variant": 2
-				},
-
-				{
-					"sid": "pandora_box",
-					"variant": 4
+					"sid": "pandora_box", "variant": 38
 				},
 				{
-					"sid": "pandora_box",
-					"variant": 5
+					"sid": "pandora_box", "variant": 40
 				},
 				{
-					"sid": "pandora_box",
-					"variant": 6
-				},
-
-				{
-					"sid": "pandora_box",
-					"variant": 8
+					"sid": "pandora_box", "variant": 41
 				},
 				{
-					"sid": "pandora_box",
-					"variant": 9
+					"sid": "pandora_box", "variant": 42
 				},
 				{
-					"sid": "pandora_box",
-					"variant": 10
+					"sid": "pandora_box", "variant": 44
 				},
 				{
-					"sid": "pandora_box",
-					"variant": 11
+					"sid": "pandora_box", "variant": 45
 				},
 				{
-					"sid": "pandora_box",
-					"variant": 12
+					"sid": "pandora_box", "variant": 46
 				},
-
 				{
-					"sid": "mine_wood",
-					"isMine": true,
-					"rules":  [ { "type": "Crossroads", "args": [ ], "targetMin": 0.1, "targetMax": 0.3, "weight": 1 } ]
+					"sid": "pandora_box", "variant": 47
+				},
+				{
+					"sid": "pandora_box", "variant": 48
 				},
 				{
 					"sid": "mine_wood",
 					"isMine": true,
-					"rules":  [ { "type": "Sid", "args": [ "mine_wood" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
+					"rules": [ { "type": "Crossroads", "args": [ ], "targetMin": 0.1, "targetMax": 0.3, "weight": 1 } ]
+				},
+				{
+					"sid": "mine_wood",
+					"isMine": true,
+					"rules": [ { "type": "Sid", "args": [ "mine_wood" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
 				},
 				{
 					"sid": "mine_ore",
 					"isMine": true,
-					"rules":  [ { "type": "Crossroads", "args": [ ], "targetMin": 0.1, "targetMax": 0.3, "weight": 1 } ]
+					"rules": [ { "type": "Crossroads", "args": [ ], "targetMin": 0.1, "targetMax": 0.3, "weight": 1 } ]
 				},
 				{
 					"sid": "mine_ore",
 					"isMine": true,
-					"rules":  [ { "type": "Sid", "args": [ "mine_ore" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 }  ]
+					"rules": [ { "type": "Sid", "args": [ "mine_ore" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
 				},
 				{
 					"sid": "mine_gold",
 					"isMine": true,
-					"rules":  [ { "type": "Crossroads", "args": [ ], "targetMin": 0.1, "targetMax": 0.3, "weight": 1 } ]
+					"rules": [ { "type": "Crossroads", "args": [ ], "targetMin": 0.1, "targetMax": 0.3, "weight": 1 } ]
 				},
 				{
 					"sid": "mine_gold",
 					"isMine": true,
-					"rules":  [ { "type": "Sid", "args": [ "mine_gold" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
+					"rules": [ { "type": "Sid", "args": [ "mine_gold" ], "targetMin": 0.5, "targetMax": 0.5, "weight": 1 } ]
 				},
 				{
 					"sid": "mine_crystals",
@@ -1601,32 +1676,50 @@
 			"name": "content_limits_center",
 			"limits":
 			[
-				{
-					"sid": "watchtower",
-					"variant": -1,
-					"maxCount": 0
-				},
-				
-				{
-					"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ],
-					"content": [ { "sid": "dragon_utopia" }, { "sid": "unstable_ruins" } ],
-					"maxCount": 12
-				},
-				{
-					"sid": "chimerologist",
-					"variant": -1,
-					"maxCount": 2
-				},
-				{
-					"sid": "crystal_trail",
-					"variant": -1,
-					"maxCount": 4
-				},
+				{ "sid": "beer_fountain",		"maxCount": 1 },
+				{ "sid": "quixs_path",			"maxCount": 1 },
+				{ "sid": "mysterious_stone",	"maxCount": 1 },
+				{ "sid": "pile_of_books",		"maxCount": 1 },
+				{ "sid": "stables",				"maxCount": 1 },
 
-				{
-					"sid": "arena",
-					"maxCount": 3
-				}
+				{ "sid": "crystal_trail",		"maxCount": 4 },
+				{ "sid": "tear_of_truth",		"maxCount": 1 },
+				{ "sid": "fountain",			"maxCount": 2 },
+				{ "sid": "fountain_2",			"maxCount": 2 },
+				{ "sid": "mana_well",			"maxCount": 1 },
+				{ "sid": "huntsmans_camp",		"maxCount": 1 },
+
+				{ "sid": "market",				"maxCount": 1 },
+				{ "sid": "forge",				"maxCount": 1 },
+				{ "sid": "celestial_sphere",	"maxCount": 1 },
+				{ "sid": "arena",				"maxCount": 3 },
+				{ "sid": "sacrificial_shrine",	"maxCount": 1 },
+				{ "sid": "chimerologist",		"maxCount": 2 },
+				{ "sid": "wise_owl",			"maxCount": 3 },
+				{ "sid": "circus",				"maxCount": 2 },
+				{ "sid": "infernal_cirque",		"maxCount": 2 },
+				{ "sid": "university",			"maxCount": 2 },
+				{ "sid": "tree_of_abundance",	"maxCount": 1 },
+				{ "sid": "eternal_dragon",		"maxCount": 1 },
+				{ "sid": "fickle_shrine",		"maxCount": 1 },
+
+				{ "sid": "insaras_eye",			"maxCount": 1 },
+				{ "sid": "watchtower",			"maxCount": 0 },
+				{ "sid": "flattering_mirror",	"maxCount": 1 },
+				{ "sid": "wind_rose",			"maxCount": 1 },
+
+				{ "sid": "pandora_box", "variant": 36, "maxCount": 4 }, { "sid": "pandora_box", "variant": 37, "maxCount": 4 }, { "sid": "pandora_box", "variant": 38, "maxCount": 4 }, { "sid": "pandora_box", "variant": 39, "maxCount": 4 },
+				{ "sid": "pandora_box", "variant": 40, "maxCount": 4 }, { "sid": "pandora_box", "variant": 41, "maxCount": 4 }, { "sid": "pandora_box", "variant": 42, "maxCount": 4 }, { "sid": "pandora_box", "variant": 43, "maxCount": 4 },
+
+				{ "sid": "pandora_box", "variant": 44, "maxCount": 4 }, { "sid": "pandora_box", "variant": 45, "maxCount": 4 }, { "sid": "pandora_box", "variant": 46, "maxCount": 4 }, { "sid": "pandora_box", "variant": 47, "maxCount": 4 },
+				{ "sid": "pandora_box", "variant": 48, "maxCount": 4 }, { "sid": "pandora_box", "variant": 49, "maxCount": 4 }, { "sid": "pandora_box", "variant": 50, "maxCount": 4 },
+
+				{ "sid": "pandora_box", "variant": 51, "maxCount": 4 }, { "sid": "pandora_box", "variant": 52, "maxCount": 4 }, { "sid": "pandora_box", "variant": 53, "maxCount": 4 }, { "sid": "pandora_box", "variant": 54, "maxCount": 4 },
+
+				{ "sid": "pandora_box", "variant": 55, "maxCount": 4 }, { "sid": "pandora_box", "variant": 56, "maxCount": 4 }, { "sid": "pandora_box", "variant": 57, "maxCount": 4 }, { "sid": "pandora_box", "variant": 58, "maxCount": 4 },
+				{ "sid": "pandora_box", "variant": 59, "maxCount": 4 },
+
+				{ "includeLists": [ "basic_content_list_building_guarded_resource_banks_tier_3" ], "content": [ { "sid": "dragon_utopia" }, { "sid": "unstable_ruins" } ], "maxCount": 12 }
 			]
 		},
 
@@ -1634,77 +1727,71 @@
 			"name": "content_limits_spawn",
 			"limits":
 			[
-				{
-					"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ],
-					"content": [ { "sid": "dragon_utopia" }, { "sid": "unstable_ruins" } ],
-					"maxCount": 4
-				},
+				{ "sid": "beer_fountain",		"maxCount": 1 },
+				{ "sid": "quixs_path",			"maxCount": 1 },
+				{ "sid": "mysterious_stone",	"maxCount": 1 },
+				{ "sid": "pile_of_books",		"maxCount": 1 },
+				{ "sid": "stables",				"maxCount": 1 },
 
-				{
-					"includeLists": 	[ "basic_content_list_building_hero_buff_tier_1" ],
-					"maxCount": 6
-				},
+				{ "sid": "crystal_trail",		"maxCount": 1 },
+				{ "sid": "tear_of_truth",		"maxCount": 1 },
+				{ "sid": "fountain",			"maxCount": 2 },
+				{ "sid": "fountain_2",			"maxCount": 2 },
+				{ "sid": "mana_well",			"maxCount": 1 },
+				{ "sid": "huntsmans_camp",		"maxCount": 1 },
 
-				{
-					"includeLists": 	[ "basic_content_list_building_guarded_units_banks" ],
-					"maxCount": 12
-				},				
-				{
-					"sid": "point_of_balance",
-					"variant": -1,
-					"maxCount": 6
-				},
+				{ "sid": "market",				"maxCount": 1 },
+				{ "sid": "forge",				"maxCount": 1 },
+				{ "sid": "celestial_sphere",	"maxCount": 1 },
+				{ "sid": "arena",				"maxCount": 1 },
+				{ "sid": "sacrificial_shrine",	"maxCount": 1 },
+				{ "sid": "chimerologist",		"maxCount": 1 },
+				{ "sid": "wise_owl",			"maxCount": 3 },
+				{ "sid": "circus",				"maxCount": 2 },
+				{ "sid": "infernal_cirque",		"maxCount": 2 },
+				{ "sid": "university",			"maxCount": 2 },
+				{ "sid": "tree_of_abundance",	"maxCount": 1 },
+				{ "sid": "eternal_dragon",		"maxCount": 1 },
+				{ "sid": "fickle_shrine",		"maxCount": 1 },
 
-				{
-					"sid": "prison",
-					"variant": -1,
-					"maxCount": 4
-				},
+				{ "sid": "insaras_eye",			"maxCount": 2 },
+				{ "sid": "watchtower",			"maxCount": 1 },
+				{ "sid": "flattering_mirror",	"maxCount": 1 },
+				{ "sid": "wind_rose",			"maxCount": 1 },
 
+				{ "sid": "pandora_box", "variant": 36, "maxCount": 4 }, { "sid": "pandora_box", "variant": 37, "maxCount": 4 }, { "sid": "pandora_box", "variant": 38, "maxCount": 4 }, { "sid": "pandora_box", "variant": 39, "maxCount": 4 },
+				{ "sid": "pandora_box", "variant": 40, "maxCount": 4 }, { "sid": "pandora_box", "variant": 41, "maxCount": 4 }, { "sid": "pandora_box", "variant": 42, "maxCount": 4 }, { "sid": "pandora_box", "variant": 43, "maxCount": 4 },
 
-				{
-					"sid": "arena",
-					"variant": -1,
-					"maxCount": 1
-				},
-				{
-					"sid": "sacrificial_shrine",
-					"variant": -1,
-					"maxCount": 1
-				},
-				{
-					"sid": "chimerologist",
-					"variant": -1,
-					"maxCount": 1
-				},
+				{ "sid": "pandora_box", "variant": 44, "maxCount": 4 }, { "sid": "pandora_box", "variant": 45, "maxCount": 4 }, { "sid": "pandora_box", "variant": 46, "maxCount": 4 }, { "sid": "pandora_box", "variant": 47, "maxCount": 4 },
+				{ "sid": "pandora_box", "variant": 48, "maxCount": 4 }, { "sid": "pandora_box", "variant": 49, "maxCount": 4 }, { "sid": "pandora_box", "variant": 50, "maxCount": 4 },
 
-				{
-					"sid": "insaras_eye",
-					"variant": -1,
-					"maxCount": 2
-				},
+				{ "sid": "pandora_box", "variant": 51, "maxCount": 4 }, { "sid": "pandora_box", "variant": 52, "maxCount": 4 }, { "sid": "pandora_box", "variant": 53, "maxCount": 4 }, { "sid": "pandora_box", "variant": 54, "maxCount": 4 },
 
-				{
-					"sid": "crystal_trail",
-					"variant": -1,
-					"maxCount": 1
-				},
+				{ "sid": "pandora_box", "variant": 55, "maxCount": 4 }, { "sid": "pandora_box", "variant": 56, "maxCount": 4 }, { "sid": "pandora_box", "variant": 57, "maxCount": 4 }, { "sid": "pandora_box", "variant": 58, "maxCount": 4 },
+				{ "sid": "pandora_box", "variant": 59, "maxCount": 4 },
 
+				{ "includeLists": [ "basic_content_list_building_guarded_resource_banks_tier_3" ], "content": [ { "sid": "dragon_utopia" }, { "sid": "unstable_ruins" } ], "maxCount": 4 },
+				{ "includeLists": [ "basic_content_list_building_hero_buff_tier_1" ], "maxCount": 6 },
+				{ "includeLists": [ "basic_content_list_building_guarded_units_banks" ], "maxCount": 12 },
 
-				{
-					"sid": "watchtower",
-					"variant": -1,
-					"maxCount": 1
-				}
+				{ "sid": "prison", "variant": -1, "maxCount": 4 },
+
+				{ "sid": "point_of_balance",	"variant": -1, "maxCount": 6 }
 			]
 		}
 	],
-	"contentPools": 
-	[
 
-	],
-	"contentLists": 
-	[
+	"contentPools": [],
 
-	]
+	"contentLists": [],
+
+	"orientation":
+	{
+		"mode": "BoundingCircle",
+		"zeroAngleZone": "Spawn-A",
+		"baseAngleMin": 45,
+		"baseAngleMax": 45,
+		"randomAngleAmplitude": 360,
+		"randomAngleStep": 90
+	}
 }
