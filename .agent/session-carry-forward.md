@@ -1,48 +1,61 @@
-# Carry-forward: Batch N NEXT (panel/state organization, review §2.7 + §2.9); Batch M CLOSED
+# Carry-forward: Batch N COMPLETE, awaiting owner review (review §2.7 + §2.9); next: template schema update, then Batch O
 
-Date: 2026-10-14.
+Date: 2026-12-20.
 
-## Batch N brief (read this first)
+## Batch N (COMPLETE, awaiting the owner's review and commit)
 
-**Nothing for Batch N exists yet**: no questions asked, no plan, no baseline. Start with the
-AGENTS.md §3.1 protocol: read, inventory, ask the owner every open question, summarize scope,
-write `.agent/plans/batch-n-<name>.md`, get an independent plan review (GPT-6.1 Sol), owner
-approval, then a fresh full baseline before the first Go edit.
+Plan and source of truth: [batch-n-panel-state-organization.md](plans/batch-n-panel-state-organization.md)
+(owner decisions N1–N20, design D1–D9, review logs, phase summaries, Final Recap, Deployment
+Plan). **Do not start new work before the owner has reviewed and committed.**
 
-**Scope (review [§2.7 and §2.9](backlog/review-gpt-6-astra-09-07.md), owner requests O14 and
-O18; §8 retains both as binding later scope):**
-- **§2.7 / O14:** move the six zone-content getter/setter pairs that
-  [layoutPanelZones.go](../app/gui/panels/layoutPanelZones.go) builds inline for
-  `openZoneContentDialog` (Player, Lowest, Low, Medium, High, Hub; `handleZoneContentDialogClicks`)
-  onto **`app/gui/drivers.State`** (not the domain `EditorState`, not the GUI model), selected
-  by a zone/tier selector. The driver only orchestrates view-state access/update through the
-  existing `UpdateState` path (validation, dirty tracking); no content composition or
-  generation policy. Getters must not leak mutable aliases; dialog cancel stays non-mutating.
-  Mirrored unit tests for every new public driver accessor (all six targets, unrelated rows
-  unchanged, nil/empty, isolation, no-op vs changed, invalid selectors if the API allows them)
-  plus content-dialog GUI flows (open, edit, cancel, Apply).
-- **§2.9 / O18:** move `GeneralPanel`, `LayoutPanel`, `BonusesPanel` into
-  `app/gui/panels/general_panel`, `layout_panel`, `bonuses_panel`; each cohesive section a
-  private struct owning its widgets, click handling and state load/save; the panel composes
-  them. Public panel structs stay reachable through aliases in a new `app/gui/panels/types.go`
-  with thin forwarding constructors. Preview unchanged. Child packages must not import the
-  parent alias package. Preserve appearance, ordering, input behaviour, frame-to-frame widget
-  identity, save/load semantics and public API. Move the tagged `*_testexports.go` methods
-  (`generalPanel_testexports.go`, `layoutPanel_testexports.go`) with their owning structs
-  (methods cannot be declared on aliases of non-local types). Do §2.7 first so the moved
-  Layout sections reuse the driver API instead of recreating closures. Compare
-  `BenchmarkEditorWindow_TabCycling` before/after (GPU benchmark; no global allocation
-  threshold). No golden may move without explanation.
-- The review's §9 N row says: driver accessors first; preserve public panel API, GUI snapshots
-  and state round trips. The Bonuses panel already uses Batch M's typed entries (§2.5 done),
-  so there is no remaining coordination with M.
+**Delivered, with no behaviour change:**
+- **§2.7 / O14.** `drivers.State` owns zone-content access in
+  [stateZoneContent.go](../app/gui/drivers/stateZoneContent.go): `GetPlayerContentRows`,
+  `SetPlayerContentRows`, `GetNeutralContentRows(quality)`, `SetNeutralContentRows(quality,
+  rows)`. The selector is `neutral_zone.Quality` (Highest = Hub) plus the Player pair. Getters
+  return clones; setters clone and go through `UpdateState`; an unknown quality is silent.
+- **§2.9 / O18.** The panels live in `app/gui/panels/general_panel`, `layout_panel` and
+  `bonuses_panel`, each a thin panel over private section structs, one per file (fifteen
+  sections). [types.go](../app/gui/panels/types.go) keeps `panels.GeneralPanel`,
+  `panels.LayoutPanel`, `panels.BonusesPanel` and their constructors. `previewPanel.go`,
+  `window.go` and every dialog are untouched.
+- **Tests.** Driver accessor unit tests; headless unit round trips for the three panels;
+  real-validator integration round trips; 48 zone-content window flows plus a pin of the
+  regrouping quirk; 11 event tests; two new goldens. No existing golden moved.
 
-**Open questions to put to the owner** (non-exhaustive starting list): the selector type and
-where it lives (`app/gui/models`? `internal/models`?), accessor names/signatures, whether
-N ships as one plan with §2.7 then §2.9 phases, the section inventory per panel, how
-`window.go` construction and per-frame save/load coordination change, test-export placement
-after the move, the TabCycling acceptance criterion, and whether the owner again wants
-end-to-end phases with one final review (as M1).
+**End state:** build and `go vet` × 3 clean; unit 195 packages ok; `go test ./test/...` 197 ok;
+both tagged suites ok; 0 `.failure`; lint 0; `wire diff` empty; testlayoutcheck PASS.
+Coverage: total **72.9944% (6260 / 8576)**, comparable set (the packages counted before Batch
+N) **74.7367% (6032 / 8071)**.
+
+**Two numbers the owner accepted:**
+- **Coverage (N18).** The panel unit tests link the panel packages into the unit profile for
+  the first time, so the total fell once from 74.38% to 72.99% with no coverage lost. The floor
+  is 72.13% (Phase 1). CI's coverage-decrease check will flag the PR; that is expected.
+- **Allocations (N20).** `BenchmarkEditorWindow_TabCycling`: no time change, **+26 allocs/op
+  (5459 → 5485)**. Cause: the compiler inlines small section methods that return closures and
+  then stops inlining the widget constructors inside the duplicated closure. No
+  `//go:noinline` hints, by owner decision.
+
+**Recorded for the owner, not assigned:**
+- Opening the zone-content dialog regroups rows stored out of section order (pre-existing, now
+  pinned by a test).
+- `NewLayoutPanel` still takes a `previewHandler` it never reads (pre-existing, kept for API
+  compatibility).
+- The root `go mod tidy -diff` fails (pre-existing, from Batch M).
+- The unit coverage number has about two statements of run-to-run noise in
+  `topologyConnectionService.go` (random topology tests).
+
+**Next, after the owner commits Batch N (owner's order, 2026-12-20):**
+1. **Template schema update for the new game data.** The owner's commit `ed77b5d` (on origin;
+   reverted locally, so the branch is one commit behind) brings 66 example templates with a
+   top-level `descBlocks: { blocks: [ { type, p[] } ] }` object, and the game now has
+   alliances. `TestRmgTemplate_RoundTripAllExamples` decodes strictly and fails on the first
+   unknown field, so more may hide behind it. `data/` and `internal/entities/template_entity`
+   are read-only (AGENTS.md §2.1): inventory every unknown field, propose in chat, edit only
+   after the owner's explicit approval. The owner filed a backlog item in
+   [owner_findings.md](backlog/owner_findings.md).
+2. Batch O (review §2.8, §2.10), then Batch P (§4.1).
 
 ## Batch M (CLOSED, owner commit `f24b1fa`)
 
@@ -172,12 +185,15 @@ else §8 retains as later scope remains **binding**. Do not edit §8.
 
 ## 1. Session goal
 
-**Last session (Batch M, part 3):** Phases 4–6 end to end (C3 semantics, GUI flows, final
-gate, implementation review, docs). The owner reviewed and committed everything (`f24b1fa`)
-and named **Batch N** as next.
+**Last session (Batch N, complete):** review §2.7 (zone-content accessors onto
+`drivers.State`) and §2.9 (General, Layout and Bonuses panels into subpackages with private
+sections), from scoping through the final gate, in one session. Awaiting the owner's review.
 
-**Next session (Batch N):** scope, questions, plan, review and approval for review §2.7 and
-§2.9 (see the Batch N brief above), then implementation per the approved plan.
+**Next session:** nothing until the owner has committed Batch N. Then the template schema
+update for the new game data, then Batch O.
+
+**Session before (Batch M, part 3):** Phases 4–6 end to end; the owner reviewed and committed
+everything (`f24b1fa`), later squash-merged as PR #54 (`2440fa8`).
 
 ### Earlier Batch M sessions
 
@@ -222,6 +238,18 @@ Planned, implemented and verified Batch H (CI/tooling) and Batch I (docs); the o
 released and confirmed both.
 
 ## 2. Fixes applied
+
+### Batch N (this session; Phases 0–1 owner-committed in `7aa20ff`, Phases 2–6 uncommitted)
+
+No bug fixes: a behaviour-preserving reorganization. Details per phase in the plan.
+- [stateZoneContent.go](../app/gui/drivers/stateZoneContent.go): the four accessors (§2.7).
+- [general_panel](../app/gui/panels/general_panel/generalPanel.go),
+  [layout_panel](../app/gui/panels/layout_panel/layoutPanel.go),
+  [bonuses_panel](../app/gui/panels/bonuses_panel/bonusesPanel.go) and
+  [types.go](../app/gui/panels/types.go) (§2.9).
+- Review findings applied to the tests: `Unsettled()` on the Bonuses handler with seven
+  "saved at once" tests, a parent-dialog guard on Manage Rules Apply/Cancel, a whole-snapshot
+  removal check.
 
 ### Batch M Phases 4–6 (session 3, owner-committed in `f24b1fa`; details in the plan's phase summaries)
 
@@ -395,6 +423,22 @@ All are committed in `35e0fab` and **marked FIXED**. They are closed; do not reo
   so redraws always settle, even in the error branch.
 
 ## 3. Features added / changed
+
+### Batch N decisions (owner, 2026-12-20; details N1–N20 in the plan)
+
+- Selector: `neutral_zone.Quality` (Highest = Hub) plus a Player pair; names
+  `Get/SetPlayerContentRows`, `Get/SetNeutralContentRows`; unknown quality silent.
+- Titles and the player flag come from a private table in `layout_panel`
+  (`zoneContentOpener`); `NewZoneContentDialog` unchanged; the dialog stays live-apply.
+- A panel does one `GetStateData` and one `UpdateState` per call and hands the snapshot to its
+  sections; sections hold the driver only for dialogs, status and clone-free scalar readers.
+- Sections: General 4, Layout 8 (one tier struct × 4), Bonuses 3 (one ban list struct × 2,
+  configured by injection). Struct and file names kept; pure helpers moved private.
+- Panel round trips are unit tests (one-time coverage drop accepted, N18).
+- Full window flows for all six targets; two new goldens.
+- Reviews on GPT-6.3 Astra. One owner review at the end (the owner still committed Phases 0–1
+  on their own).
+- +26 allocs/op accepted, no `//go:noinline` (N20).
 
 ### Batch M decisions (owner, committed, settled)
 
@@ -606,6 +650,33 @@ in the tree; the merged code is the reference.
 
 ## 4. File modifications
 
+### Batch N
+
+- **Created (production):** `app/gui/drivers/stateZoneContent.go`; `app/gui/panels/types.go`;
+  `app/gui/panels/general_panel/` (generalPanel, templateSection, heroRestrictionsSection,
+  rulesSection, victoryConditionsSection, generalPanel_testexports);
+  `app/gui/panels/layout_panel/` (layoutPanel, topologySection, connectivitySection,
+  zoneSizesSection, difficultySection, manualZoneEditSection, zonesSection,
+  neutralTierSection, hubTierSection, zoneContentOpener, layoutPanel_testexports);
+  `app/gui/panels/bonuses_panel/` (bonusesPanel, startBonusesSection, valueOverridesSection,
+  banListSection, banListOptions, entryRow).
+- **Deleted (production):** `app/gui/panels/generalPanel.go`, `generalPanel_testexports.go`,
+  `layoutPanel.go`, `layoutPanelTopology.go`, `layoutPanelZones.go`,
+  `layoutPanel_testexports.go`, `bonusesPanel.go`.
+- **Created (tests):** `test/unit/app/gui/drivers/stateZoneContent/` (5 files);
+  `test/unit/app/gui/panels/{general_panel/generalPanel,layout_panel/layoutPanel,bonuses_panel/bonusesPanel}/`
+  (4 files each; first committed in `7aa20ff` one level up, then moved);
+  `test/integration/panelSections_integration_test.go` (untagged),
+  `zoneContentDialog_integration_test.go`, `panelSectionEvents_integration_test.go`;
+  `test/integration/gui/zoneContentDialogSnapshot_integration_test.go` and its two goldens.
+- **Edited (harness):** `test/test_helpers/integration_common/` `appRunnerSemantics.go`
+  (`ButtonRectangles`), `layoutAndZonesTabHandler.go`, `generalTabHandler.go`,
+  `bonusesAndBansTabHandler.go`, `handlerCoordinates.go`; new `zoneContentHandler.go`,
+  `contentRulesHandler.go`.
+- **Edited (docs):** `README.md` (tree line), `.agent/backlog/test_observations.md`,
+  `.agent/backlog/review-gpt-6-astra-09-07.md`, `.agent/backlog/owner_findings.md` (one link
+  target), the plan, this handoff; local memories (gitignored).
+
 **Batch M Phases 0–2 (uncommitted):** exactly the list in §6. Production: `state.go`,
 `stateGeneration.go` (drivers), `app/gui/models/editorState.go`,
 `internal/models/editor_state_model/editorState.go`; tooling: `tools/go.mod`, `tools/go.sum`;
@@ -753,6 +824,19 @@ batches; the review's §0 is the disposition of record).
 (reverted byte-identical), dependencies and `.agent/backlog/owner_findings.md`.
 
 ## 5. Tests added or updated
+
+### Batch N (last run 2026-12-20, after the review fixes: all green)
+
+- `go test ./test/unit/...`: 195 packages ok. `go test ./test/...`: 197 ok.
+  `go test -tags=integration_test ./test/integration/...`: ok.
+  `go test -tags='integration_test,gui' ./test/integration/...`: ok, 0 `.failure`.
+- Unit: 30 driver accessor tests and subtests; panel round trips (General 6 section cases plus
+  9 rule tests, Layout 8 cases, Bonuses 4 cases, each through constructor, load and save).
+- Integration: 14 real-validator section round trips; 48 zone-content flows (8 kinds × 6
+  targets) plus the regrouping pin; 11 event tests.
+- GUI: 2 golden tests (Player content dialog, Manage Rules).
+- Mutation checks, all restored afterwards: broken routing in the old panel (11 failures),
+  broken driver accessors (21), removed immediate save (7).
 
 ### Batch M Phases 3–6 (sessions 2–3)
 
@@ -971,7 +1055,16 @@ in-game behaviour.
 
 ## 6. Git status snapshot
 
-**Current (2026-10-14):** branch **`AD/compact_state`**, HEAD **`f24b1fa`** ("Batch M
+**Current (2026-12-20):** branch **`AD/state_organization`**, HEAD **`7aa20ff`** ("First
+phases intermediate commit": Batch N Phases 0–1 plus the plan and an owner note), then
+`09bd0cb`, `2440fa8` (PR #54, Batches L and M). `origin/AD/state_organization` holds `ed77b5d`
+(new game data) instead of `7aa20ff`: the branch is **ahead 1, behind 1** by the owner's local
+revert. `git status --short --untracked-files=all`: 71 entries, all Batch N Phases 2–6
+(7 production files deleted, 23 created, the moved unit tests, the new driver tests, the
+harness and test edits from the review, README and three backlog docs, the plan, this
+handoff). **Nothing staged.** The assistant performed no Git mutation.
+
+**Previous (2026-10-14, historical):** branch **`AD/compact_state`**, HEAD **`f24b1fa`** ("Batch M
 finished"), then `b686891`, `e3093ba`, `a185dbe`, `ce3f173` (= `origin/AD/compact_state`),
 `58948f9`. The working tree was clean before this handoff refresh; the only uncommitted
 changes are this file and the review document's Batch M commit references. Not yet pushed
@@ -1022,6 +1115,19 @@ fixtures under `test/test_helpers/testdata/`.
 unstaging, commit, push, stash, branch switch or worktree change.**
 
 ## 7. Rejections / things the user declined
+
+- **Batch N (owner choices; the alternatives were declined):**
+  - a new selector enum in `app/gui/models` or in `editor_state_model`; `(rows, ok)` results;
+    selector methods for titles; changing `NewZoneContentDialog`; real Cancel/Apply on the
+    content dialog; sections that each call `UpdateState`; three General sections; a coarse
+    Layout split; four separate Bonuses structs; a kind enum for the ban list; short struct
+    names; promoting the pure helpers; integration-only panel round trips; untagged
+    integration round trips to keep the coverage percentage (the owner chose unit tests and
+    the one-time drop); layout-context unit tests; routing-only flows for five targets; no new
+    goldens; GPT-6.1 Sol as reviewer; `//go:noinline` hints.
+  - Dropped by the assistant, unopposed: unit tests for the three forwarding constructors in
+    `types.go` (they would link `previewPanel.go` into coverage).
+  - Plan reviews: all 18 findings applied. Implementation review: all 3 applied.
 
 - **Batch M planning (owner choices; the alternatives were declined):**
   - owner review per phase (chose one end review); expanded live model; overrides against a
@@ -1191,9 +1297,10 @@ Retained owner decisions for later work:
 - §2.4/O11: investigate live state and persistence first; compare exact-base reconstruction against regenerated untouched zones plus deltas. Cover identity, randomness, upgrades, defaults, derived fields, migration and measured size/performance. Owner approves feasibility before representation changes.
 - §2.5/O12: structured entries following BonusEntry; bans carry SID, overrides SID/GuardValue, preserve semantics and Variant=-1. Legacy/UI text parsing stays at boundaries.
 - §2.6/O13: section current groups except TemplateIdentity, MapSettings and SchemaOptions remain flat. Coordinate migration with §2.5 and approved §2.4 outcome; retain supported legacy loading. Section keys need planning.
-- §2.7/O14: all six zone-content accessors on drivers.State, replacing panel callbacks with zone/tier selection; retain validation, dirty tracking and snapshot isolation.
+- §2.7/O14: **delivered in Batch N** (awaiting owner review).
 - §2.8/O16: rename services/zones to zone_services and nested interfaces to zone_service_interfaces, updating imports/tests/links/generated wiring without behavior change.
-- §2.9/O18: General/Layout/Bonuses named subpackages with private cohesive sections and public aliases/constructor compatibility; Preview unchanged.
+- §2.9/O18: **delivered in Batch N** (awaiting owner review).
+- New, owner 2026-12-20: update `internal/entities/template_entity` for the game's new template data (`descBlocks`, alliances) right after Batch N; read-only schema, owner approval required.
 - §2.10/O19: public GeneratorConfig lookup preserving Highest→Hub, unknown→nil and read-only borrowed-row semantics.
 - §4.1/O20: permitted production Vec2 audit, equivalent methods, justified tested additions, numerical and hot-path behavior preserved.
 - §2.2: zone-content DTO removal reopened; bonuses exception remains accepted. Replacement row/result API and full-exception versus single-seam scope still need approval.
@@ -1203,25 +1310,18 @@ Other pending decisions: arena/manual invalidation and effective-mode aliases (�
 
 ## 9. Next recommended actions
 
-**Batch N is next** (review §2.7, §2.9). In order:
-1. Read [AGENTS.md](../AGENTS.md), the Batch N brief at the top of this file, review §2.7,
-   §2.9 and §9's N row, and §8 below (O14 and O18 are binding).
-2. Confirm `git status --short` and HEAD (`f24b1fa` plus this handoff refresh unless the owner
-   committed more). Never stage or commit.
-3. Inventory with a cheap read-only subagent: `app/gui/panels/*` (sections, widgets,
-   load/save closures, click handlers), `app/gui/editor/window.go` (construction, per-frame
-   save/load), `drivers.State.UpdateState`, the zone-content dialog, the two panel
-   `*_testexports.go` files and every test/harness that uses them
-   (`test/test_helpers/integration_common/`, `test/integration/gui/`, `test/performance/`).
-4. Ask the owner every open question (§3.1); summarize scope; write the plan; GPT-6.1 Sol
-   review; owner approval.
-5. Baseline: build, vet × 3, coverage (current 74.38%, 5985 / 8047), `./test/...`, both
-   tagged suites (0 `.failure`), GPU-free benchmarks and the GPU `TabCycling` benchmark,
-   testlayoutcheck, gofmt, lint after cache clean, `wire diff`.
-6. Implement §2.7 first, then §2.9, per the approved plan.
+**Batch N is complete.** In order:
+1. **Owner:** review the working tree against the plan's Phase 2–6 summaries and commit.
+   `.agent/memories/batch-n/gate.ps1 -Phase recheck` re-runs the whole gate (GPU needed).
+2. Follow the plan's **Deployment Plan** (push, PR; CI's coverage-decrease check will flag
+   the PR by design, N18).
+3. **Template schema update** for the new game data (`descBlocks`, alliances): restore
+   `ed77b5d`'s data, inventory every unknown field in the 66 examples, propose the
+   `template_entity` change in chat, edit only after the owner's explicit approval.
+4. Batch O (review §2.8, §2.10), then Batch P (§4.1).
 
-**Owner follow-ups (not Batch N):** push/merge Batch M per its Deployment Plan; decide on the
-root `go mod tidy -diff` failure. Later batches: O (§2.8, §2.10), P (§4.1).
+**Owner follow-ups (not assigned):** the root `go mod tidy -diff` failure; the content
+dialog's regrouping on open; `NewLayoutPanel`'s unread `previewHandler`.
 
 ### Batch M closing actions (historical)
 
@@ -1287,24 +1387,43 @@ commits, merges and releases. Native Linux and Steam Deck remain unmeasured.
 > Read [AGENTS.md](../AGENTS.md) first, then [this handoff](session-carry-forward.md). It is
 > self-contained.
 >
-> **Batches A–M are CLOSED** (H–K merged to `master` by PR #50, `8cf9c80`; L committed as
-> `2269e73`/`85752a8`; M committed as `58948f9`/`a185dbe`/`f24b1fa` on `AD/compact_state`,
-> owner-reviewed). Never revisit them.
+> **Batches A–M are CLOSED** (merged to `master` up to PR #54, `2440fa8`). Never revisit them.
 >
-> **Start Batch N:** review §2.7 (zone-content accessors from `LayoutPanel` closures onto
-> `drivers.State`, O14) and §2.9 (General/Layout/Bonuses panels into `general_panel`,
-> `layout_panel`, `bonuses_panel` subpackages with private cohesive sections and public
-> aliases in `app/gui/panels/types.go`, O18). Nothing is planned yet: follow AGENTS.md §3.1
-> (inventory, ask every open question, summarize, plan in `.agent/plans/`, GPT-6.1 Sol review,
-> owner approval, baseline) before any Go edit. The Batch N brief at the top of this handoff
-> lists the scope, constraints and starting questions. Current coverage 74.38% (5985 / 8047),
-> lint 0.
+> **Batch N is COMPLETE and awaits the owner's review.** Phases 0–1 are committed
+> (`7aa20ff`); Phases 2–6 are uncommitted in the working tree. Everything is in
+> [batch-n-panel-state-organization.md](plans/batch-n-panel-state-organization.md): decisions
+> N1–N20, design, review logs, phase summaries, Final Recap and Deployment Plan. Coverage
+> 72.99% total (floor 72.13%, one-time drop accepted), lint 0, every suite green. **Do not
+> start new work before the owner commits.**
 >
-> **State:** branch `AD/compact_state`, HEAD `f24b1fa`, clean apart from this handoff refresh
-> and the review document's commit references. The root module's `go mod tidy -diff` fails
-> (pre-existing, recorded for the owner). Preserve the owner's state exactly.
+> **After that, in the owner's order:** (1) the template schema update for the new game data
+> (`descBlocks`, alliances; `data/` and `internal/entities/template_entity` are read-only, so
+> inventory, propose in chat and wait for explicit approval); (2) Batch O (review §2.8,
+> §2.10); (3) Batch P (§4.1).
 >
-> **Historical (Batch M prompts follow; they no longer direct work).** Their **Traps**, **Hard
+> **Hard rules (AGENTS.md §2), one line each:** never modify `data/`, the template schema or
+> the registry without the owner's explicit approval; keep Windows and Linux working; test
+> every non-trivial change and check coverage before and after; plans are durable files under
+> `.agent/plans/`; never stage, unstage, commit, push, stash or switch branches; never
+> bulk-rewrite; never change or persist the machine-detected output directory.
+>
+> **State:** branch `AD/state_organization`, HEAD `7aa20ff`, ahead 1 and behind 1 of origin
+> (the owner reverted `ed77b5d` locally). 71 uncommitted entries, all Batch N. Nothing staged.
+> Preserve the owner's state exactly.
+>
+> **Batch N traps worth keeping:**
+> - No unit test may import `app/gui/panels` itself (it links `previewPanel.go` into the
+>   coverage denominator); import the subpackages.
+> - Coverage: dedupe profile blocks by file and range keeping the **maximum** count
+>   (`.agent/memories/batch-n/coverage-summary.ps1`).
+> - A comment directly above a type alias is a doc comment and must start with the alias name.
+> - The dialog X has no button semantics: click the measured point
+>   (`dialogCloseButtonPoint`), never `CloseTopDialog()` when the click itself is under test.
+> - Every frame saves all panels first, so read the state on the frame that consumes a click
+>   (`Unsettled()`) when a test has to prove an immediate save.
+> - Here-strings written through .NET drop the final newline: `gofmt -l` afterwards.
+>
+> **Historical (the Batch N start prompt and the Batch M prompts follow; they no longer direct work).** Their **Traps**, **Hard
 > rules** and **Preserve** lists below still apply to Batch N, as do §3 "Settled behavior"
 > (now including Batch M) and the binding later-scope decisions in §8.
 >

@@ -2,7 +2,7 @@ package layoutPanel_test
 
 import (
 	"github.com/Tariomka/hommoe_custom_templates/app/gui/drivers"
-	"github.com/Tariomka/hommoe_custom_templates/app/gui/panels"
+	"github.com/Tariomka/hommoe_custom_templates/app/gui/panels/layout_panel"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/config"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/editor_state_model"
 	"github.com/Tariomka/hommoe_custom_templates/test/test_helpers"
@@ -91,9 +91,9 @@ func newState() *drivers.State {
 		false)
 }
 
-func newPanel(state *drivers.State) *panels.LayoutPanel {
+func newPanel(state *drivers.State) *layout_panel.LayoutPanel {
 	handler := &test_helpers.TemplateHandlerMock{}
-	return panels.NewLayoutPanel(state, handler, handler, handler)
+	return layout_panel.NewLayoutPanel(state, handler, handler, handler)
 }
 
 // settledDefaults returns the default state as the panel itself writes it: the

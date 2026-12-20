@@ -82,7 +82,7 @@ the json.
 
 ---
 
-In [layoutPanelZones.go](../../app/gui/panels/layoutPanelZones.go) instead of creating
+In [layoutPanelZones.go](../../app/gui/panels/layout_panel/zonesSection.go) instead of creating
 setters and getters, make Editor Stage have those setters and getters.
 
 ---

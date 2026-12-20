@@ -46,7 +46,7 @@ Generated template preview:
 │   ├── gui/                                 # Gio desktop GUI
 │   │   ├── program.go                       # Gio app bootstrap + event loop
 │   │   ├── editor/                          # Window, tab strip, toolbar
-│   │   ├── panels/                          # generalPanel / layoutPanel(+Topology,+Zones) / bonusesPanel / previewPanel
+│   │   ├── panels/                          # previewPanel + types.go aliases; general_panel/, layout_panel/, bonuses_panel/ (a private section struct per file)
 │   │   ├── dialogs/                         # Zone content, bonus, item/spell pickers, rule, browse + zone editor dialogs
 │   │   ├── components/                      # Dropdown + segment-button widgets
 │   │   ├── widgets/                         # Reusable buttons, sliders, sections, textboxes…

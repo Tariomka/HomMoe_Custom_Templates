@@ -2,6 +2,11 @@
 
 package integration_common
 
+import "strings"
+
+// zoneContentDialogTitlePrefix starts the title of every zone content dialog.
+const zoneContentDialogTitlePrefix = "Zone Content: "
+
 // The labels the Manage Rules dialog's buttons are addressed by.
 const (
 	addOrUpdateRuleButtonLabel = "+ Add / update"
@@ -29,7 +34,7 @@ func (this *ContentRulesHandler) AddOrUpdateRule() *ContentRulesHandler {
 func (this *ContentRulesHandler) Apply() *ZoneContentHandler {
 	this.runner.tb.Helper()
 	this.runner.ClickButtonIn(contentRulesDialogRect(), applyRulesButtonLabel)
-	return (&ZoneContentHandler{BaseHandler: this.BaseHandler}).settle()
+	return this.returnToContentDialog()
 }
 
 // Cancel presses "Cancel" and lays out the same frames Apply does, so a rule
@@ -37,5 +42,19 @@ func (this *ContentRulesHandler) Apply() *ZoneContentHandler {
 func (this *ContentRulesHandler) Cancel() *ZoneContentHandler {
 	this.runner.tb.Helper()
 	this.runner.ClickButtonIn(contentRulesDialogRect(), cancelRulesButtonLabel)
-	return (&ZoneContentHandler{BaseHandler: this.BaseHandler}).settle()
+	return this.returnToContentDialog()
+}
+
+// returnToContentDialog settles the frames after this dialog closed and fails
+// the test unless the zone content dialog underneath is the one on top again: a
+// button that stopped closing the dialog would otherwise leave the editor state
+// untouched, which is exactly what a cancelled edit looks like.
+func (this *ContentRulesHandler) returnToContentDialog() *ZoneContentHandler {
+	this.runner.tb.Helper()
+	content := (&ZoneContentHandler{BaseHandler: this.BaseHandler}).settle()
+	if title := this.runner.TopDialogTitle(); !strings.HasPrefix(title, zoneContentDialogTitlePrefix) {
+		this.runner.tb.Fatalf("the zone content dialog is not on top after Manage Rules closed, got %q", title)
+	}
+
+	return content
 }

@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/Tariomka/hommoe_custom_templates/app/gui/constants"
-	"github.com/Tariomka/hommoe_custom_templates/app/gui/panels"
+	"github.com/Tariomka/hommoe_custom_templates/app/gui/panels/general_panel"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/editor_state_model"
 	"github.com/brianvoe/gofakeit/v7"
 	"github.com/stretchr/testify/assert"
@@ -20,7 +20,7 @@ func TestWhenTheStateWasResetAfterLoading_SaveWritesTheLoadedValuesBack(t *testi
 			expected := state.GetStateData()
 			section.change(&expected)
 			overwriteState(state, expected)
-			panel := panels.NewGeneralPanel(state)
+			panel := general_panel.NewGeneralPanel(state)
 			state.Reset()
 
 			// Act
@@ -37,7 +37,7 @@ func TestWhenTheTemplateNameHasSurroundingSpaces_ItIsSavedTrimmed(t *testing.T) 
 	// Arrange
 	name := gofakeit.LetterN(10)
 	state := stateWith(func(current *editor_state_model.EditorState) { current.TemplateName = "  " + name + "  " })
-	panel := panels.NewGeneralPanel(state)
+	panel := general_panel.NewGeneralPanel(state)
 
 	// Act
 	panel.SaveToState()
@@ -54,7 +54,7 @@ func TestWhenTheHeroMaximumIsBelowTheMinimum_TheMaximumIsRaisedToIt(t *testing.T
 		current.HeroCountMin = minimum
 		current.HeroCountMax = gofakeit.Number(1, 6)
 	})
-	panel := panels.NewGeneralPanel(state)
+	panel := general_panel.NewGeneralPanel(state)
 
 	// Act
 	panel.SaveToState()
@@ -69,7 +69,7 @@ func TestWhenTheVictoryIsHoldCity_CityHoldIsSavedEnabled(t *testing.T) {
 	state := stateWith(func(current *editor_state_model.EditorState) {
 		current.VictoryCondition = constants.GetVictoryConditionValues().HoldCity.ID
 	})
-	panel := panels.NewGeneralPanel(state)
+	panel := general_panel.NewGeneralPanel(state)
 
 	// Act
 	panel.SaveToState()
@@ -84,7 +84,7 @@ func TestWhenTheVictoryIsTournament_TournamentIsSavedEnabled(t *testing.T) {
 	state := stateWith(func(current *editor_state_model.EditorState) {
 		current.VictoryCondition = constants.GetVictoryConditionValues().Tournament.ID
 	})
-	panel := panels.NewGeneralPanel(state)
+	panel := general_panel.NewGeneralPanel(state)
 
 	// Act
 	panel.SaveToState()
@@ -100,7 +100,7 @@ func TestWhenTheVictoryIsTournament_ThePlayerCountIsSavedAsTwo(t *testing.T) {
 		current.VictoryCondition = constants.GetVictoryConditionValues().Tournament.ID
 		current.PlayerCount = gofakeit.Number(3, 8)
 	})
-	panel := panels.NewGeneralPanel(state)
+	panel := general_panel.NewGeneralPanel(state)
 
 	// Act
 	panel.SaveToState()

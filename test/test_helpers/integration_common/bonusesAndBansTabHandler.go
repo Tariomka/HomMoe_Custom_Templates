@@ -17,6 +17,20 @@ const (
 // handler.
 type BonusesAndBansTabHandler struct {
 	*BaseHandler
+
+	// isUnsettled makes every action stop on the frame that consumes its last
+	// click, see Unsettled.
+	isUnsettled bool
+}
+
+// Unsettled returns a handler whose actions end on the very frame that consumes
+// their last click, without the frame that normally follows. Every frame starts
+// by saving all panels, so that following frame would put a change into the
+// editor state whether or not the tab saved it itself; a test that has to tell
+// the two apart reads the state straight after an unsettled action.
+func (this *BonusesAndBansTabHandler) Unsettled() *BonusesAndBansTabHandler {
+	this.runner.tb.Helper()
+	return &BonusesAndBansTabHandler{BaseHandler: this.BaseHandler, isUnsettled: true}
 }
 
 // AddDefaultBonus opens the bonus picker and confirms the bonus it offers when
@@ -28,8 +42,7 @@ func (this *BonusesAndBansTabHandler) AddDefaultBonus() *BonusesAndBansTabHandle
 	this.runner.ClickButtonIn(bonusesPanelRect(), addBonusButtonLabel)
 	this.runner.NextFrame()
 	this.runner.ClickButton(confirmBonusButtonLabel)
-	this.runner.NextFrame()
-	this.commit()
+	this.settle()
 	return this
 }
 
@@ -59,7 +72,7 @@ func (this *BonusesAndBansTabHandler) OverrideGuardValue(sid string) *BonusesAnd
 func (this *BonusesAndBansTabHandler) RemoveEntry(index int) *BonusesAndBansTabHandler {
 	this.runner.tb.Helper()
 	this.runner.ClickNthButtonIn(bonusesPanelRect(), removeEntryButtonLabel, index)
-	this.commit()
+	this.settle()
 	return this
 }
 
@@ -75,6 +88,17 @@ func (this *BonusesAndBansTabHandler) pickThrough(openLabel string, id string) *
 	this.runner.NextFrame()
 	this.runner.ConfirmTopPicker()
 	this.runner.NextFrame()
-	this.commit()
+	this.settle()
 	return this
+}
+
+// settle lays out the frame that follows an action, unless the handler is
+// unsettled.
+func (this *BonusesAndBansTabHandler) settle() {
+	this.runner.tb.Helper()
+	if this.isUnsettled {
+		return
+	}
+
+	this.commit()
 }

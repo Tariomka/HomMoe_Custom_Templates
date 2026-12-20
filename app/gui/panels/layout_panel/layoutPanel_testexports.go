@@ -1,6 +1,6 @@
 //go:build integration_test
 
-package panels
+package layout_panel
 
 // ScrollPosition ONLY FOR INTEGRATION TEST USE
 // Returns the list's first visible child and its pixel offset, so a test can

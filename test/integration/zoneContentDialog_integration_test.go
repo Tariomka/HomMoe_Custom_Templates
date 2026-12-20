@@ -98,23 +98,24 @@ func TestWhenContentIsAdded_OnlyTheTargetListGrows(t *testing.T) {
 	}
 }
 
-func TestWhenAContentRowIsRemoved_OnlyTheTargetListShrinks(t *testing.T) {
+func TestWhenTheFirstContentRowIsRemoved_OnlyThatRowLeavesTheTargetList(t *testing.T) {
 	t.Parallel()
 	for _, target := range contentTargets() {
-		t.Run("WhenTheTargetIs"+target.name+"_ItLosesOneRow", func(t *testing.T) {
+		t.Run("WhenTheTargetIs"+target.name+"_ItKeepsEveryOtherRow", func(t *testing.T) {
 			t.Parallel()
 			// Arrange
 			runner, tab := newContentSession(t, populateContentLists)
-			before := contentListsOf(runner.CurrentState())
+			expected := contentListsOf(runner.CurrentState())
+			rows := target.rows(&expected)
+			require.Greater(t, len(*rows), 1, "precondition: the first row is not the only one")
+			*rows = (*rows)[1:]
 			dialog := target.open(tab)
 
 			// Act
 			dialog.RemoveRow(0)
 
 			// Assert
-			assert.Equal(t,
-				contentDelta{Changed: []string{target.name}, Growth: -1, Unsaved: true},
-				contentDeltaBetween(before, contentListsOf(runner.CurrentState()), target, runner.IsUnsaved()))
+			assert.Equal(t, expected, contentListsOf(runner.CurrentState()))
 		})
 	}
 }
@@ -301,19 +302,28 @@ func contentDeltaBetween(before, after contentLists, target contentTarget, unsav
 	return delta
 }
 
-// populateContentLists gives every neutral tier and the Hub one row no other
-// list holds, in the order the dialog itself keeps rows in, on a topology and
+// populateContentLists gives every neutral tier and the Hub two rows, starting
+// with one no other list starts with, in the order the dialog itself keeps rows in, on a topology and
 // in a mode that show all six content buttons. A getter wired to the wrong
 // tier would then show, and write back, another tier's row.
 func populateContentLists(state *editor_state_model.EditorState) {
 	state.TemplateName = "Zone Content Flows"
 	state.Topology = config.TopologyGeometricHub
 	state.AdvancedMode = true
-	state.LowestNeutralContentRows = []editor_state_model.ZoneContentRow{{Sid: "mine_wood", Count: 1, IsMine: true}}
-	state.LowNeutralContentRows = []editor_state_model.ZoneContentRow{{Sid: "mine_ore", Count: 1, IsMine: true}}
-	state.MediumNeutralContentRows = []editor_state_model.ZoneContentRow{{Sid: "mine_gold", Count: 1, IsMine: true}}
-	state.HighNeutralContentRows = []editor_state_model.ZoneContentRow{{Sid: "mine_crystals", Count: 1, IsMine: true}}
-	state.HubZoneContentRows = []editor_state_model.ZoneContentRow{{Sid: "mine_mercury", Count: 1, IsMine: true}}
+	state.LowestNeutralContentRows = newMineRows("mine_wood", "mine_ore")
+	state.LowNeutralContentRows = newMineRows("mine_ore", "mine_gold")
+	state.MediumNeutralContentRows = newMineRows("mine_gold", "mine_crystals")
+	state.HighNeutralContentRows = newMineRows("mine_crystals", "mine_mercury")
+	state.HubZoneContentRows = newMineRows("mine_mercury", "mine_gemstones")
+}
+
+func newMineRows(sids ...string) []editor_state_model.ZoneContentRow {
+	rows := make([]editor_state_model.ZoneContentRow, 0, len(sids))
+	for _, sid := range sids {
+		rows = append(rows, editor_state_model.ZoneContentRow{Sid: sid, Count: 1, IsMine: true})
+	}
+
+	return rows
 }
 
 // newContentSession opens a window on a saved document holding the state

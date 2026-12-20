@@ -18,10 +18,11 @@ done, fill in **Final Recap** and **Deployment Plan**.
 Read [AGENTS.md](../../AGENTS.md) and [the handoff](../session-carry-forward.md) first.
 Batches A–M are closed; never revisit them. Raw artifacts (baselines, benchmark output,
 coverage profiles, per-phase working-tree inventories) go to gitignored
-`.agent/memories/batch-n/` (the owner's `air` watcher can wipe `tmp/`). The owner reviews and
-commits **once, at the end** (N14): run every phase in order, keep each phase green, and do not
-stop for commits between phases. Never stage, commit, stash or switch branches. Files are moved
-in the working tree only (never `git mv`, it stages).
+`.agent/memories/batch-n/` (the owner's `air` watcher can wipe `tmp/`). The owner reviews
+**once, at the end** (N14): run every phase in order, keep each phase green, and do not stop
+for commits between phases. The owner may still commit on their own in between (`7aa20ff`
+holds Phases 0–1); carry on from the new HEAD. Never stage, commit, stash or switch branches.
+Files are moved in the working tree only (never `git mv`, it stages).
 
 Scoping is finished and the owner confirmed the read-back (2026-12-20). Do not re-ask the
 decisions below.
@@ -48,6 +49,7 @@ decisions below.
 | N16 | Two **new** goldens: the open Player content dialog and the Manage Rules dialog. No existing golden may move. |
 | N17 | Plan and implementation reviews run on **GPT-6.3 Astra** (this replaces GPT-6.1 Sol for this batch's reviews). |
 | N18 | **Coverage (decided after the plan review).** The panel round trips stay mirrored unit tests (N12), although they link the panel packages into the unit coverage denominator for the first time. The owner accepts the resulting **one-time percentage drop** (estimated 74.4% → 72–73%, no real coverage lost). The new floor is what Phase 1 measures. CI's coverage-decrease check will flag the PR; that is expected. |
+| N20 | **Allocations (decided at hand-back).** `BenchmarkEditorWindow_TabCycling` gained 26 allocations per operation (+0.5%), caused by the compiler inlining small section methods that return closures. The owner chose to **leave the code clean**: no `//go:noinline` hints. |
 | N19 | The broken link in [owner_findings.md](../backlog/owner_findings.md) (line 85, to `layoutPanelZones.go`) is repaired by target only, no wording change. |
 
 Accepted assumptions (owner raised no objection):
@@ -116,6 +118,19 @@ The reviewer also confirmed the test placement and tagging (untagged production-
 trips, `integration_test` for the window flows, `integration_test && gui` for the goldens) and
 that the phase-by-phase package moves stay buildable.
 
+**Implementation review, GPT-6.3 Astra, 2026-12-20: APPROVE WITH FINDINGS.** No behavioural
+difference found in General, Layout or Bonuses, nor in the driver accessors; build and vet
+clean under the three tag sets; the moved unit tests match their originals apart from the
+import path and qualifier. Three medium findings, all about test strength, all applied:
+
+| # | Finding | Resolution |
+| --- | --- | --- |
+| 1 | The Bonuses event tests settled an extra frame, and every frame saves all panels, so a missing immediate save could not fail them. | `BonusesAndBansTabHandler.Unsettled()` ends an action on the frame that consumes its last click; seven "at once" tests read the state there. With `onChanged()` removed from the three section files all seven fail. |
+| 2 | The Manage Rules Cancel flow would also pass if Cancel stopped closing the dialog. | `ContentRulesHandler.Apply` and `Cancel` now fail the test unless a zone content dialog is on top again. |
+| 3 | The removal flow checked only the list and its length, not which row left. | The fixture holds two rows per tier; the test compares the whole expected snapshot with the first row removed. |
+
+The stale cross-reference in `generalPanel_testexports.go` was reworded.
+
 ## Coverage rule (N18)
 
 `-coverpkg=./internal/...,./app/...` counts only packages linked into a unit-test binary. No
@@ -148,7 +163,7 @@ total once no unit test imports it.
 ## Inventory (verified 2026-12-20)
 
 **Zone-content access today.**
-[layoutPanelZones.go](../../app/gui/panels/layoutPanelZones.go) `handleZoneContentDialogClicks`
+`layoutPanelZones.go` (now [zonesSection.go](../../app/gui/panels/layout_panel/zonesSection.go)) `handleZoneContentDialogClicks`
 is an exclusive `switch` over six buttons. Each case passes a title, an `isPlayerTier` flag and
 an inline getter/setter pair to `openZoneContentDialog`, which reads through
 `state.GetStateData()` and writes through `state.UpdateState`.
@@ -180,11 +195,10 @@ last generation's snapshot, and notes transitions. `GetStateData` returns a deep
 distinguished there; the persistence boundary keeps its own explicit-empty handling for Player
 rows and is not touched.
 
-**Panels.** [generalPanel.go](../../app/gui/panels/generalPanel.go) (136 statements),
-[layoutPanel.go](../../app/gui/panels/layoutPanel.go) with
-[layoutPanelTopology.go](../../app/gui/panels/layoutPanelTopology.go) and
-[layoutPanelZones.go](../../app/gui/panels/layoutPanelZones.go) (155 together),
-[bonusesPanel.go](../../app/gui/panels/bonusesPanel.go) (171) and
+**Panels.** `generalPanel.go` (136 statements, now [general_panel](../../app/gui/panels/general_panel/generalPanel.go)),
+`layoutPanel.go` with `layoutPanelTopology.go` and `layoutPanelZones.go` (155 together, now
+[layout_panel](../../app/gui/panels/layout_panel/layoutPanel.go)),
+`bonusesPanel.go` (171, now [bonuses_panel](../../app/gui/panels/bonuses_panel/bonusesPanel.go)) and
 [previewPanel.go](../../app/gui/panels/previewPanel.go) (84). Every panel does one
 `UpdateState` per `SaveToState`, and `Window.save` calls all three on every frame.
 Constructors and load/save need no Gio context. The Layout panel's list has a single child
@@ -688,15 +702,15 @@ again, one commit behind origin) and filed a backlog item; that schema work foll
 | Bonuses `banListSection` × 2 | banned items, banned spells | bans and overrides | ban item, ban spell, remove (existing) |
 
 ## Phase 2: Driver accessors (§2.7)
-Status: Not started
+Status: Complete
 
-- [ ] `stateZoneContent.go` (D1) and its four mirrored unit test files (D8).
-- [ ] `LayoutPanel` (still in `panels`): replace the closure pairs and
+- [x] `stateZoneContent.go` (D1) and its four mirrored unit test files (D8).
+- [x] `LayoutPanel` (still in `panels`): replace the closure pairs and
   `openZoneContentDialog(get, set)` with the driver accessors and a private title lookup (D2).
   Titles, flags, click order and exclusivity unchanged.
-- [ ] Search the tree for the removed helper and for leftover getter/setter closures over
+- [x] Search the tree for the removed helper and for leftover getter/setter closures over
   content rows.
-- [ ] Save the working-tree inventory with content hashes to `.agent/memories/batch-n/phase2/`.
+- [x] Save the working-tree inventory with content hashes to `.agent/memories/batch-n/phase2/`.
 
 ### Verification Plan
 - Build; `go vet` × 3; unit suite; both coverage numbers not below Phase 1; every Phase 1 test
@@ -707,18 +721,50 @@ Status: Not started
   four new unit test files.
 
 ### Phase Summary
-_(write when phase completes)_
+Run 2026-12-20. The owner committed Phases 0–1 as `7aa20ff` ("First phases intermediate
+commit") while this phase was in progress, so the working tree holds Phase 2 only and
+`git status` isolates it. Artifacts in `.agent/memories/batch-n/phase2/`.
+
+**Delivered.**
+
+- [stateZoneContent.go](../../app/gui/drivers/stateZoneContent.go): `GetPlayerContentRows`,
+  `SetPlayerContentRows`, `GetNeutralContentRows(quality)`, `SetNeutralContentRows(quality,
+  rows)` and the private `getNeutralContentRows` mapping (Highest = Hub; `QualityUnknown` and
+  the default branch return nil). Getters read the settings-only clone. The neutral setter
+  returns before `UpdateState` when `neutral_zone.GetQualityFromIndex` does not recognise the
+  quality, so an unknown selector neither changes nor flags anything.
+- `layoutPanelZones.go`: the six closure pairs and `openZoneContentDialog(get, set)` are gone.
+  The exclusive `switch` now calls `openPlayerContentDialog()` or
+  `openNeutralContentDialog(quality)`; titles come from the private
+  `getNeutralContentDialogTitle`. Titles, the player flag, click order and exclusivity are
+  unchanged. Only the driver names the six row lists now (tree search).
+- Unit tests in `test/unit/app/gui/drivers/stateZoneContent/`: the four mirrored files plus a
+  `common_test.go` with the shared fixtures (30 tests and subtests).
+
+**Gate.** Build; `go vet` × 3; unit suite 195 packages ok; `go test ./test/...` 197 ok; tagged
+integration ok; tagged GUI ok; 0 `.failure`; no golden moved; every Phase 1 test green
+unchanged; testlayoutcheck PASS; `gofmt -l` empty; lint 0; `wire diff` empty.
+
+**Coverage.** Total **72.2480% (6222 / 8612)**, above the 72.1317% floor. Comparable
+**74.7367% (6032 / 8071)**, above Phase 0 in statements and percentage. `panels` is 190 / 541
+(five statements fewer: the closures).
+
+**Mutation check.** With the setters' clone removed, Low mapped to the Medium list and an
+unknown quality redirected to High, 21 unit tests and subtests failed. Restored.
+
+**Deviation.** Seven paths instead of the six the plan listed: the shared test fixtures live
+in `common_test.go`, as in the other mirrored test folders.
 
 ## Phase 3: `general_panel` (§2.9)
-Status: Not started
+Status: Complete
 
-- [ ] Create `app/gui/panels/general_panel/` with the files of D4; move the code verbatim into
+- [x] Create `app/gui/panels/general_panel/` with the files of D4; move the code verbatim into
   its sections; move the test export.
-- [ ] Create `panels/types.go` with the `GeneralPanel` alias and `NewGeneralPanel` forwarder;
+- [x] Create `panels/types.go` with the `GeneralPanel` alias and `NewGeneralPanel` forwarder;
   delete `panels/generalPanel.go` and `panels/generalPanel_testexports.go`.
-- [ ] Move the unit tests to `test/unit/app/gui/panels/general_panel/generalPanel/` (D8,
+- [x] Move the unit tests to `test/unit/app/gui/panels/general_panel/generalPanel/` (D8,
   "Moving a panel's unit tests").
-- [ ] Save the working-tree inventory with content hashes to `.agent/memories/batch-n/phase3/`.
+- [x] Save the working-tree inventory with content hashes to `.agent/memories/batch-n/phase3/`.
 
 ### Verification Plan
 - Build; `go vet` × 3; unit; both coverage numbers; tagged integration and GUI (0 `.failure`,
@@ -728,17 +774,52 @@ Status: Not started
   qualifier, and they import `general_panel`, not `panels`.
 
 ### Phase Summary
-_(write when phase completes)_
+Run 2026-12-20 on top of `7aa20ff`. Artifacts in `.agent/memories/batch-n/phase3/`; the gate
+is scripted in `.agent/memories/batch-n/gate.ps1` (`-Phase <name>`), reused by later phases.
+
+**Delivered.** `app/gui/panels/general_panel/` with `generalPanel.go`, `templateSection.go`,
+`heroRestrictionsSection.go`, `rulesSection.go`, `victoryConditionsSection.go` and
+`generalPanel_testexports.go`, exactly as D4. `panels/types.go` holds the `GeneralPanel` alias
+and the `NewGeneralPanel` forwarder. `panels/generalPanel.go` and its test export are deleted.
+The unit tests moved to `test/unit/app/gui/panels/general_panel/generalPanel/`.
+
+**How the coordination is kept.**
+
+- `SaveToState` calls template, hero restrictions and rules (which saves the conditions), then
+  `templateSection.saveAllowedPlayerCount`, inside one `UpdateState`.
+- The panel passes `rules.isPlayerCountLocked()` into the template widget builder when the
+  split widget invokes the column builder, as before.
+- `checkMoreMapSizes.Update(gtx)` stays inside the map-size row; the conditions widget still
+  picks its children when built and runs `updateConditionOptions()` inside the returned widget.
+- `getAllowedPlayerCount` became a package-private function (it never used its receiver).
+
+**Gate.** Build; `go vet` × 3; unit 195 ok; `./test/...` 197 ok; tagged integration ok; tagged
+GUI ok; 0 `.failure`; no golden modified or added; testlayoutcheck PASS; `gofmt -l` empty; lint
+0 after a cache clean; `wire diff` empty. `window.go` and `editorState_integration_test.go`
+are unmodified. Against the Phase 1 copy, the moved tests differ only in the import path and
+the constructor qualifier, and they import `general_panel`.
+
+**Coverage.** Total **72.2332% (6233 / 8629)**, above the 72.1317% floor. Comparable
+**74.7119% (6030 / 8071)**. `general_panel` is 94 / 152; the old `panels` package is down to
+109 / 406.
+
+**Measurement noise.** The comparable set lost two covered statements against Phase 2, both in
+`topologyConnectionService.go` (lines 362 and 391), which the random-topology unit tests reach
+only on some runs. Nothing in Batch N touches that file. Read comparable differences of a
+statement or two against that noise; the rule compares with Phase 0 (5986 / 8048).
+
+**Lint lesson.** A comment directly above an alias is a doc comment and must start with the
+alias name; the explanatory comment in `types.go` is therefore detached by a blank line.
 
 ## Phase 4: `layout_panel` (§2.9)
-Status: Not started
+Status: Complete
 
-- [ ] Create `app/gui/panels/layout_panel/` with the files of D5; lift the Phase 2 lookup into
+- [x] Create `app/gui/panels/layout_panel/` with the files of D5; lift the Phase 2 lookup into
   `zoneContentOpener`; move the test export.
-- [ ] Add the `LayoutPanel` alias and forwarder; delete `layoutPanel.go`,
+- [x] Add the `LayoutPanel` alias and forwarder; delete `layoutPanel.go`,
   `layoutPanelTopology.go`, `layoutPanelZones.go`, `layoutPanel_testexports.go` from `panels`.
-- [ ] Move the unit tests to `test/unit/app/gui/panels/layout_panel/layoutPanel/` (D8).
-- [ ] Save the working-tree inventory with content hashes to `.agent/memories/batch-n/phase4/`.
+- [x] Move the unit tests to `test/unit/app/gui/panels/layout_panel/layoutPanel/` (D8).
+- [x] Save the working-tree inventory with content hashes to `.agent/memories/batch-n/phase4/`.
 
 ### Verification Plan
 - As Phase 3, plus all 36 zone-content flows, the six Reset tests and
@@ -746,16 +827,48 @@ Status: Not started
   green unchanged.
 
 ### Phase Summary
-_(write when phase completes)_
+Run 2026-12-20. Artifacts in `.agent/memories/batch-n/phase4/`.
+
+**Delivered.** `app/gui/panels/layout_panel/` with the eleven files of D5. `panels/types.go`
+gained the `LayoutPanel` alias and the `NewLayoutPanel` forwarder (same four parameters).
+`layoutPanel.go`, `layoutPanelTopology.go`, `layoutPanelZones.go` and
+`layoutPanel_testexports.go` are deleted from `panels`. The unit tests moved to
+`test/unit/app/gui/panels/layout_panel/layoutPanel/`.
+
+**Decisions inside D5.**
+
+- The content-rule handler and the zone-editor handler go straight to the structs that use
+  them (`zoneContentOpener`, `manualZoneEditSection`); the panel no longer stores them. It
+  still stores `previewHandler`, unread, as before.
+- `zonesSection` owns the single `zoneContentOpener` and keeps the exclusive `switch`: Player
+  button first, then `isContentClicked` of Lowest, Low, Medium, High and the Hub. A tier owns
+  its button and its quality; the section that composes the tiers opens the dialog. That keeps
+  the "first button wins, the rest are not polled" behaviour literally.
+- `neutralTierSection.load(noCastle, withCastle, castlesPerZone)` and `getValues()` carry the
+  three values; `zonesSection` maps the twelve state fields.
+- The title lookup moved from Phase 2's private function on the old panel into
+  `zoneContentOpener.go` unchanged.
+- Every evaluation point of D5 is where it was: section widgets are built inside the column
+  closures, conditional rows decide inside their own closures, both Hub conditions read
+  `state.GetTopology()`.
+
+**Gate.** Build; `go vet` × 3; unit 195 ok; `./test/...` 197 ok; tagged integration ok
+(all 48 zone-content flows and the scroll tests unchanged); tagged GUI ok; 0 `.failure`; no
+golden modified or added; testlayoutcheck PASS; `gofmt -l` empty; lint 0 after a cache clean;
+`wire diff` empty. Against the Phase 1 copy the moved tests differ only in `common_test.go`:
+the import path, the constructor qualifier and the named panel type.
+
+**Coverage.** Total **72.2602% (6244 / 8641)**; comparable **74.7367% (6032 / 8071)**.
+`layout_panel` is 92 / 161; the old `panels` package is down to 26 / 257.
 
 ## Phase 5: `bonuses_panel` (§2.9)
-Status: Not started
+Status: Complete
 
-- [ ] Create `app/gui/panels/bonuses_panel/` with the files of D6.
-- [ ] Add the `BonusesPanel` alias and forwarder; delete `panels/bonusesPanel.go`. `panels`
+- [x] Create `app/gui/panels/bonuses_panel/` with the files of D6.
+- [x] Add the `BonusesPanel` alias and forwarder; delete `panels/bonusesPanel.go`. `panels`
   now holds only `types.go` and `previewPanel.go`.
-- [ ] Move the unit tests to `test/unit/app/gui/panels/bonuses_panel/bonusesPanel/` (D8).
-- [ ] Save the working-tree inventory with content hashes to `.agent/memories/batch-n/phase5/`.
+- [x] Move the unit tests to `test/unit/app/gui/panels/bonuses_panel/bonusesPanel/` (D8).
+- [x] Save the working-tree inventory with content hashes to `.agent/memories/batch-n/phase5/`.
 
 ### Verification Plan
 - As Phase 3, plus the Bonuses persistence GUI tests green unchanged.
@@ -763,23 +876,50 @@ Status: Not started
 - No unit test imports `app/gui/panels` any more; total coverage is at or above the Phase 1 floor.
 
 ### Phase Summary
-_(write when phase completes)_
+Run 2026-12-20. Artifacts in `.agent/memories/batch-n/phase5/`.
+
+**Delivered.** `app/gui/panels/bonuses_panel/` with `bonusesPanel.go`,
+`startBonusesSection.go`, `valueOverridesSection.go`, `banListSection.go`, `banListOptions.go`
+and `entryRow.go`. `panels/types.go` gained the `BonusesPanel` alias and forwarder.
+`panels/bonusesPanel.go` is deleted; `panels` now holds only `types.go` and `previewPanel.go`.
+The unit tests moved to `test/unit/app/gui/panels/bonuses_panel/bonusesPanel/`.
+
+**Decisions inside D6.**
+
+- Each section has `handleAddClick` and `handleRemoveClick`; the panel calls the four adds
+  (bonus, items, spells, overrides) and then the four removes in the same order, before it
+  builds the frame's widgets.
+- Each section resizes its own remove-button pool on load and after every change, and calls
+  `onChanged`, which the panel binds to its `SaveToState`.
+- `banListOptions` carries title, add label, empty label, `openPicker` and `describe`; the two
+  option sets are built by `newBannedItemsOptions` and `newBannedSpellsOptions` in the same
+  file, together with `banCategoryColor`.
+- The panel no longer stores the GUI handler; only the start-bonuses section needs it.
+- The row widget and the clickable-pool helpers became package functions in `entryRow.go`.
+
+**Gate.** Build; `go vet` × 3; unit 195 ok; `./test/...` 197 ok; tagged integration ok; tagged
+GUI ok (Bonuses persistence suite unchanged); 0 `.failure`; no golden modified or added;
+testlayoutcheck PASS; `gofmt -l` empty; lint 0; `wire diff` empty. No subpackage imports
+`app/gui/panels`, and no unit test does either.
+
+**Coverage.** Total **72.9944% (6260 / 8576)**: the old `panels` package (Preview) left the
+profile, as predicted. Comparable **74.7367% (6032 / 8071)**. `bonuses_panel` is 42 / 192.
 
 ## Phase 6: Final gate, review and close-out
-Status: Not started
+Status: Complete
 
-- [ ] Full gate after `golangci-lint cache clean`: build, `go vet` × 3,
+- [x] Full gate after `golangci-lint cache clean`: build, `go vet` × 3,
   `go test ./test/unit/... -count=1`, coverage (both numbers), `go test ./test/...`,
   `go test -tags=integration_test ./test/integration/...`,
   `go test -tags='integration_test,gui' ./test/integration/...` (0 `.failure`), GPU-free
   benchmarks, testlayoutcheck, `gofmt -l`, lint 0, `wire diff` empty. Use `-count=1` on the
   first run of a suite only.
-- [ ] TabCycling with the Phase 0 command; compare medians (N13); investigate and explain any
+- [x] TabCycling with the Phase 0 command; compare medians (N13); investigate and explain any
   allocs/op growth or more than 5% ns/op.
-- [ ] Independent implementation review on GPT-6.3 Astra (N17); apply or record every finding.
-- [ ] **Re-run the full gate after the review fixes.**
-- [ ] Documentation (D9).
-- [ ] Fill in Final Recap and Deployment Plan; refresh the handoff.
+- [x] Independent implementation review on GPT-6.3 Astra (N17); apply or record every finding.
+- [x] **Re-run the full gate after the review fixes.**
+- [x] Documentation (D9).
+- [x] Fill in Final Recap and Deployment Plan; refresh the handoff.
 
 ### Verification Plan
 - Comparable coverage at or above Phase 0 in covered statements and percentage; total coverage
@@ -787,7 +927,48 @@ Status: Not started
   one; `git status --short --untracked-files=all` lists only Batch N files; nothing staged.
 
 ### Phase Summary
-_(write when phase completes)_
+Run 2026-12-20. Artifacts in `.agent/memories/batch-n/phase6/` (benchmarks, allocation
+profiles) and `phase6-final/` (the gate after the review fixes).
+
+**Final gate (after the review fixes).** Build; `go vet` × 3; unit 195 packages ok;
+`go test ./test/...` 197 ok; tagged integration ok; tagged GUI ok; **0 `.failure`**; no golden
+modified; testlayoutcheck PASS; `gofmt -l` empty; **lint 0** after a cache clean (exit 0, no
+`level=error`); `wire diff` empty; GPU-free benchmarks PASS.
+
+**Coverage.** Total **72.9944% (6260 / 8576)**, above the Phase 1 floor of 72.1317%.
+Comparable **74.7367% (6032 / 8071)**, above Phase 0's 74.3787% (5986 / 8048) in statements
+and percentage.
+
+**TabCycling (N13), median of 5 × 20 iterations, before → after.**
+
+| | Before (Phase 0) | After |
+| --- | --- | --- |
+| ns/op | 2,348,365 | 2,134,615 |
+| B/op | 1,075,449 | 1,077,818 |
+| allocs/op | 5459 | 5485 |
+
+- ns/op is inside the ±15% run-to-run spread. B/op is inside the spread too (the pre-move
+  sources gave 1,080,277 on a second run).
+- allocs/op is up by 26 in every run. Investigated by exporting the pre-move sources
+  (`git archive 7aa20ff`, removed afterwards) and comparing allocation profiles:
+  - every moved panel function allocates exactly what its predecessor did;
+  - the extra objects are inside shared widget constructors (`NewLabeledRowWidget`,
+    `NewDefaultWidgetSpacer`, the dropdown's label builder, `NewSectionWidget`);
+  - 20 of the 26 disappear when `victoryConditionsSection.getWidget` is marked
+    `//go:noinline` (5465 allocs/op): the compiler inlines that small method into its caller,
+    duplicating its layout closure, and does not inline the widget constructors inside the
+    duplicate, so their closures escape. Building the wrapper inline in the parent did not
+    help;
+  - the remaining 6 are the four Bonuses section widgets, now returned from section methods.
+  The owner chose to leave the code as it is (N20).
+
+**Implementation review.** See the plan review log: approved with three test-strength
+findings, all applied, then the full gate re-run.
+
+**Documentation.** README tree line; `test_observations.md` (panels entry rewritten);
+review document (§2.7 and §2.9 marked fixed with progress notes, §9's N row, the progress
+header, six link targets); `owner_findings.md` link target (N19); this plan's Inventory links;
+the local memories (`ui-layout-panel`, `gui-and-tests`, `tooling-and-shell`); the handoff.
 
 ## Risks and open points
 
@@ -817,7 +998,42 @@ _(write when phase completes)_
 - The root module's `go mod tidy -diff` fails (pre-existing, carried over from Batch M).
 
 ## Final Recap
-_(write when all phases complete: summary of the entire piece of work)_
+Batch N delivers review §2.7 and §2.9 with no behaviour change.
+
+- **§2.7.** `drivers.State` owns the zone-content access: `GetPlayerContentRows`,
+  `SetPlayerContentRows`, `GetNeutralContentRows(quality)`, `SetNeutralContentRows(quality,
+  rows)`, with `neutral_zone.QualityHighest` addressing the Hub. The Layout panel no longer
+  builds getter/setter closures.
+- **§2.9.** The General, Layout and Bonuses panels live in `general_panel`, `layout_panel` and
+  `bonuses_panel`, each a thin panel over private section structs (fifteen sections, one per
+  file). `panels/types.go` keeps the public names and constructors; nothing outside the panels
+  had to change.
+- **Tests.** 30 driver accessor unit tests; headless unit round trips for all three panels;
+  14 real-validator integration round trips; 48 zone-content window flows plus the regrouping
+  pin; 11 event tests (seven of them "saved at once" checks for the Bonuses lists); two new
+  goldens. No existing golden moved.
+- **Numbers.** Lint 0. Total unit coverage 72.99% (6260 / 8576) after the one-time drop the
+  owner accepted (N18); the comparable set rose from 74.38% to 74.74%. TabCycling: no time
+  change, +26 allocations per operation (+0.5%), explained and accepted (N20).
+- **Reviews.** Plan: two rounds (reject, then approve with changes), 18 findings applied.
+  Implementation: approve with three test findings, applied.
+- **Commits.** The owner committed Phases 0–1 as `7aa20ff`. Phases 2–6 are uncommitted in the
+  working tree and await the owner's review.
+
+Not done here, by owner decision: the game's new template data (`descBlocks`, alliances),
+which needs a change to the read-only template schema. It follows Batch N.
 
 ## Deployment Plan
-_(write when all phases complete: step-by-step deployment instructions)_
+1. **Owner review.** Read the working tree against the Phase 2–6 summaries. Worth a look:
+   `app/gui/drivers/stateZoneContent.go`, `app/gui/panels/types.go`, one section of each panel
+   (for the shape), and `test_observations.md`.
+2. **Optional re-check.** `.agent/memories/batch-n/gate.ps1 -Phase recheck` runs the whole gate
+   (build, vet × 3, unit with coverage, the three test suites, layout check, gofmt, lint after
+   a cache clean, `wire diff`). It needs a GPU for the tagged GUI suite.
+3. **Commit** the working tree (owner only). Git will show the three old panel files and their
+   test folders as deleted and the new packages as added.
+4. **Push and open the PR.** CI's coverage-decrease check will flag it: the total falls from
+   74.4% to 73.0% because the panel packages are counted for the first time (N18). The 60%
+   floor is not at risk.
+5. **After merge.** Remove this plan (the owner's doc lifecycle), and pick up the template
+   schema update for the new game data, then Batch O (§2.8, §2.10).

@@ -2,7 +2,7 @@ package bonusesPanel_test
 
 import (
 	"github.com/Tariomka/hommoe_custom_templates/app/gui/drivers"
-	"github.com/Tariomka/hommoe_custom_templates/app/gui/panels"
+	"github.com/Tariomka/hommoe_custom_templates/app/gui/panels/bonuses_panel"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/config"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/editor_state_model"
 	"github.com/Tariomka/hommoe_custom_templates/test/test_helpers"
@@ -51,8 +51,8 @@ func newState() *drivers.State {
 		false)
 }
 
-func newPanel(state *drivers.State) *panels.BonusesPanel {
-	return panels.NewBonusesPanel(state, &test_helpers.TemplateHandlerMock{})
+func newPanel(state *drivers.State) *bonuses_panel.BonusesPanel {
+	return bonuses_panel.NewBonusesPanel(state, &test_helpers.TemplateHandlerMock{})
 }
 
 // overwriteState replaces the whole editor state the driver holds.
