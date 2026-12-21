@@ -9,8 +9,15 @@ type RmgTemplate struct {
 	Description         string `json:"description"`
 	DisplayWinCondition string `json:"displayWinCondition"`
 
+	// Structured lobby description; absent from templates that predate it (AnarchySmall).
+	DescriptionBlocks *DescriptionBlocks `json:"descBlocks,omitempty"`
+
 	SizeX int `json:"sizeX"`
 	SizeZ int `json:"sizeZ"`
+
+	// Alliance setup: one entry per player spawn, and the optional cap on alliances.
+	SpawnInfos        []SpawnInfo `json:"spawnInfos,omitempty"`
+	MaxAlliancesCount int         `json:"maxAlliancesCount,omitempty"`
 
 	ValueOverrides []ValueOverride `json:"valueOverrides,omitempty"`
 
@@ -27,4 +34,5 @@ type RmgTemplate struct {
 	ContentCountLimits []ContentCountLimit `json:"contentCountLimits,omitempty"`
 	ContentPools       []ContentPool       `json:"contentPools"`
 	ContentLists       []ContentList       `json:"contentLists"`
+	MetaContent        []MetaContent       `json:"metaContent,omitempty"`
 }

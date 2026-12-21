@@ -17,15 +17,16 @@
 				{
 					"rollChance": 30,
 					"value": 3000,
+					"aiValue": 9000,
 					"customGuardValue": 2700,
 
 					"guardUnits":
 					[
-						{ "sid": "twinkle", "amount": 12 },
-						{ "sid": "locust", "amount": 12 },
-						{ "sid": "locust", "amount": 12 },	
-						{ "sid": "locust", "amount": 12 },	
-						{ "sid": "twinkle", "amount": 12 }											
+						{ "sid": "twinkle", "amount": 10 },
+						{ "sid": "locust", "amount": 10 },
+						{ "sid": "locust", "amount": 10 },	
+						{ "sid": "locust", "amount": 10 },	
+						{ "sid": "twinkle", "amount": 10 }											
 					],
 
 					"rewardSet":
@@ -54,15 +55,16 @@
 				{
 					"rollChance": 30,
 					"value": 4250,
+					"aiValue": 13000,
 					"customGuardValue": 2700,
 
 					"guardUnits":
 					[
-						{ "sid": "twinkle", "amount": 16 },
-						{ "sid": "locust", "amount": 16 },
-						{ "sid": "locust", "amount": 16 },	
-						{ "sid": "locust", "amount": 16 },	
-						{ "sid": "twinkle", "amount": 16 }										
+						{ "sid": "twinkle", "amount": 13 },
+						{ "sid": "locust", "amount": 13 },
+						{ "sid": "locust", "amount": 13 },	
+						{ "sid": "locust", "amount": 13 },	
+						{ "sid": "twinkle", "amount": 13 }										
 					],
 
 					"rewardSet":
@@ -91,15 +93,16 @@
 				{
 					"rollChance": 25,
 					"value": 5500,
+					"aiValue": 17000,
 					"customGuardValue": 2700,
 
 					"guardUnits":
 					[						
-						{ "sid": "twinkle_upg_alt", "amount": 20 },
-						{ "sid": "locust_upg", "amount": 20 },
-						{ "sid": "locust", "amount": 20 },
-						{ "sid": "locust_upg_alt", "amount": 20 },
-						{ "sid": "twinkle_upg", "amount": 20 }				
+						{ "sid": "twinkle_upg_alt", "amount": 16 },
+						{ "sid": "locust_upg", "amount": 16 },
+						{ "sid": "locust", "amount": 16 },
+						{ "sid": "locust_upg_alt", "amount": 16 },
+						{ "sid": "twinkle_upg", "amount": 16 }				
 					],
 
 					"rewardSet":
@@ -128,15 +131,16 @@
 				{
 					"rollChance": 15,
 					"value": 6750,
+					"aiValue": 20000,
 					"customGuardValue": 2700,
 
 					"guardUnits":
 					[						
-						{ "sid": "twinkle_upg_alt", "amount": 24 },
-						{ "sid": "locust_upg", "amount": 24 },
-						{ "sid": "locust", "amount": 24 },
-						{ "sid": "locust_upg_alt", "amount": 24 },
-						{ "sid": "twinkle_upg", "amount": 24 }		
+						{ "sid": "twinkle_upg_alt", "amount": 19 },
+						{ "sid": "locust_upg", "amount": 19 },
+						{ "sid": "locust", "amount": 19 },
+						{ "sid": "locust_upg_alt", "amount": 19 },
+						{ "sid": "twinkle_upg", "amount": 19 }		
 					],
 
 					"rewardSet":

@@ -4,6 +4,7 @@
 		"random_item_rare",
 		"random_item_epic",
 		"random_item_legendary",
+		"random_item_mythical",
 		"pandora_box",
 
 		"scroll_box",
@@ -40,6 +41,10 @@
 		"chimerologist",
 		"tree_of_abundance",
 		"eternal_dragon",
+		"rage_dragon_bank",
+		"mirage_dragon_bank",
+		"time_dragon_bank",
+		"magic_dragon_bank",
 
 		"university",
 		"tree_of_knowledge",

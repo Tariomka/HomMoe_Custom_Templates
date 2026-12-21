@@ -1807,7 +1807,7 @@
 
 						"affectTargetParams":   
 						{
-							"castTarget_": "ally",
+							"castTarget_": "all",
 							"selection": "hex",
 							"areaType": "near_units",
 							"distance": 1
@@ -1834,7 +1834,7 @@
 
 						"affectTargetParams":   
 						{
-							"castTarget_": "ally",
+							"castTarget_": "all",
 							"selection": "hex",
 							"areaType": "near_units",
 							"distance": 2

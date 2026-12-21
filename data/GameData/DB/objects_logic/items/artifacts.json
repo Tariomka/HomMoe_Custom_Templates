@@ -198,6 +198,14 @@
 			"goodsValue": 6000
 		},
 		{
+			"id": "living_arrows_elven_blade_artifact",
+			"goodsValue": 12000
+		},
+		{
+			"id": "living_arrows_ripe_apple_artifact",
+			"goodsValue": 12000
+		},
+		{
 			"id": "duelists_pride_rapier_artifact",
 			"goodsValue": 6000
 		},
@@ -365,20 +373,24 @@
 			"id": "ambassadors_word_ambassadors_sash_artifact",
 			"goodsValue": 24000
 		},
+		{
+			"id": "ambassadors_word_ambassadors_robe_artifact",
+			"goodsValue": 24000
+		},
 
 
 
 		{
 			"id": "orb_of_inhibition_artifact",
-			"goodsValue": 12000
+			"goodsValue": 24000
+		},
+		{
+			"id": "orb_of_poisons_artifact",
+			"goodsValue": 24000
 		},
 		{
 			"id": "voodoosh_doll_artifact",
 			"goodsValue": 6000
-		},
-		{
-			"id": "demonic_heart_artifact",
-			"goodsValue": 24000
 		},
 		{
 			"id": "boreolos_hand_artifact",
@@ -445,16 +457,12 @@
 			"goodsValue": 6000
 		},
 		{
-			"id": "two_faced_mask_artifact",
-			"goodsValue": 24000
-		},
-		{
 			"id": "ancient_idol_artifact",
 			"goodsValue": 6000
 		},
 		{
 			"id": "orb_of_destruction_artifact",
-			"goodsValue": 6000
+			"goodsValue": 12000
 		},
 		{
 			"id": "seal_of_silence_artifact",
@@ -542,7 +550,7 @@
 		},
 		{
 			"id": "monster_head_artifact",
-			"goodsValue": 6000
+			"goodsValue": 12000
 		},
 		{
 			"id": "omencaller_artifact",
@@ -562,7 +570,7 @@
 		},
 		{
 			"id": "ring_of_neutrality_artifact",
-			"goodsValue": 6000
+			"goodsValue": 12000
 		},
 		{
 			"id": "lords_ring_artifact",
@@ -634,6 +642,117 @@
 		{
 			"id": "campaign_M9_phoenix_egg_item",
 			"goodsValue": 50000
+		},
+
+
+
+
+		{
+			"id": "infantryman_sword_artifact",
+			"goodsValue": 3000
+		},
+		{
+			"id": "alchemist_ring_hat_artifact",
+			"goodsValue": 6000
+		},
+		{
+			"id": "kergar_buckle_artifact",
+			"goodsValue": 12000
+		},
+
+		{
+			"id": "ward_artifact",
+			"goodsValue": 3000
+		},
+		{
+			"id": "battle_mage_belt_artifact",
+			"goodsValue": 6000
+		},
+		{
+			"id": "greater_genie_bracers_artifact",
+			"goodsValue": 12000
+		},
+
+		{
+			"id": "satchel_artifact",
+			"goodsValue": 3000
+		},
+		{
+			"id": "ritual_shield_artifact",
+			"goodsValue": 6000
+		},
+		{
+			"id": "boots_of_dreams_artifact",
+			"goodsValue": 12000
+		},
+
+		{
+			"id": "leather_armor_artifact",
+			"goodsValue": 3000
+		},
+		{
+			"id": "enchanted_jackboots_artifact",
+			"goodsValue": 6000
+		},
+		{
+			"id": "archmage_hood_artifact",
+			"goodsValue": 12000
+		},
+		{
+			"id": "demonic_heart_artifact",
+			"goodsValue": 96000
+		},
+		{
+			"id": "two_faced_mask_artifact",
+			"goodsValue": 96000
+		},
+		{
+			"id": "sky_tome_artifact",
+			"goodsValue": 96000
+		},
+		{
+			"id": "ring_of_power_artifact",
+			"goodsValue": 96000
+		},
+		{
+			"id": "blade_of_divinity_artifact",
+			"goodsValue": 96000
+		},
+		{
+			"id": "shield_of_divinity_artifact",
+			"goodsValue": 96000
+		},
+		{
+			"id": "armor_of_divinity_artifact",
+			"goodsValue": 96000
+		},
+		{
+			"id": "boots_of_divinity_artifact",
+			"goodsValue": 96000
+		},
+		{
+			"id": "cloak_of_invisibility_artifact",
+			"goodsValue": 96000
+		},
+		{
+			"id": "scrolls_of_secret_magic_artifact",
+			"goodsValue": 96000
+		},
+		{
+			"id": "illusionist_ring_artifact",
+			"goodsValue": 96000
+		},
+		{
+			"id": "artifact_from_another_world_artifact",
+			"goodsValue": 96000
+		},
+		{
+			"id": "ancient_blood_artifact",
+			"goodsValue": 96000
+		},
+		{
+			"id": "holy_sigil_of_beelzebub_artifact",
+			"goodsValue": 96000
 		}
 	]
 	

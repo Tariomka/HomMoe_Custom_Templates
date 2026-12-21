@@ -12,6 +12,7 @@
 			"narrativeDescription": "seven_league_boots_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -38,6 +39,7 @@
 			"narrativeDescription": "legions_step_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -64,6 +66,7 @@
 			"narrativeDescription": "power_of_the_dragon_father_dragonbone_greaves_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 10,
@@ -104,6 +107,7 @@
 			"narrativeDescription": "shadow_of_death_bone_boots_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -123,7 +127,7 @@
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "spellPowerPer", "0.15" ]
+					"parameters": [ "spellPowerPer", "0.1" ]
 				}
 			]
 		},
@@ -139,6 +143,7 @@
 			"narrativeDescription": "angelic_alliance_sandals_of_the_saint_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -197,6 +202,7 @@
 			"narrativeDescription": "shackles_of_war_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -206,9 +212,12 @@
 			"bonuses":
 			[
 				{
-					"type": "heroStatBattle",
-					"receiverAllegiance": "all",
-					"parameters": [ "enableBattleEscapeBan", "true" ]
+					"type": "battleSubskillBonus",
+					"parameters": [ "side_buff", "shackles_of_war_artifact_bonus_1" ]
+				},
+				{
+					"type": "battleSubskillBonus",
+					"parameters": [ "side_buff", "shackles_of_war_artifact_bonus_2" ]
 				}
 			]
 		},
@@ -224,6 +233,7 @@
 			"narrativeDescription": "swamp_boots_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -250,6 +260,7 @@
 			"narrativeDescription": "warlord_boots_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -276,6 +287,7 @@
 			"narrativeDescription": "wanderers_way_boots_of_travel_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -307,6 +319,7 @@
 			"narrativeDescription": "ethereal_knowledge_mirror_shoes_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 10,
@@ -323,6 +336,115 @@
 						"increment": -1,
 						"levelStep": 1
 					}
+				}
+			]
+		},	
+		
+		
+
+
+
+		{ 
+			"id" :"boots_of_dreams_artifact", "slot_": "boots", "rarity": "epic",
+
+			"icon": "boots_of_dreams_artifact",
+
+			"name": "boots_of_dreams_artifact",
+			"description": "boots_of_dreams_art_description",
+			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
+			"narrativeDescription": "boots_of_dreams_art_narrativeDescription",
+
+			"goodsValue": 12000,
+			"aiValue": 60000,
+
+			"costBase": 45,
+			"costPerLevel": 30,
+			"rewardForDestroy": 30,
+			"maxLevel": 1,
+
+			"bonuses":
+			[
+				{
+					"type": "heroStat",
+					"parameters": [ "defence", "3" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "spellPower", "3" ]
+				}
+			]
+		},	
+
+		{ 
+			"id" :"enchanted_jackboots_artifact", "slot_": "boots", "rarity": "rare",
+
+			"icon": "enchanted_jackboots_artifact",
+
+			"name": "enchanted_jackboots_artifact",
+			"description": "enchanted_jackboots_art_description",
+			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
+			"narrativeDescription": "enchanted_jackboots_art_narrativeDescription",
+
+			"goodsValue": 6000,
+			"aiValue": 30000,
+
+			"costBase": 30,
+			"costPerLevel": 20,
+			"rewardForDestroy": 20,
+			"maxLevel": 1,
+
+			"bonuses":
+			[
+				{
+					"type": "heroStat",
+					"parameters": [ "defence", "2" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "intelligence", "2" ]
+				}
+			]
+		},
+
+		{
+			"id" :"boots_of_divinity_artifact", "slot_": "boots", "rarity": "mythical", "itemSet": "divinity_chosen_item_set",
+
+			"icon": "boots_of_divinity_artifact",
+
+			"name": "boots_of_divinity_artifact",
+			"description": "boots_of_divinity_art_description",
+			"upgradeDescription": "boots_of_divinity_art_upgradeDescription",
+			"narrativeDescription": "boots_of_divinity_art_narrativeDescription",
+
+			"goodsValue": 96000,
+			"aiValue": 240000,
+
+			"costBase": 120,
+			"costPerLevel": 80,
+			"rewardForDestroy": 80,
+			"maxLevel": 2,
+
+			"bonuses":
+			[
+				{
+					"type": "heroStat",
+					"parameters": [ "offence", "6" ],
+					"upgrade": { "increment": 2, "levelStep": 1 }
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "defence", "6" ],
+					"upgrade": { "increment": 2, "levelStep": 1 }
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "spellPower", "6" ],
+					"upgrade": { "increment": 2, "levelStep": 1 }
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "intelligence", "6" ],
+					"upgrade": { "increment": 2, "levelStep": 1 }
 				}
 			]
 		}

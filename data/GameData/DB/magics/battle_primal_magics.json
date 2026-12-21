@@ -1954,8 +1954,8 @@
 			"description": [ 
 				"primal_13_magic_avalanche_description",
 				"primal_13_magic_avalanche_description",
-				"primal_13_magic_avalanche_description",
-				"primal_13_magic_avalanche_description"
+				"primal_13_magic_avalanche_description_1",
+				"primal_13_magic_avalanche_description_1"
 			],
 			"excaptionInTooltip": "description_effect_ice_immunities",
 			"bonusDescriptions": [ 
@@ -2323,7 +2323,7 @@
 
 						"affectTargetParams":   
 						{
-							"castTarget_": "ally",
+							"castTarget_": "all",
 							"selection": "hex",
 							"areaType": "near_units",
 							"distance": 1
@@ -2350,7 +2350,7 @@
 
 						"affectTargetParams":   
 						{
-							"castTarget_": "ally",
+							"castTarget_": "all",
 							"selection": "hex",
 							"areaType": "near_units",
 							"distance": 2

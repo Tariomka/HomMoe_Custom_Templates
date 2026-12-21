@@ -17,15 +17,16 @@
 				{
 					"rollChance": 25,
 					"value": 4000,
+					"aiValue": 20000,
 					"customGuardValue": 5600,
 
 					"guardUnits":
 					[
-						{ "sid": "locust", "amount": 19 },
-						{ "sid": "locust", "amount": 19 },
-						{ "sid": "locust", "amount": 19 },
-						{ "sid": "locust", "amount": 19 },
-						{ "sid": "locust", "amount": 19 }
+						{ "sid": "locust", "amount": 34 },
+						{ "sid": "locust", "amount": 34 },
+						{ "sid": "locust", "amount": 34 },
+						{ "sid": "locust", "amount": 34 },
+						{ "sid": "locust", "amount": 34 }
 					],
 
 					"rewardSet":
@@ -54,15 +55,16 @@
 				{
 					"rollChance": 25,
 					"value": 8000,
+					"aiValue": 40000,
 					"customGuardValue": 5600,
 
 					"guardUnits":
 					[
-						{ "sid": "locust", "amount": 38 },
-						{ "sid": "locust_upg", "amount": 38 },
-						{ "sid": "locust", "amount": 38 },
-						{ "sid": "locust_upg_alt", "amount": 38 },
-						{ "sid": "locust", "amount": 38 }
+						{ "sid": "locust", "amount": 54 },
+						{ "sid": "locust", "amount": 54 },
+						{ "sid": "locust", "amount": 54 },
+						{ "sid": "locust", "amount": 54 },
+						{ "sid": "locust", "amount": 54 }
 					],
 
 					"rewardSet":
@@ -91,15 +93,16 @@
 				{
 					"rollChance": 25,
 					"value": 12000,
+					"aiValue": 60000,
 					"customGuardValue": 5600,
 
 					"guardUnits":
 					[
-						{ "sid": "locust", "amount": 55 },
-						{ "sid": "locust_upg_alt", "amount": 55 },
-						{ "sid": "locust", "amount": 55 },
-						{ "sid": "locust_upg", "amount": 55 },
-						{ "sid": "locust", "amount": 55 }
+						{ "sid": "locust", "amount": 70 },
+						{ "sid": "locust_upg_alt", "amount": 70 },
+						{ "sid": "locust", "amount": 70 },
+						{ "sid": "locust_upg", "amount": 70 },
+						{ "sid": "locust", "amount": 70 }
 					],
 
 					"rewardSet":
@@ -128,15 +131,16 @@
 				{
 					"rollChance": 15,
 					"value": 16000,
+					"aiValue": 80000,
 					"customGuardValue": 5600,
 
 					"guardUnits":
 					[
-						{ "sid": "locust_upg", "amount": 69 },
-						{ "sid": "locust_upg_alt", "amount": 69 },
-						{ "sid": "locust", "amount": 69 },
-						{ "sid": "locust_upg_alt", "amount": 69 },
-						{ "sid": "locust_upg", "amount": 69 }
+						{ "sid": "locust_upg", "amount": 82 },
+						{ "sid": "locust_upg_alt", "amount": 82 },
+						{ "sid": "locust", "amount": 82 },
+						{ "sid": "locust_upg_alt", "amount": 82 },
+						{ "sid": "locust_upg", "amount": 82 }
 					],
 
 					"rewardSet":

@@ -31,7 +31,7 @@
 						"rewards":
 						[
 							{
-								"rewardType": "MovePointsPercentAdditionReward",
+								"rewardType": "MovePointsFillToCurrentMaxReward",
 								"rewardShowType": "Invisible",
 								"applyRewardFloating": false,
 								
@@ -40,7 +40,7 @@
 								"rewardDesc": "default",
 								"rewardNotificationDesc": "default",
 
-								"parameters": [ "1.0" ]
+								"parameters": []
 							}
 						]
 					}

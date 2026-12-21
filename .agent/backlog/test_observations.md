@@ -132,15 +132,32 @@ public APIs in unit tests, so per-file coverage gaps here are intentional.
     coverage - it is a harness limitation to fix if a Hub-specific behaviour
     ever needs driving.
 
-- app/gui/panels/layoutPanel.go + layoutPanelTopology.go + layoutPanelZones.go
-  and previewPanel.go - Layout/Preview panels (layoutPanel method-split by
-  column in review item §2.4, 2026-07-12; previewPanel's canvas closures
-  promoted to private funcs/methods the same day). Pure Gio rendering:
-  section/widget builders need `layout.Context` + text shaper, click handlers
-  need `widget.Clickable` routing, and `LoadFromState`/`SaveToState` round-trips
-  are exercised end-to-end by the integration suite (window save/load
-  scenarios drive the tabs' SaveToState/LoadFromState closures). The state
-  values they marshal are validated by the unit-tested
+- app/gui/panels/general_panel, layout_panel and bonuses_panel (one public
+  panel struct each, composed of private section structs, one per file; the
+  panels are reachable as before through the aliases in app/gui/panels/types.go)
+  and app/gui/panels/previewPanel.go. Since Batch N (review items 2.7 and 2.9,
+  2026-12-20) the non-Gio half is unit-tested: every panel's `New...Panel`,
+  `LoadFromState` and `SaveToState` have mirrored tests under
+  test/unit/app/gui/panels/<package>/<panel>/ that round-trip each section's
+  values through the public panel API, and the zone-content accessors the
+  Layout panel uses live on `drivers.State` (stateZoneContent.go, unit-tested
+  under test/unit/app/gui/drivers/stateZoneContent).
+  Still integration-only, because it needs a `layout.Context`:
+  - `GetPanelWidget` of all four panels and every section's private widget
+    builder and click handler. The window harness drives them
+    (test/integration: zoneContentDialog, panelSectionEvents, handlerGeneralTab,
+    generalPanelTournament, handlerScroll; test/integration/gui: the snapshot
+    and bonuses persistence suites).
+  - The private display helpers of bonuses_panel (`bonusDisplayName`,
+    `bonusReceiverLabel`, `bonusDotColor`, `banCategoryColor`, `appendUnique`,
+    `appendUniqueOverrides`): only reachable through row rendering and picker
+    callbacks, both of which need a frame.
+  - The three forwarding constructors in app/gui/panels/types.go have no unit
+    test on purpose: importing that package into the unit suite would link
+    previewPanel.go's Gio-only statements into the coverage denominator. The
+    unchanged editor.Window and test/integration/editorState_integration_test.go
+    build against them.
+  The state values the panels marshal are validated by the unit-tested
   internal/validators/editorStateValidator.
 
 ## app/gui/drivers.State (partially unit-tested since review item §2.2)

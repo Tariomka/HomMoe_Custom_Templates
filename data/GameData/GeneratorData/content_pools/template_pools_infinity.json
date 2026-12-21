@@ -11,7 +11,7 @@
 		[
 			{ 	"weight": 80000,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 35000,
@@ -82,7 +82,7 @@
 			{ 	"weight": 20000,
 				"includeLists": 	[ "basic_content_list_building_resource_banks_tier_1" ]
 			},
-			{ 	"weight": 30000,
+			{ 	"weight": 50000,
 				"includeLists": 	[ "basic_content_list_building_resource_banks_tier_2" ]
 			},
 
@@ -96,7 +96,7 @@
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ]
 			}
 		],
-		"bans": [ { "sid" : "pandora_box", "variant": 14 }, { "sid" : "pandora_box", "variant": 13 }, { "sid" : "pandora_box", "variant": 3 }, { "sid" : "pandora_box", "variant": 7 }, { "sid" : "pandora_box", "variant": 18 }, { "sid" : "pandora_box", "variant": 27 } ]
+		"bans": [ { "sid" : "pandora_box", "variant": 50 }, { "sid" : "pandora_box", "variant": 49 }, { "sid" : "pandora_box", "variant": 39 }, { "sid" : "pandora_box", "variant": 43 }, { "sid" : "pandora_box", "variant": 54 } ]
 	},
 
 	{
@@ -111,7 +111,7 @@
 		[
 			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 10000,
@@ -142,7 +142,7 @@
 			{ 	"weight": 20000,
 				"includeLists": 	[ "basic_content_list_building_resource_banks_tier_1" ]
 			},
-			{ 	"weight": 30000,
+			{ 	"weight": 50000,
 				"includeLists": 	[ "basic_content_list_building_resource_banks_tier_2" ]
 			},
 
@@ -171,9 +171,9 @@
 
 		"groups":
 		[
-			{ 	"weight": 300000,
+			{ 	"weight": 400000,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 25 }, { "sid" : "random_item_rare", "weight": 50 }, { "sid" : "random_item_epic", "weight": 75 }, { "sid" : "random_item_legendary", "weight": 100 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 25 }, { "sid" : "random_item_rare", "weight": 50 }, { "sid" : "random_item_epic", "weight": 75 }, { "sid" : "random_item_legendary", "weight": 100 }, { "sid" : "random_item_mythical", "weight": 5 } ]
 			},
 
 			{ 	"weight": 100000,
@@ -227,14 +227,14 @@
 			{ 	"weight": 25000,
 				"includeLists": 	[ "basic_content_list_building_resource_banks_tier_1" ]
 			},
-			{ 	"weight": 50000,
+			{ 	"weight": 100000,
 				"includeLists": 	[ "basic_content_list_building_resource_banks_tier_2" ]
 			},
 			{ 	"weight": 0,
 				"includeLists": 	[ "basic_content_list_building_uncommon_interact" ],
 				"content": 			[  ]
 			},
-			{ 	"weight": 10000,
+			{ 	"weight": 20000,
 				"includeLists": 	[ "basic_content_list_building_epic_interact" ]
 			},
 
@@ -243,10 +243,10 @@
 				"content": 			[ { "sid" : "random_hire_1", "weight": 50 }, { "sid" : "random_hire_2", "weight": 75 }, { "sid" : "random_hire_3", "weight": 100 }, { "sid" : "random_hire_4", "weight": 125 }, { "sid" : "random_hire_5", "weight": 150 }, { "sid" : "random_hire_6", "weight": 175 }, { "sid" : "random_hire_7", "weight": 200 } ]
 			},
 
-			{ 	"weight": 0,
+			{ 	"weight": 20000,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_2" ]
 			},
-			{ 	"weight": 40000,
+			{ 	"weight": 60000,
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ]
 			},
 			{ 	"weight": 20000,

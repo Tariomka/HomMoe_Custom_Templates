@@ -1,0 +1,784 @@
+[
+	{
+		"name": "template_pool_mlyn_guarded_start_zone",
+
+		"valueDistribution": { "priceBounds": [ 3999, 6999, 10999 ], "weights": [ 4, 17, 18, 0 ] },
+
+		"groups":
+		[
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_resources" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines_by_biome" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_mines" ] },
+
+			{ 	"weight": 8500,		"includeLists":	[ "basic_content_list_basic_storage" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_non_content" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_2" ] },
+
+			{ 	"weight": 5000,		"includeLists":	[ "basic_content_list_pickup_random_items" ], "content":	[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 10 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_prison" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_gold" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_exp" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_units" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_all_stats" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_magic" ] },
+
+			{ 	"weight": 7000,		"includeLists":	[ "basic_content_list_pickup_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_control_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_world_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_mythic_scroll_box" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_2" ] },
+
+			{ 	"weight": 7500,		"includeLists":	[ "basic_content_list_building_magic_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
+
+			{ 	"weight": 5000,		"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_epic_interact" ], "content": [ { "sid" : "tree_of_abundance", "weight": 0 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
+			{ 	"weight": 4290,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_2" ], "content":	[ { "sid" : "fort", "weight": 200 }, { "sid" : "orb_observatory", "weight": 200 } ] },
+			{ 	"weight": 3210,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_3" ], "content":	[ { "sid" : "college_of_wonder", "weight": 100 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_1" ] },
+			{ 	"weight": 890,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_2" ], "content":	[ { "sid" : "monty_hall", "weight": 70 } ] },
+
+			{ 	"weight": 2110,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ] },
+
+			{ 	"weight": 2000,		"includeLists":	[ "basic_content_list_building_random_hires" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_1_2_3_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_5_6_7" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_only_biome_restriction" ] }
+		],
+		"bans": [ { "sid" : "dragon_utopia" }, { "sid" : "stables" }, { "sid" : "quixs_path" }, { "sid" : "fountain_2" }, { "sid" : "fountain" } ]
+	},
+
+	{
+		"name": "template_pool_mlyn_unguarded_start_zone",
+
+		"valueDistribution": { "priceBounds": [ 3999, 6999 ], "weights": [ 4, 17, 0 ] },
+
+		"groups":
+		[
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_resources" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines_by_biome" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_mines" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_storage" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_non_content" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_2" ] },
+
+			{ 	"weight": 1000,		"includeLists":	[ "basic_content_list_pickup_random_items" ], "content":	[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_prison" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_gold" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_exp" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_units" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_all_stats" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_magic" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box" ] },
+			{ 	"weight": 1000,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_control_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_world_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_mythic_scroll_box" ] },
+
+			{ 	"weight": 1250,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_2" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_2" ] },
+			{ 	"weight": 13750,	"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_epic_interact" ], "content": [ { "sid" : "tree_of_abundance", "weight": 0 } ] },
+
+			{ 	"weight": 15000,	"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_3" ] },
+
+			{ 	"weight": 7500,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_2" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_1" ] },
+			{ 	"weight": 10000,	"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_1_2_3_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_5_6_7" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_only_biome_restriction" ] }
+		],
+		"bans": [ { "sid" : "dragon_utopia" }, { "sid" : "wind_rose" }, { "sid" : "lost_library" }, { "sid" : "stables" }, { "sid" : "quixs_path" }, { "sid" : "fountain" }, { "sid" : "fountain_2" } ]
+	},
+
+	{
+		"name": "template_pool_mlyn_guarded_side_zone",
+
+		"valueDistribution": { "priceBounds": [ 3999, 6999, 9999 ], "weights": [ 3, 14, 17, 13 ] },
+
+		"groups":
+		[
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_resources" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines_by_biome" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_mines" ] },
+
+			{ 	"weight": 10000,	"includeLists":	[ "basic_content_list_basic_storage" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_non_content" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_2" ] },
+
+			{ 	"weight": 10000,	"includeLists":	[ "basic_content_list_pickup_random_items" ], "content":	[ { "sid" : "random_item_common", "weight": 25 }, { "sid" : "random_item_rare", "weight": 75 }, { "sid" : "random_item_epic", "weight": 10 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_prison" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_gold" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_exp" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_units" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_all_stats" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_magic" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_1" ] },
+			{ 	"weight": 1110,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_2" ] },
+			{ 	"weight": 830,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_3" ] },
+			{ 	"weight": 560,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_control_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box" ] },
+			{ 	"weight": 420,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_1" ] },
+			{ 	"weight": 330,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_2" ] },
+			{ 	"weight": 250,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_world_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_mythic_scroll_box" ] },
+
+			{ 	"weight": 2500,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_2" ] },
+
+			{ 	"weight": 15000,	"includeLists":	[ "basic_content_list_building_magic_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_2" ] },
+			{ 	"weight": 12500,	"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_epic_interact" ], "content": [ { "sid" : "tree_of_abundance", "weight": 0 } ] },
+
+			{ 	"weight": 12500,	"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
+			{ 	"weight": 5710,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_2" ], "content":	[ { "sid" : "fort", "weight": 200 }, { "sid" : "orb_observatory", "weight": 200 } ] },
+			{ 	"weight": 4290,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_3" ], "content":	[ { "sid" : "college_of_wonder", "weight": 100 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_1" ] },
+			{ 	"weight": 3730,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_2" ], "content":	[ { "sid" : "monty_hall", "weight": 70 } ] },
+
+			{ 	"weight": 8770,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_1" ] },
+			{ 	"weight": 25000,	"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_1_2_3_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_5_6_7" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_only_biome_restriction" ] }
+		],
+		"bans": [ { "sid" : "dragon_utopia" }, { "sid" : "fountain" }, { "sid" : "fountain_2" }, { "sid" : "stables" }, { "sid" : "quixs_path" }, { "sid" : "pandora_box", "variant": 50 }, { "sid" : "pandora_box", "variant": 44 }, { "sid" : "monty_hall", "variant": 3 } ]
+	},
+
+	{
+		"name": "template_pool_mlyn_unguarded_side_zone",
+
+		"valueDistribution": { "priceBounds": [ 3999, 6999, 9999 ], "weights": [ 3, 14, 17, 13 ] },
+
+		"groups":
+		[
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_resources" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines_by_biome" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_mines" ] },
+
+			{ 	"weight": 5000,		"includeLists":	[ "basic_content_list_basic_storage" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_non_content" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_2" ] },
+
+			{ 	"weight": 1000,		"includeLists":	[ "basic_content_list_pickup_random_items" ], "content":	[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_prison" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_gold" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_exp" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_units" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_all_stats" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_magic" ] },
+
+			{ 	"weight": 1000,		"includeLists":	[ "basic_content_list_pickup_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_control_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_world_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_mythic_scroll_box" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_2" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_epic_interact" ], "content": [ { "sid" : "tree_of_abundance", "weight": 0 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_3" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_2" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_1_2_3_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_5_6_7" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_only_biome_restriction" ] }
+		],
+		"bans": [  ]
+	},
+
+	{
+		"name": "template_pool_mlyn_guarded_connector_zone",
+
+		"valueDistribution": { "priceBounds": [ 3999, 6999, 12999 ], "weights": [ 3, 14, 20, 16 ] },
+
+		"groups":
+		[
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_resources" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines_by_biome" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_mines" ] },
+
+			{ 	"weight": 10000,	"includeLists":	[ "basic_content_list_basic_storage" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_non_content" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_2" ] },
+
+			{ 	"weight": 10000,	"includeLists":	[ "basic_content_list_pickup_random_items" ], "content":	[ { "sid" : "random_item_common", "weight": 25 }, { "sid" : "random_item_rare", "weight": 75 }, { "sid" : "random_item_epic", "weight": 10 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_prison" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_gold" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_exp" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_units" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_all_stats" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_magic" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_2" ] },
+			{ 	"weight": 1500,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_3" ] },
+			{ 	"weight": 1000,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_control_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_world_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_mythic_scroll_box" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_2" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_epic_interact" ], "content": [ { "sid" : "tree_of_abundance", "weight": 0 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
+			{ 	"weight": 1430,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_2" ], "content":	[ { "sid" : "fort", "weight": 200 }, { "sid" : "orb_observatory", "weight": 200 } ] },
+			{ 	"weight": 1070,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_3" ], "content":	[ { "sid" : "college_of_wonder", "weight": 100 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_1" ] },
+			{ 	"weight": 2980,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_2" ], "content":	[ { "sid" : "monty_hall", "weight": 70 } ] },
+
+			{ 	"weight": 7020,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_1" ] },
+			{ 	"weight": 10000,	"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ] },
+			{ 	"weight": 2500,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3" ], "content":	[ { "sid" : "cursed_old_house", "weight": 100 }, { "sid" : "abnormal_structure", "weight": 100 } ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_1_2_3_4" ] },
+			{ 	"weight": 10000,	"includeLists":	[ "basic_content_list_building_random_hires_tier_5_6_7" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_only_biome_restriction" ] }
+		],
+		"bans": [ { "sid" : "dragon_utopia" }, { "sid" : "fountain" }, { "sid" : "fountain_2" }, { "sid" : "stables" }, { "sid" : "quixs_path" }, { "sid" : "pandora_box", "variant": 50 }, { "sid" : "pandora_box", "variant": 44 } ]
+	},
+
+	{
+		"name": "template_pool_mlyn_unguarded_connector_zone",
+
+		"valueDistribution": { "priceBounds": [ 3999, 6999, 12999 ], "weights": [ 3, 14, 20, 16 ] },
+
+		"groups":
+		[
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_resources" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines_by_biome" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_mines" ] },
+
+			{ 	"weight": 5000,		"includeLists":	[ "basic_content_list_basic_storage" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_non_content" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_2" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_random_items" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_prison" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_gold" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_exp" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_units" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_all_stats" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_magic" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_control_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_world_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_mythic_scroll_box" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_2" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_epic_interact" ], "content": [ { "sid" : "tree_of_abundance", "weight": 0 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_3" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_2" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires" ] },
+			{ 	"weight": 5000,		"includeLists":	[ "basic_content_list_building_random_hires_tier_1_2_3_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_5_6_7" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_only_biome_restriction" ] }
+		],
+		"bans": [ { "sid" : "dragon_utopia" } ]
+	},
+
+	{
+		"name": "template_pool_mlyn_guarded_leafs",
+
+		"valueDistribution": { "priceBounds": [ 3999, 6999, 12999, 16999 ], "weights": [ 0, 2, 12, 16, 20 ] },
+
+		"groups":
+		[
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_resources" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines_by_biome" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_mines" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_storage" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_non_content" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_2" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_random_items" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_prison" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_gold" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_exp" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_units" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_all_stats" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_magic" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_control_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_world_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_mythic_scroll_box" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_2" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_1" ] },
+			{ 	"weight": 1000,		"includeLists":	[ "basic_content_list_building_magic_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_epic_interact" ], "content": [ { "sid" : "tree_of_abundance", "weight": 0 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
+			{ 	"weight": 300,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_2" ], "content":	[ { "sid" : "fort", "weight": 200 }, { "sid" : "orb_observatory", "weight": 200 } ] },
+			{ 	"weight": 200,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_3" ], "content":	[ { "sid" : "college_of_wonder", "weight": 50 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_1" ] },
+			{ 	"weight": 150,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_2" ], "content":	[ { "sid" : "monty_hall", "weight": 70 } ] },
+
+			{ 	"weight": 350,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_1" ] },
+			{ 	"weight": 1000,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ] },
+			{ 	"weight": 100,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3" ], "content":	[ { "sid" : "troglodyte_throne", "weight": 10 }, { "sid" : "twilight_bloom", "weight": 30 }, { "sid" : "unstable_ruins", "weight": 10 }, { "sid" : "dragon_utopia", "weight": 0 }, { "sid" : "cursed_old_house", "weight": 10 }, { "sid" : "abnormal_structure", "weight": 10 } ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_1_2_3_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_5_6_7" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_only_biome_restriction" ] }
+		],
+		"bans": [ { "sid" : "research_laboratory" }, { "sid" : "monty_hall", "variant": 3 } ]
+	},
+
+	{
+		"name": "template_pool_mlyn_unguarded_leafs",
+
+		"valueDistribution": { "priceBounds": [ 3999, 6999, 12999, 16999 ], "weights": [ 3, 4, 15, 20, 25 ] },
+
+		"groups":
+		[
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_resources" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines_by_biome" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_mines" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_storage" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_non_content" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_2" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_random_items" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_prison" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_gold" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_exp" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_units" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_all_stats" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_magic" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_control_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_world_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_mythic_scroll_box" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_2" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_epic_interact" ], "content": [ { "sid" : "tree_of_abundance", "weight": 0 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_3" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_2" ] },
+
+			{ 	"weight": 7500,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3" ], "content": [ { "sid" : "unstable_ruins", "weight": 50 } ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ], "content": [ { "sid" : "unstable_ruins", "weight": 25 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_1_2_3_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_5_6_7" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_only_biome_restriction" ] }
+		],
+		"bans": [ { "sid" : "dragon_utopia" } ]
+	},
+
+	{
+		"name": "template_pool_mlyn_special_zones",
+
+		"valueDistribution": { "priceBounds": [ 3999, 6999, 12999, 19999 ], "weights": [ 0, 4, 8, 12, 16 ] },
+
+		"groups":
+		[
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_resources" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_resources" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_rare_mines_by_biome" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_special_mines" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_basic_storage" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_non_content" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_vision_buildings_tier_2" ] },
+
+			{ 	"weight": 25000,	"includeLists":	[ "basic_content_list_pickup_random_items" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_prison" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_gold" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_exp" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_units" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_all_stats" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_pandora_box_magic" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_3" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_scroll_box_control_spells" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_2" ] },
+			{ 	"weight": 12000,	"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_3" ] },
+			{ 	"weight": 8000,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_tier_5" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_pickup_enchanted_scroll_box_world_spells" ] },
+
+			{ 	"weight": 4000,		"includeLists":	[ "basic_content_list_pickup_mythic_scroll_box" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_exp_tier_2" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_magic_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
+			{ 	"weight": 10000,		"includeLists":	[ "basic_content_list_building_epic_interact" ], "content": [ { "sid" : "tree_of_abundance", "weight": 0 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_2" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_3" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_resource_banks_tier_2" ] },
+
+			{ 	"weight": 5000,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_1" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2" ] },
+			{ 	"weight": 5000,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction" ] },
+			{ 	"weight": 5000,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3" ], "content": [ { "sid" : "unstable_ruins", "weight": 50 } ] },
+			{ 	"weight": 2000,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_base" ] },
+			{ 	"weight": 2000,		"includeLists":	[ "basic_content_list_building_guarded_resource_banks_tier_3_pro" ], "content": [ { "sid" : "unstable_ruins", "weight": 25 } ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_1_2_3_4" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_random_hires_tier_5_6_7" ] },
+
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_no_biome_restriction" ] },
+			{ 	"weight": 0,		"includeLists":	[ "basic_content_list_building_guarded_units_banks_only_biome_restriction" ] }
+		],
+		"bans": [  ]
+	}
+]

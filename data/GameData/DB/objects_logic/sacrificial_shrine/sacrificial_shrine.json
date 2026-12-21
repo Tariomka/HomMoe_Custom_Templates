@@ -1,12 +1,12 @@
 ﻿{
 	"array":
 	[
-		{
-			"id": "sacrificial_shrine",
-			"goodsValue": 10000,
-			"aiIgnore": true,
-			"coefExpUnit": 5,
-			"coefExpArtefact": 0.5
-		}
+        {
+            "aiIgnore": true,
+            "coefExpArtefact": 0.5,
+            "coefExpUnit": 5,
+            "goodsValue": 10000,
+            "id": "sacrificial_shrine"
+        }
 	]
 }

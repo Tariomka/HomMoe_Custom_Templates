@@ -16,8 +16,9 @@ type Zone struct {
 
 	EncounterHolesSettings *EncounterHolesSettings `json:"encounterHolesSettings,omitempty"`
 
-	RandomHireEnableWeeklyUnitIncrement []bool `json:"randomHireEnableWeeklyUnitIncrement,omitempty"`
-	RandomHireInitialUnitIncrement      []int  `json:"randomHireInitialUnitIncrement,omitempty"`
+	RandomHireEnableWeeklyUnitIncrement            []bool `json:"randomHireEnableWeeklyUnitIncrement,omitempty"`
+	RandomHireEnableModificatorWeeklyUnitIncrement []bool `json:"randomHireEnableModificatorWeeklyUnitIncrement,omitempty"`
+	RandomHireInitialUnitIncrement                 []int  `json:"randomHireInitialUnitIncrement,omitempty"`
 
 	GuardedContentPool   []string `json:"guardedContentPool"`
 	UnguardedContentPool []string `json:"unguardedContentPool"`
@@ -32,6 +33,15 @@ type Zone struct {
 	UnguardedContentValuePerArea int `json:"unguardedContentValuePerArea"`
 	ResourcesValue               int `json:"resourcesValue"`
 	ResourcesValuePerArea        int `json:"resourcesValuePerArea"`
+
+	// Matched content (Exodus, Jebus Cross): zones sharing a ContentMatchGroup receive the
+	// same roll from the matched pools, which reference the template's own `contentPools`.
+	ContentMatchGroup            string   `json:"contentMatchGroup,omitempty"`
+	MatchLimits                  *bool    `json:"matchLimits,omitempty"`
+	MatchedGuardedContentPool    []string `json:"matchedGuardedContentPool,omitempty"`
+	MatchedGuardedContentValue   int      `json:"matchedGuardedContentValue,omitempty"`
+	MatchedUnguardedContentPool  []string `json:"matchedUnguardedContentPool,omitempty"`
+	MatchedUnguardedContentValue int      `json:"matchedUnguardedContentValue,omitempty"`
 
 	MainObjects []MainObject `json:"mainObjects"`
 

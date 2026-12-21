@@ -22,7 +22,7 @@
 			{ 	"weight": 100,	"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
 
 			{ 	"weight": 50,	"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
-			{ 	"weight": 1,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
+			{ 	"weight": 2,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
 
 			{ 	"weight": 100,	"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
 			{ 	"weight": 50,	"includeLists": [ "basic_content_list_building_hero_stats_and_skills_tier_2" ] },
@@ -68,7 +68,7 @@
 			{ 	"weight": 100,	"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
 
 			{ 	"weight": 50,	"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
-			{ 	"weight": 1,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
+			{ 	"weight": 2,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
 
 			{ 	"weight": 100,	"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
 			{ 	"weight": 50,	"includeLists": [ "basic_content_list_building_hero_stats_and_skills_tier_2" ] },
@@ -114,7 +114,7 @@
 			{ 	"weight": 100,	"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
 
 			{ 	"weight": 50,	"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
-			{ 	"weight": 1,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
+			{ 	"weight": 2,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
 
 			{ 	"weight": 100,	"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
 			{ 	"weight": 50,	"includeLists": [ "basic_content_list_building_hero_stats_and_skills_tier_2" ] },
@@ -160,7 +160,7 @@
 			{ 	"weight": 100,	"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
 
 			{ 	"weight": 50,	"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
-			{ 	"weight": 1,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
+			{ 	"weight": 2,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
 
 			{ 	"weight": 100,	"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
 			{ 	"weight": 50,	"includeLists": [ "basic_content_list_building_hero_stats_and_skills_tier_2" ] },
@@ -206,7 +206,7 @@
 			{ 	"weight": 100,	"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
 
 			{ 	"weight": 50,	"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
-			{ 	"weight": 1,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
+			{ 	"weight": 2,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
 
 			{ 	"weight": 100,	"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
 			{ 	"weight": 50,	"includeLists": [ "basic_content_list_building_hero_stats_and_skills_tier_2" ] },
@@ -252,7 +252,7 @@
 			{ 	"weight": 100,	"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
 
 			{ 	"weight": 50,	"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
-			{ 	"weight": 1,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
+			{ 	"weight": 2,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
 
 			{ 	"weight": 100,	"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
 			{ 	"weight": 50,	"includeLists": [ "basic_content_list_building_hero_stats_and_skills_tier_2" ] },
@@ -298,7 +298,7 @@
 			{ 	"weight": 100,	"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
 
 			{ 	"weight": 50,	"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
-			{ 	"weight": 1,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
+			{ 	"weight": 2,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
 
 			{ 	"weight": 500,	"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
 			{ 	"weight": 250,	"includeLists": [ "basic_content_list_building_hero_stats_and_skills_tier_2" ] },
@@ -344,7 +344,7 @@
 			{ 	"weight": 500,	"includeLists":	[ "basic_content_list_building_hero_buff_tier_1" ] },
 
 			{ 	"weight": 50,	"includeLists":	[ "basic_content_list_building_uncommon_interact" ] },
-			{ 	"weight": 1,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
+			{ 	"weight": 2,	"includeLists":	[ "basic_content_list_building_epic_interact" ] },
 
 			{ 	"weight": 100,	"includeLists":	[ "basic_content_list_building_hero_stats_and_skills_tier_1" ] },
 			{ 	"weight": 50,	"includeLists": [ "basic_content_list_building_hero_stats_and_skills_tier_2" ] },

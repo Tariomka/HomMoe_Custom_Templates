@@ -197,7 +197,7 @@
 							"nodePos": { "xPos": 0, "yPos": 1 },
 							"costs":
 							[
-								{ "name": "gold",		"cost": 500 },
+								{ "name": "gold",			"cost": 500 },
 								{ "name": "ore",			"cost": 5 }
 							]
 						}
@@ -261,8 +261,8 @@
 							"nodePos": { "xPos": 0, "yPos": 3 },
 							"costs":
 							[
-								{ "name": "gold",		"cost": 2500 },
-								{ "name": "wood",		"cost": 5 },
+								{ "name": "gold",			"cost": 2500 },
+								{ "name": "wood",			"cost": 5 },
 								{ "name": "ore",			"cost": 5 }
 							]
 						}
@@ -297,7 +297,7 @@
 							"nodePos": { "xPos": 5, "yPos": 1 },
 							"costs":
 							[
-								{ "name": "gold",		"cost": 1250 },
+								{ "name": "gold",		"cost": 1500 },
 								{ "name": "ore",		"cost": 5 }
 							]
 						},
@@ -343,7 +343,7 @@
 							"nodePos": { "xPos": 6, "yPos": 0 },
 							"costs":
 							[
-								{ "name": "gold",		"cost": 2250 },
+								{ "name": "gold",		"cost": 2500 },
 								{ "name": "wood",		"cost": 5 }
 							]
 						},
@@ -355,7 +355,7 @@
 							"nodePos": { "xPos": 7, "yPos": 1 },
 							"costs":
 							[
-								{ "name": "gold",		"cost": 1250 },
+								{ "name": "gold",		"cost": 1500 },
 								{ "name": "wood",		"cost": 5 },
 								{ "name": "dust",		"cost": 20 }
 							]
@@ -402,7 +402,7 @@
 							"nodePos": { "xPos": 7, "yPos": 2 },
 							"costs":
 							[
-								{ "name": "gold",		"cost": 2250 },
+								{ "name": "gold",		"cost": 2500 },
 								{ "name": "wood",		"cost": 5 },
 								{ "name": "ore",		"cost": 5 },
 								{ "name": "dust",		"cost": 30 }
@@ -437,7 +437,7 @@
 							"nodePos": { "xPos": 6, "yPos": 2 },
 							"costs":
 							[
-								{ "name": "gold",		"cost": 3250 },
+								{ "name": "gold",		"cost": 3500 },
 								{ "name": "gemstones",	"cost": 3 },
 								{ "name": "crystals",	"cost": 3 },
 								{ "name": "mercury",	"cost": 3 }
@@ -451,7 +451,7 @@
 							"nodePos": { "xPos": 6, "yPos": 3 },
 							"costs":
 							[
-								{ "name": "gold",		"cost": 3250 },
+								{ "name": "gold",		"cost": 3500 },
 								{ "name": "gemstones",	"cost": 6 },
 								{ "name": "dust",		"cost": 40 }
 							]
@@ -498,7 +498,7 @@
 							"nodePos": { "xPos": 4, "yPos": 3 },
 							"costs":
 							[
-								{ "name": "gold",		"cost": 4500 },
+								{ "name": "gold",		"cost": 4000 },
 								{ "name": "wood",		"cost": 20 },
 								{ "name": "ore",		"cost": 5 },
 								{ "name": "dust",		"cost": 50 }
@@ -533,7 +533,7 @@
 							"nodePos": { "xPos": 5, "yPos": 3 },
 							"costs":
 							[
-								{ "name": "gold",		"cost": 3500 },
+								{ "name": "gold",		"cost": 4000 },
 								{ "name": "ore",		"cost": 10 },
 								{ "name": "gemstones",	"cost": 10 }
 							]
@@ -1473,6 +1473,50 @@
 					]
 				},
 				{
+					"buildTag": "easy_another",
+					"chance": 100,
+					"order":
+					[
+						{ "sid": "Build_Tavern", "level": 1 },
+						{ "sid": "Build_Main", "level": 1 },
+						{ "sid": "Build_Magic_Guild", "level": 1 },
+						{ "sid": "Build_Tier_1", "level": 1 },
+						{ "sid": "Build_Tier_2", "level": 1 },
+
+						{ "sid": "Build_Main", "level": 2 },
+						{ "sid": "Build_Main", "level": 3 },
+						{ "sid": "Build_Bank", "level": 1 },
+						{ "sid": "Build_Wall", "level": 1 },
+						{ "sid": "Build_Treasury", "level": 1 },
+						{ "sid": "Build_Market", "level": 1 },
+						{ "sid": "Build_Resource_Depot", "level": 1 },
+
+						{ "sid": "Build_Resource_Depot_level_2", "level": 1 },
+						{ "sid": "Build_Tier_3", "level": 1 },
+						{ "sid": "Build_Tier_4", "level": 1 },
+						{ "sid": "Build_Magic_Guild", "level": 2 },
+						{ "sid": "Build_Tier_3", "level": 2 },
+						{ "sid": "Build_Wall", "level": 2 },
+
+						{ "sid": "Build_Tier_1", "level": 2 },
+						{ "sid": "Build_Tier_2", "level": 2 },
+						{ "sid": "Build_Tier_5", "level": 1 },
+						{ "sid": "Build_Tier_6", "level": 1 },
+						{ "sid": "Build_Artifact_Market", "level": 1 },
+						{ "sid": "Build_Tier_4", "level": 2 },
+						{ "sid": "Build_Tier_5", "level": 2 },
+						
+						{ "sid": "Build_Intelligence_Academy", "level": 1 },
+						{ "sid": "Build_Tier_6", "level": 2 },
+						{ "sid": "Build_Magic_Guild", "level": 3 },
+						{ "sid": "Build_Magic_Guild", "level": 4 },
+						{ "sid": "Build_Training_Range", "level": 1 },
+						{ "sid": "Build_Tier_7", "level": 1 },
+						{ "sid": "Build_Tier_7", "level": 2 }
+						
+					]
+				},
+				{
 					"buildTag": "normal",
 					"chance": 100,
 					"order":
@@ -1577,12 +1621,12 @@
 						{ "sid": "Build_Tier_1", "level": 2 },
 						{ "sid": "Build_Tier_5", "level": 1 },
 						{ "sid": "Build_Tier_3", "level": 1 },
-						{ "sid": "Build_Tier_3", "level": 2 },
+						{ "sid": "Build_Magic_Guild", "level": 1 },
 						{ "sid": "Build_Wall", "level": 1 },
 						{ "sid": "Build_Wall", "level": 2 },
 
+						{ "sid": "Build_Tier_3", "level": 2 },	
 						{ "sid": "Build_Tier_5", "level": 2 },
-						{ "sid": "Build_Magic_Guild", "level": 1 },
 						{ "sid": "Build_Tier_4", "level": 1 },
 						{ "sid": "Build_Tier_4", "level": 2 },
 						{ "sid": "Build_Intelligence_Academy", "level": 1 },						
@@ -1610,93 +1654,47 @@
 					]
 				},
 				{
-					"buildTag": "hard",
+					"buildTag": "normal_another",
 					"chance": 100,
 					"order":
 					[
 						{ "sid": "Build_Tavern", "level": 1 },
 						{ "sid": "Build_Main", "level": 1 },
+						{ "sid": "Build_Magic_Guild", "level": 1 },
 						{ "sid": "Build_Tier_1", "level": 1 },
 						{ "sid": "Build_Tier_2", "level": 1 },
 
-						{ "sid": "Build_Tier_2", "level": 2 },
-						{ "sid": "Build_Tier_5", "level": 1 },
-						{ "sid": "Build_Tier_3", "level": 1 },
-						{ "sid": "Build_Magic_Guild", "level": 1 },
-						{ "sid": "Build_Tier_4", "level": 1 },
-						{ "sid": "Build_Tier_6", "level": 1 },
 						{ "sid": "Build_Main", "level": 2 },
-						
-						{ "sid": "Build_Tier_6", "level": 2 },
-						{ "sid": "Build_Tier_5", "level": 2 },
-						{ "sid": "Build_Wall", "level": 1 },
-						{ "sid": "Build_Wall", "level": 2 },
-						{ "sid": "Build_Wall", "level": 3 },
-						{ "sid": "Build_Magic_Guild", "level": 2 },
-						{ "sid": "Build_Tier_7", "level": 1 },
-
-						{ "sid": "Build_Bank", "level": 1 },
-						{ "sid": "Build_Treasury", "level": 1 },
-						{ "sid": "Build_Tier_7", "level": 2 },
-						{ "sid": "Build_Market", "level": 1 },
-						{ "sid": "Build_Resource_Depot", "level": 1 },	
-						{ "sid": "Build_Resource_Depot_level_2", "level": 1 },
-						{ "sid": "Build_Tier_3", "level": 2 },
-
-						{ "sid": "Build_Tier_4", "level": 2 },
-						{ "sid": "Build_Tier_1", "level": 2 },
 						{ "sid": "Build_Main", "level": 3 },
-						{ "sid": "Build_Intelligence_Academy", "level": 1 },
-						{ "sid": "Build_Magic_Guild", "level": 3 },
-						{ "sid": "Build_Magic_Guild", "level": 4 },
-						{ "sid": "Build_Training_Range", "level": 1 },
-
-						{ "sid": "Build_Artifact_Market", "level": 1 }
-						
-					]
-				},
-				{
-					"buildTag": "hard",
-					"chance": 100,
-					"order":
-					[
-						{ "sid": "Build_Tavern", "level": 1 },
-						{ "sid": "Build_Main", "level": 1 },
-						{ "sid": "Build_Tier_1", "level": 1 },
-						{ "sid": "Build_Tier_2", "level": 1 },
-
-						{ "sid": "Build_Tier_3", "level": 1 },
-						{ "sid": "Build_Magic_Guild", "level": 1 },
-						{ "sid": "Build_Tier_4", "level": 1 },
-						{ "sid": "Build_Magic_Guild", "level": 2 },
-						{ "sid": "Build_Tier_7", "level": 1 },
-						{ "sid": "Build_Tier_4", "level": 2 },
-						{ "sid": "Build_Tier_2", "level": 2 },
-
-						{ "sid": "Build_Tier_7", "level": 2 },
-						{ "sid": "Build_Tier_3", "level": 2 },
-						{ "sid": "Build_Wall", "level": 1 },
-						{ "sid": "Build_Wall", "level": 2 },
-						{ "sid": "Build_Wall", "level": 3 },
-						{ "sid": "Build_Main", "level": 2 },
-						{ "sid": "Build_Tier_6", "level": 1 },
-
 						{ "sid": "Build_Bank", "level": 1 },
+						{ "sid": "Build_Wall", "level": 1 },
 						{ "sid": "Build_Treasury", "level": 1 },
 						{ "sid": "Build_Market", "level": 1 },
-						{ "sid": "Build_Tier_5", "level": 1 },
-						{ "sid": "Build_Tier_5", "level": 2 },
 						{ "sid": "Build_Resource_Depot", "level": 1 },
-						{ "sid": "Build_Resource_Depot_level_2", "level": 1 },
 
+						{ "sid": "Build_Resource_Depot_level_2", "level": 1 },
+						{ "sid": "Build_Tier_3", "level": 1 },
+						{ "sid": "Build_Tier_4", "level": 1 },
+						{ "sid": "Build_Magic_Guild", "level": 2 },
+						{ "sid": "Build_Tier_7", "level": 1 },
+						{ "sid": "Build_Tier_4", "level": 2 },
+
+						{ "sid": "Build_Tier_2", "level": 2 },
+						{ "sid": "Build_Tier_7", "level": 2 },
+						{ "sid": "Build_Tier_3", "level": 2 },
+						{ "sid": "Build_Wall", "level": 2 },
+						{ "sid": "Build_Tier_6", "level": 1 },
+						{ "sid": "Build_Tier_5", "level": 1 },
+
+						{ "sid": "Build_Tier_5", "level": 2 },
 						{ "sid": "Build_Tier_1", "level": 2 },
-						{ "sid": "Build_Main", "level": 3 },
+						{ "sid": "Build_Wall", "level": 3 },
 						{ "sid": "Build_Intelligence_Academy", "level": 1 },
 						{ "sid": "Build_Artifact_Market", "level": 1 },
 						{ "sid": "Build_Tier_6", "level": 2 },
 						{ "sid": "Build_Magic_Guild", "level": 3 },
 						{ "sid": "Build_Magic_Guild", "level": 4 },
-
+						
 						{ "sid": "Build_Training_Range", "level": 1 }
 					]
 				},
@@ -1710,40 +1708,173 @@
 						{ "sid": "Build_Tier_1", "level": 1 },
 						{ "sid": "Build_Tier_2", "level": 1 },
 
-						{ "sid": "Build_Tier_5", "level": 1 },
-						{ "sid": "Build_Tier_3", "level": 1 },
-						{ "sid": "Build_Magic_Guild", "level": 1 },
-						{ "sid": "Build_Tier_4", "level": 1 },
-						{ "sid": "Build_Magic_Guild", "level": 2 },
-						{ "sid": "Build_Tier_6", "level": 1 },
 						{ "sid": "Build_Tier_2", "level": 2 },
-						
+						{ "sid": "Build_Magic_Guild", "level": 1 },
+						{ "sid": "Build_Main", "level": 2 },
+						{ "sid": "Build_Tier_3", "level": 1 },
+						{ "sid": "Build_Tier_5", "level": 1 },
+						{ "sid": "Build_Tier_4", "level": 1 },
+						{ "sid": "Build_Bank", "level": 1 },
+
+						{ "sid": "Build_Main", "level": 3 },
+						{ "sid": "Build_Magic_Guild", "level": 2 },
 						{ "sid": "Build_Tier_7", "level": 1 },
-						{ "sid": "Build_Tier_1", "level": 2 },
+						{ "sid": "Build_Tier_6", "level": 1 },
 						{ "sid": "Build_Wall", "level": 1 },
 						{ "sid": "Build_Wall", "level": 2 },
 						{ "sid": "Build_Wall", "level": 3 },
-						{ "sid": "Build_Tier_3", "level": 2 },
-						{ "sid": "Build_Tier_5", "level": 2 },
 
-						{ "sid": "Build_Tier_4", "level": 2 },
-						{ "sid": "Build_Main", "level": 2 },
-						{ "sid": "Build_Tier_6", "level": 2 },
-						{ "sid": "Build_Bank", "level": 1 },
 						{ "sid": "Build_Treasury", "level": 1 },
-						{ "sid": "Build_Intelligence_Academy", "level": 1 },
+						{ "sid": "Build_Tier_5", "level": 2 },
 						{ "sid": "Build_Market", "level": 1 },
-						
+						{ "sid": "Build_Tier_3", "level": 2 },
+						{ "sid": "Build_Tier_4", "level": 2 },
+						{ "sid": "Build_Tier_6", "level": 2 },
+						{ "sid": "Build_Tier_7", "level": 2 },
+
+						{ "sid": "Build_Tier_1", "level": 2 },
 						{ "sid": "Build_Resource_Depot", "level": 1 },
 						{ "sid": "Build_Resource_Depot_level_2", "level": 1 },
-						{ "sid": "Build_Tier_7", "level": 2 },
+						{ "sid": "Build_Intelligence_Academy", "level": 1 },
+						{ "sid": "Build_Magic_Guild", "level": 3 },
+						{ "sid": "Build_Magic_Guild", "level": 4 },
+						{ "sid": "Build_Training_Range", "level": 1 },
+
+						{ "sid": "Build_Artifact_Market", "level": 1 }
+					]
+				},
+				{
+					"buildTag": "hard",
+					"chance": 100,
+					"order":
+					[
+						{ "sid": "Build_Tavern", "level": 1 },
+						{ "sid": "Build_Main", "level": 1 },
+						{ "sid": "Build_Tier_1", "level": 1 },
+						{ "sid": "Build_Tier_2", "level": 1 },
+
+						{ "sid": "Build_Tier_2", "level": 2 },
+						{ "sid": "Build_Magic_Guild", "level": 1 },
+						{ "sid": "Build_Main", "level": 2 },
+						{ "sid": "Build_Tier_3", "level": 1 },
+						{ "sid": "Build_Tier_4", "level": 1 },
+						{ "sid": "Build_Magic_Guild", "level": 2 },
+						{ "sid": "Build_Tier_7", "level": 1 },
+
+						{ "sid": "Build_Bank", "level": 1 },
 						{ "sid": "Build_Main", "level": 3 },
+						{ "sid": "Build_Tier_5", "level": 1 },
+						{ "sid": "Build_Tier_6", "level": 1 },
+						{ "sid": "Build_Wall", "level": 1 },
+						{ "sid": "Build_Wall", "level": 2 },
+						{ "sid": "Build_Wall", "level": 3 },
+
+						{ "sid": "Build_Treasury", "level": 1 },
+						{ "sid": "Build_Tier_5", "level": 2 },
+						{ "sid": "Build_Tier_7", "level": 2 },
+						{ "sid": "Build_Market", "level": 1 },
+						{ "sid": "Build_Tier_4", "level": 2 },
+						{ "sid": "Build_Tier_3", "level": 2 },
+						{ "sid": "Build_Tier_6", "level": 2 },
+
+						{ "sid": "Build_Tier_1", "level": 2 },
+						{ "sid": "Build_Resource_Depot", "level": 1 },
+						{ "sid": "Build_Resource_Depot_level_2", "level": 1 },
+						{ "sid": "Build_Intelligence_Academy", "level": 1 },
+						{ "sid": "Build_Magic_Guild", "level": 3 },
+						{ "sid": "Build_Magic_Guild", "level": 4 },
+						{ "sid": "Build_Training_Range", "level": 1 },
+						{ "sid": "Build_Artifact_Market", "level": 1 }
+					]
+				},
+				{
+					"buildTag": "hard",
+					"chance": 100,
+					"order":
+					[
+						{ "sid": "Build_Tavern", "level": 1 },
+						{ "sid": "Build_Main", "level": 1 },
+						{ "sid": "Build_Tier_1", "level": 1 },
+						{ "sid": "Build_Tier_2", "level": 1 },
+
+						{ "sid": "Build_Tier_2", "level": 2 },
+						{ "sid": "Build_Magic_Guild", "level": 1 },
+						{ "sid": "Build_Main", "level": 2 },
+						{ "sid": "Build_Tier_3", "level": 1 },
+						{ "sid": "Build_Tier_4", "level": 1 },
+						{ "sid": "Build_Tier_6", "level": 1 },
+						{ "sid": "Build_Bank", "level": 1 },
+
+						{ "sid": "Build_Main", "level": 3 },
+						{ "sid": "Build_Magic_Guild", "level": 2 },
+						{ "sid": "Build_Tier_7", "level": 1 },
+						{ "sid": "Build_Tier_5", "level": 1 },
+						{ "sid": "Build_Wall", "level": 1 },
+						{ "sid": "Build_Wall", "level": 2 },
+						{ "sid": "Build_Wall", "level": 3 },
+
+						{ "sid": "Build_Treasury", "level": 1 },
+						{ "sid": "Build_Tier_6", "level": 2 },
+						{ "sid": "Build_Market", "level": 1 },
+						{ "sid": "Build_Tier_3", "level": 2 },
+						{ "sid": "Build_Tier_4", "level": 2 },
+						{ "sid": "Build_Tier_5", "level": 2 },
+						{ "sid": "Build_Tier_7", "level": 2 },
+
+						{ "sid": "Build_Tier_1", "level": 2 },
+						{ "sid": "Build_Resource_Depot", "level": 1 },
+						{ "sid": "Build_Resource_Depot_level_2", "level": 1 },
+						{ "sid": "Build_Intelligence_Academy", "level": 1 },
 						{ "sid": "Build_Magic_Guild", "level": 3 },
 						{ "sid": "Build_Magic_Guild", "level": 4 },
 						{ "sid": "Build_Training_Range", "level": 1 },
 						
 						{ "sid": "Build_Artifact_Market", "level": 1 }
-						
+					]
+				},
+				{
+					"buildTag": "hard_another",
+					"chance": 100,
+					"order":
+					[
+						{ "sid": "Build_Tavern", "level": 1 },
+						{ "sid": "Build_Main", "level": 1 },
+						{ "sid": "Build_Magic_Guild", "level": 1 },
+						{ "sid": "Build_Tier_1", "level": 1 },
+						{ "sid": "Build_Tier_2", "level": 1 },
+
+						{ "sid": "Build_Main", "level": 2 },
+						{ "sid": "Build_Bank", "level": 1 },
+						{ "sid": "Build_Main", "level": 3 },
+						{ "sid": "Build_Wall", "level": 1 },
+						{ "sid": "Build_Treasury", "level": 1 },
+						{ "sid": "Build_Market", "level": 1 },
+						{ "sid": "Build_Resource_Depot", "level": 1 },
+
+						{ "sid": "Build_Resource_Depot_level_2", "level": 1 },
+						{ "sid": "Build_Tier_3", "level": 1 },
+						{ "sid": "Build_Tier_4", "level": 1 },
+						{ "sid": "Build_Magic_Guild", "level": 2 },
+						{ "sid": "Build_Tier_7", "level": 1 },
+						{ "sid": "Build_Tier_4", "level": 2 },
+
+						{ "sid": "Build_Tier_2", "level": 2 },
+						{ "sid": "Build_Tier_7", "level": 2 },
+						{ "sid": "Build_Tier_3", "level": 2 },
+						{ "sid": "Build_Wall", "level": 2 },
+						{ "sid": "Build_Wall", "level": 3 },
+						{ "sid": "Build_Tier_6", "level": 1 },
+						{ "sid": "Build_Tier_5", "level": 1 },
+
+						{ "sid": "Build_Tier_5", "level": 2 },
+						{ "sid": "Build_Tier_1", "level": 2 },
+						{ "sid": "Build_Intelligence_Academy", "level": 1 },
+						{ "sid": "Build_Artifact_Market", "level": 1 },
+						{ "sid": "Build_Tier_6", "level": 2 },
+						{ "sid": "Build_Magic_Guild", "level": 3 },
+						{ "sid": "Build_Magic_Guild", "level": 4 },
+
+						{ "sid": "Build_Training_Range", "level": 1 }
 					]
 				}
 			]

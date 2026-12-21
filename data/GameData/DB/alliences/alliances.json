@@ -1,0 +1,77 @@
+{
+	"array":
+	[
+		{
+			"id": "alliance_1",
+			"icon": "Alliance_Emblem_Deep",
+			"name": "alliance_team_1",
+			"desc": "alliance_1_desc"
+		},
+		{
+			"id": "alliance_2",
+			"icon": "Alliance_Emblem_High",
+			"name": "alliance_team_7",
+			"desc": "alliance_2_desc"
+		},
+		{
+			"id": "alliance_3",
+			"icon": "Alliance_Emblem_Cup",
+			"name": "alliance_team_2",
+			"desc": "alliance_3_desc"
+		},
+		{
+			"id": "alliance_4",
+			"icon": "Alliance_Emblem_Fist",
+			"name": "alliance_team_8",
+			"desc": "alliance_4_desc"
+		},
+		{
+			"id": "alliance_5",
+			"icon": "Alliance_Emblem_TheEye",
+			"name": "alliance_team_3",
+			"desc": "alliance_5_desc"
+		},
+		{
+			"id": "alliance_6",
+			"icon": "Alliance_Emblem_Hand",
+			"name": "alliance_team_9",
+			"desc": "alliance_6_desc"
+		},
+		{
+			"id": "alliance_7",
+			"icon": "Alliance_Emblem_Flower",
+			"name": "alliance_team_4",
+			"desc": "alliance_7_desc"
+		},
+		{
+			"id": "alliance_8",
+			"icon": "Alliance_Emblem_Scull",
+			"name": "alliance_team_10",
+			"desc": "alliance_8_desc"
+		},
+		{
+			"id": "alliance_9",
+			"icon": "Alliance_Emblem_Key",
+			"name": "alliance_team_5",
+			"desc": "alliance_9_desc"
+		},
+		{
+			"id": "alliance_10",
+			"icon": "Alliance_Emblem_Lock",
+			"name": "alliance_team_11",
+			"desc": "alliance_10_desc"
+		},
+		{
+			"id": "alliance_11",
+			"icon": "Alliance_Emblem_Moon",
+			"name": "alliance_team_12",
+			"desc": "alliance_11_desc"
+		},
+		{
+			"id": "alliance_12",
+			"icon": "Alliance_Emblem_Sun",
+			"name": "alliance_team_6",
+			"desc": "alliance_12_desc"
+		}
+	]
+}

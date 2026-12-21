@@ -30,23 +30,24 @@ Generated template preview:
 ├── main.go                                  # Process entry
 ├── go.mod
 ├── data/
-│   ├── ExampleTemplates/                    # 57 reference .rmg.json templates
+│   ├── ExampleTemplates/                    # 67 reference .rmg.json templates
 │   ├── Images/                              # Preview images of the reference templates
-│   └── GameData/
-│       ├── DB/                              # Extracted game database (buffs, AI picks…)
+│   └── GameData/                            # Game files a template can reference (see data/GameData/README.md)
+│       ├── README.md                        # Inventory: what is kept, what it backs, what was removed
+│       ├── DB/                              # Extracted game database (objects, items, spells, building presets…)
 │       └── GeneratorData/                   # Game configuration & content pools
 │           ├── generator_config.json
-│           ├── generator_environment_assets.json
+│           ├── generator_schema_advanced_settings.json
+│           ├── generator_schema_debug_start.json
 │           ├── generator_stats_config.json
 │           ├── content_lists/
 │           ├── content_pools/
-│           ├── encounter_templates/
 │           └── zone_layouts/
 ├── app/                                     # Front-ends (presentation only)
 │   ├── gui/                                 # Gio desktop GUI
 │   │   ├── program.go                       # Gio app bootstrap + event loop
 │   │   ├── editor/                          # Window, tab strip, toolbar
-│   │   ├── panels/                          # generalPanel / layoutPanel(+Topology,+Zones) / bonusesPanel / previewPanel
+│   │   ├── panels/                          # previewPanel + types.go aliases; general_panel/, layout_panel/, bonuses_panel/ (a private section struct per file)
 │   │   ├── dialogs/                         # Zone content, bonus, item/spell pickers, rule, browse + zone editor dialogs
 │   │   ├── components/                      # Dropdown + segment-button widgets
 │   │   ├── widgets/                         # Reusable buttons, sliders, sections, textboxes…
@@ -321,9 +322,10 @@ go tool pprof -http :42069 cpu.prof
 
 ## Related
 
-- [data/ExampleTemplates/](data/ExampleTemplates) - 57 reference templates
+- [data/ExampleTemplates/](data/ExampleTemplates) - 67 reference templates
   from the game itself, invaluable when reasoning about the on-disk schema.
-- [data/GameData/](data/GameData/) - fraction of in-game generator files extracted from `Core.zip`.
+- [data/GameData/](data/GameData/) - the in-game files a template can reference, extracted from `Core.zip`;
+  inventoried in [data/GameData/README.md](data/GameData/README.md).
 - [QUICKSTART.md](QUICKSTART.md) - short guide for first-time users.
 
 ## License

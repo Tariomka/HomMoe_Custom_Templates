@@ -17,6 +17,7 @@
 				{
 					"rollChance": 30,
 					"value": 3000,
+					"aiValue": 9000,
 					"customGuardValue": 2675,
 
 					"guardUnits":
@@ -24,7 +25,7 @@
 						{ "sid": "lich", "amount": 3 },
 						{ "sid": "unfrozen_cultist", "amount": 36 },	
 						{ "sid": "arbitrator", "amount": 1 },					
-						{ "sid": "succubus", "amount": 1 }											
+						{ "sid": "succubus", "amount": 2 }											
 					],
 
 					"rewardSet":
@@ -53,6 +54,7 @@
 				{
 					"rollChance": 30,
 					"value": 4250,
+					"aiValue": 13000,
 					"customGuardValue": 2675,
 
 					"guardUnits":
@@ -60,7 +62,7 @@
 						{ "sid": "lich", "amount": 4 },
 						{ "sid": "unfrozen_cultist", "amount": 36 },	
 						{ "sid": "arbitrator", "amount": 2 },					
-						{ "sid": "succubus", "amount": 2 }											
+						{ "sid": "succubus", "amount": 3 }											
 					],
 
 					"rewardSet":
@@ -89,6 +91,7 @@
 				{
 					"rollChance": 25,
 					"value": 5500,
+					"aiValue": 17000,
 					"customGuardValue": 2675,
 
 					"guardUnits":
@@ -96,7 +99,7 @@
 						{ "sid": "lich", "amount": 5 },
 						{ "sid": "unfrozen_cultist", "amount": 36 },	
 						{ "sid": "arbitrator", "amount": 3 },					
-						{ "sid": "succubus", "amount": 3 }	
+						{ "sid": "succubus", "amount": 4 }	
 					],
 
 					"rewardSet":
@@ -125,6 +128,7 @@
 				{
 					"rollChance": 15,
 					"value": 6750,
+					"aiValue": 20000,
 					"customGuardValue": 2675,
 
 					"guardUnits":
@@ -132,7 +136,7 @@
 						{ "sid": "lich", "amount": 6 },
 						{ "sid": "unfrozen_cultist", "amount": 36 },	
 						{ "sid": "arbitrator", "amount": 4 },					
-						{ "sid": "succubus", "amount": 4 }	
+						{ "sid": "succubus", "amount": 5 }	
 					],
 
 					"rewardSet":

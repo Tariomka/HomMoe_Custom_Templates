@@ -1,0 +1,161 @@
+{
+	"settings": 
+	[
+		{
+			"sid": "random_items",
+			"nameSid": "random_map_advanced_random_items_name",
+			"descriptionSid": "random_map_advanced_random_items_desc",
+			"contentLists": [
+				"basic_content_list_pickup_random_items"
+			],
+			"levels": [ 0.0, 0.5, 1.0, 2.0, 4.0 ]
+		},
+
+		{
+			"sid": "parndora_boxes",
+			"nameSid": "random_map_advanced_pandora_boxes_name",
+			"descriptionSid": "random_map_advanced_pandora_boxes_desc",
+			"contentLists": [
+				"basic_content_list_pickup_pandora_box",       
+				"basic_content_list_pickup_pandora_box_gold",      
+				"basic_content_list_pickup_pandora_box_exp",       
+				"basic_content_list_pickup_pandora_box_units",     
+				"basic_content_list_pickup_pandora_box_all_stats", 
+				"basic_content_list_pickup_pandora_box_magic"    
+			],
+			"levels": [ 0.0, 0.5, 1.0, 2.0, 4.0 ]
+		},
+
+		{
+			"sid": "scroll_boxes",
+			"nameSid": "random_map_advanced_scroll_boxes_name",
+			"descriptionSid": "random_map_advanced_scroll_boxes_desc",
+			"contentLists": [
+				"basic_content_list_pickup_scroll_box",
+				"basic_content_list_pickup_scroll_box_tier_1",
+				"basic_content_list_pickup_scroll_box_tier_2",
+				"basic_content_list_pickup_scroll_box_tier_3",
+				"basic_content_list_pickup_scroll_box_tier_4",
+				"basic_content_list_pickup_scroll_box_tier_5",
+				"basic_content_list_pickup_scroll_box_control_spells",
+				"basic_content_list_pickup_enchanted_scroll_box",
+				"basic_content_list_pickup_enchanted_scroll_box_tier_1",
+				"basic_content_list_pickup_enchanted_scroll_box_tier_2",
+				"basic_content_list_pickup_enchanted_scroll_box_tier_3",
+				"basic_content_list_pickup_enchanted_scroll_box_tier_4",
+				"basic_content_list_pickup_enchanted_scroll_box_tier_5",
+				"basic_content_list_pickup_enchanted_scroll_box_world_spells",
+				"basic_content_list_pickup_mythic_scroll_box"
+			],
+			"levels": [ 0.0, 0.5, 1.0, 2.0, 4.0 ]
+		},
+
+		{
+			"sid": "magic_buildings",
+			"nameSid": "random_map_advanced_magic_buildings_name",
+			"descriptionSid": "random_map_advanced_magic_buildings_desc",
+			"contentLists": [
+				"basic_content_list_building_magic_tier_1",
+				"basic_content_list_building_magic_tier_2",
+				"basic_content_list_building_hero_buff_tier_1"
+			],
+			"levels": [ 0.0, 0.5, 1.0, 2.0, 4.0 ]
+		},
+
+		{
+			"sid": "hero_stats_buildings",
+			"nameSid": "random_map_advanced_hero_stats_buildings_name",
+			"descriptionSid": "random_map_advanced_hero_stats_buildings_desc",
+			"contentLists": [
+				"basic_content_list_building_hero_stats_and_skills_tier_1",
+				"basic_content_list_building_hero_stats_and_skills_tier_2",
+				"basic_content_list_building_hero_stats_and_skills_tier_3"
+			],
+			"levels": [ 0.0, 0.5, 1.0, 2.0, 4.0 ]
+		},
+
+		{
+			"sid": "unguarded_resource_objects",
+			"nameSid": "random_map_advanced_unguarded_resource_objects_name",
+			"descriptionSid": "random_map_advanced_unguarded_resource_objects_desc",
+			"contentLists": [
+				"basic_content_list_basic_storage",
+				"basic_content_list_building_resource_banks_tier_1",
+				"basic_content_list_building_resource_banks_tier_2"
+			],
+			"levels": [ 0.0, 0.5, 1.0, 2.0, 4.0 ]
+		},
+
+		{
+			"sid": "guarded_resource_banks",
+			"nameSid": "random_map_advanced_guarded_resource_banks_name",
+			"descriptionSid": "random_map_advanced_guarded_resource_banks_desc",
+			"contentLists": [
+				"basic_content_list_building_guarded_resource_banks_tier_1",
+				"basic_content_list_building_guarded_resource_banks_tier_2",
+				"basic_content_list_building_guarded_resource_banks_tier_2_no_biome_restriction",
+				"basic_content_list_building_guarded_resource_banks_tier_3",
+				"basic_content_list_building_guarded_resource_banks_tier_3_base",
+				"basic_content_list_building_guarded_resource_banks_tier_3_pro"
+			],
+			"levels": [ 0.0, 0.5, 1.0, 2.0, 4.0 ]
+		},
+
+		{
+			"sid": "exp_buildings",
+			"nameSid": "random_map_advanced_guarded_exp_buildings_name",
+			"descriptionSid": "random_map_advanced_guarded_exp_buildings_desc",
+			"contentLists": [
+				"basic_content_list_building_hero_exp_tier_1",
+				"basic_content_list_building_hero_exp_tier_2"
+			],
+			"levels": [ 0.0, 0.5, 1.0, 2.0, 4.0 ]
+		},
+
+		{
+			"sid": "guarded_unit_banks",
+			"nameSid": "random_map_advanced_guarded_unit_banks_name",
+			"descriptionSid": "random_map_advanced_guarded_unit_banks_desc",
+			"contentLists": [
+				"basic_content_list_building_guarded_units_banks",
+				"basic_content_list_building_guarded_units_banks_no_biome_restriction",
+				"basic_content_list_building_guarded_units_banks_only_biome_restriction"
+			],
+			"levels": [ 0.0, 0.5, 1.0, 2.0, 4.0 ]
+		},
+
+		{
+			"sid": "random_hires",
+			"nameSid": "random_map_advanced_random_hires_name",
+			"descriptionSid": "random_map_advanced_random_hires_desc",
+			"contentLists": [
+				"basic_content_list_building_random_hires",
+				"basic_content_list_building_random_hires_tier_1_2_3_4",
+				"basic_content_list_building_random_hires_tier_5_6_7"
+			],
+			"levels": [ 0.0, 0.5, 1.0, 2.0, 4.0 ]
+		},
+
+		{
+			"sid": "prisons",
+			"nameSid": "random_map_advanced_prisons_name",
+			"descriptionSid": "random_map_advanced_prisons_desc",
+			"contentLists": [
+				"basic_content_list_pickup_prison"
+			],
+			"levels": [ 0.0, 0.5, 1.0, 2.0, 4.0 ],
+			"hideForSingleHero": true
+		},
+
+		{
+			"sid": "uncommon_interact_buildings",
+			"nameSid": "random_map_advanced_guarded_interact_buildings_name",
+			"descriptionSid": "random_map_advanced_guarded_interact_buildings_desc",
+			"contentLists": [
+				"basic_content_list_building_uncommon_interact",
+				"basic_content_list_building_epic_interact"
+			],
+			"levels": [ 0.0, 0.5, 1.0, 2.0, 4.0 ]
+		}
+	]
+}

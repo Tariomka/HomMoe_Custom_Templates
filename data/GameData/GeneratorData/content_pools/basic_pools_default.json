@@ -8,11 +8,11 @@
 		[
 			{ 	"weight": 20000,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 100 }, { "sid" : "random_item_epic", "weight": 100 }, { "sid" : "random_item_legendary", "weight": 100 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 100 }, { "sid" : "random_item_epic", "weight": 100 }, { "sid" : "random_item_legendary", "weight": 100 }, { "sid" : "random_item_mythical", "weight": 8 } ]
 			},
 
 			{ 	"weight": 0,
-				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats", "basic_content_list_pickup_pandora_box_magic_school", "basic_content_list_pickup_pandora_box_magic_tier" ]
+				"includeLists":		[ "basic_content_list_pickup_pandora_box_gold", "basic_content_list_pickup_pandora_box_exp", "basic_content_list_pickup_pandora_box_units", "basic_content_list_pickup_pandora_box_all_stats" ]
 			},
 			{ 	"weight": 0,
 				"includeLists":		[ "basic_content_list_pickup_pandora_box" ]

@@ -82,7 +82,7 @@ the json.
 
 ---
 
-In [layoutPanelZones.go](../../app/gui/panels/layoutPanelZones.go) instead of creating
+In [layoutPanelZones.go](../../app/gui/panels/layout_panel/zonesSection.go) instead of creating
 setters and getters, make Editor Stage have those setters and getters.
 
 ---
@@ -143,3 +143,13 @@ of making calculations manually, like `positionAngle` and `FindOpenPosition`.
 Need to check this repo [Olden Era Maps](https://github.com/embrisa/OldenEraMaps/tree/main) to
 import exact or similar template validation system with details listed for users to understand
 in a separate (forth) `Validation` tab.
+
+Additionally need to check [AuroraRMG](https://github.com/sany86russ/AuroraRMG/tree/main) for
+validation, missing features and other technical additions.
+
+---
+
+Update the template entity with the newest game template data and expose the properties to be
+editable in the template generator.
+
+---

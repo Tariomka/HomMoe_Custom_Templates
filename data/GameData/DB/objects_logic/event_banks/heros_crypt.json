@@ -15,7 +15,7 @@
 			[
 				{
 					"rollChance": 450,
-					"value": 2000,
+					"value": 8000,
 
 					"guardUnits": [],
 
@@ -69,7 +69,7 @@
 				},
 				{
 					"rollChance": 350,
-					"value": 4000,
+					"value": 8000,
 
 					"guardUnits": [],
 
@@ -182,7 +182,7 @@
 				},
 				{
 					"rollChance": 150,
-					"value": 16000,
+					"value": 8000,
 
 					"guardUnits": [],
 

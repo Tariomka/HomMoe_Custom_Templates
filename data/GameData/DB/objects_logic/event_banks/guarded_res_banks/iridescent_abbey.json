@@ -17,6 +17,7 @@
 				{
 					"rollChance": 30,
 					"value": 3000,
+					"aiValue": 9000,
 					"customGuardValue": 2175,
 
 					"guardUnits":
@@ -53,6 +54,7 @@
 				{
 					"rollChance": 30,
 					"value": 4250,
+					"aiValue": 13000,
 					"customGuardValue": 2175,
 
 					"guardUnits":
@@ -89,6 +91,7 @@
 				{
 					"rollChance": 25,
 					"value": 5500,
+					"aiValue": 17000,
 					"customGuardValue": 2175,
 
 					"guardUnits":
@@ -125,6 +128,7 @@
 				{
 					"rollChance": 15,
 					"value": 6750,
+					"aiValue": 20000,
 					"customGuardValue": 2175,
 
 					"guardUnits":

@@ -10,7 +10,7 @@ type receiversFilters struct {
 //	gameRules.bonuses.receiverFilter
 func GetReceiversFilterValues() receiversFilters {
 	return receiversFilters{
-		StartingHero: "starting_hero",
+		StartingHero: "start_hero",
 		AllHeroes:    "all_heroes",
 	}
 }

@@ -5,7 +5,7 @@
 			"id": "remote_foothold",
 			"aiIgnore": true,
 			"goodsValue": 5000,
-
+			"applyMultipleInteraction": true,
 			"viewRadius": 6
 		}
 	]

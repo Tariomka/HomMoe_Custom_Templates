@@ -89,6 +89,24 @@ func referenceFieldCases() map[string]referenceFieldCase {
 			read:   func(zone template_model.Zone) any { return zone.RandomHireInitialUnitIncrement[0] },
 			mutate: func(zone template_model.Zone) { zone.RandomHireInitialUnitIncrement[0] = 9 },
 		},
+		"WhenRandomHireEnableModificatorWeeklyUnitIncrementIsMutated_SourceIsUnchanged": {
+			read: func(zone template_model.Zone) any {
+				return zone.RandomHireEnableModificatorWeeklyUnitIncrement[0]
+			},
+			mutate: func(zone template_model.Zone) { zone.RandomHireEnableModificatorWeeklyUnitIncrement[0] = false },
+		},
+		"WhenMatchLimitsIsMutated_SourceIsUnchanged": {
+			read:   func(zone template_model.Zone) any { return *zone.MatchLimits },
+			mutate: func(zone template_model.Zone) { *zone.MatchLimits = false },
+		},
+		"WhenMatchedGuardedContentPoolIsMutated_SourceIsUnchanged": {
+			read:   func(zone template_model.Zone) any { return zone.MatchedGuardedContentPool[0] },
+			mutate: func(zone template_model.Zone) { zone.MatchedGuardedContentPool[0] = "changed" },
+		},
+		"WhenMatchedUnguardedContentPoolIsMutated_SourceIsUnchanged": {
+			read:   func(zone template_model.Zone) any { return zone.MatchedUnguardedContentPool[0] },
+			mutate: func(zone template_model.Zone) { zone.MatchedUnguardedContentPool[0] = "changed" },
+		},
 		"WhenGuardedContentPoolIsMutated_SourceIsUnchanged": {
 			read:   func(zone template_model.Zone) any { return zone.GuardedContentPool[0] },
 			mutate: func(zone template_model.Zone) { zone.GuardedContentPool[0] = "changed" },
@@ -133,6 +151,10 @@ func referenceFieldCases() map[string]referenceFieldCase {
 			read:   func(zone template_model.Zone) any { return zone.MainObjects[0].PlacementArgs[0] },
 			mutate: func(zone template_model.Zone) { zone.MainObjects[0].PlacementArgs[0] = "changed" },
 		},
+		"WhenMainObjectUniformPlacementAnchorIsMutated_SourceIsUnchanged": {
+			read:   func(zone template_model.Zone) any { return zone.MainObjects[0].UniformPlacementAnchors[0].ZoneName },
+			mutate: func(zone template_model.Zone) { zone.MainObjects[0].UniformPlacementAnchors[0].ZoneName = "changed" },
+		},
 		"WhenMainObjectFactionArgsIsMutated_SourceIsUnchanged": {
 			read:   func(zone template_model.Zone) any { return zone.MainObjects[0].Faction.Args[0] },
 			mutate: func(zone template_model.Zone) { zone.MainObjects[0].Faction.Args[0] = "changed" },
@@ -169,23 +191,30 @@ func newPopulatedZone() template_model.Zone {
 			AffectedEncounters: 1,
 			TwoHoleEncounters:  2,
 		},
-		CrossroadsPosition:                  new(6),
-		GuardReactionDistribution:           []int{1, 2},
-		RandomHireEnableWeeklyUnitIncrement: []bool{true},
-		RandomHireInitialUnitIncrement:      []int{1},
-		GuardedContentPool:                  []string{"guarded"},
-		UnguardedContentPool:                []string{"unguarded"},
-		ResourcesContentPool:                []string{"resources"},
-		MandatoryContent:                    template_model.StringList{"mandatory"},
-		ContentCountLimits:                  template_model.StringList{"limit"},
-		ZoneBiome:                           template_model.TypedRef{Type: "zone", Args: []string{"zoneArg"}},
-		ContentBiome:                        template_model.TypedRef{Type: "content", Args: []string{"contentArg"}},
-		MetaObjectsBiome:                    template_model.TypedRef{Type: "meta", Args: []string{"metaArg"}},
+		CrossroadsPosition:                             new(6),
+		GuardReactionDistribution:                      []int{1, 2},
+		RandomHireEnableWeeklyUnitIncrement:            []bool{true},
+		RandomHireInitialUnitIncrement:                 []int{1},
+		RandomHireEnableModificatorWeeklyUnitIncrement: []bool{true},
+		MatchLimits:                 new(true),
+		MatchedGuardedContentPool:   []string{"matchedGuarded"},
+		MatchedUnguardedContentPool: []string{"matchedUnguarded"},
+		GuardedContentPool:          []string{"guarded"},
+		UnguardedContentPool:        []string{"unguarded"},
+		ResourcesContentPool:        []string{"resources"},
+		MandatoryContent:            template_model.StringList{"mandatory"},
+		ContentCountLimits:          template_model.StringList{"limit"},
+		ZoneBiome:                   template_model.TypedRef{Type: "zone", Args: []string{"zoneArg"}},
+		ContentBiome:                template_model.TypedRef{Type: "content", Args: []string{"contentArg"}},
+		MetaObjectsBiome:            template_model.TypedRef{Type: "meta", Args: []string{"metaArg"}},
 		MainObjects: []template_model.MainObject{{
 			Type:          "City",
 			Factions:      []string{"faction"},
 			PlacementArgs: []string{"arg"},
 			Faction:       &template_model.TypedRef{Type: "FromList", Args: []string{"factionArg"}},
+			UniformPlacementAnchors: []template_model.UniformPlacementAnchor{
+				{Type: "Zone", Weight: 1, ZoneName: "anchor"},
+			},
 		}},
 		Roads: []template_model.Road{{
 			Type: "road",

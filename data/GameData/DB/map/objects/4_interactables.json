@@ -4687,6 +4687,126 @@
 
 
 		{
+			"id": "rage_dragon_bank",
+			"tag": "Interact",
+			"isInteractable": true,
+			"prefs": [ "interactive/rage_dragon_bank" ],
+			"canBeMirrored": true,
+			"selectionUiPrefabID":"2x2",
+
+			"sizeX": 3, "sizeZ": 3,
+			"pivotX": 0, "pivotZ": 0,
+			"offsetX": 0.5, "offsetZ": 0.5,
+			"flippedOffset": 1,
+			"nodes": 
+			[
+				1, 1, 0,
+				1, 1, 2,
+				0, 2, 2
+			],
+			"generatorConfig": 
+			{
+				"buildingSizeX": 2,
+				"buildingSizeZ": 2,
+				"buildingLeftBottomX" : 0,
+				"buildingLeftBottomZ" : 1,
+				"buildingInteractionLayout" : 0
+			}
+		},
+
+
+
+		{
+			"id": "mirage_dragon_bank",
+			"tag": "Interact",
+			"isInteractable": true,
+			"prefs": [ "interactive/mirage_dragon_bank" ],
+			"canBeMirrored": true,
+			"selectionUiPrefabID":"2x2",
+
+			"sizeX": 3, "sizeZ": 3,
+			"pivotX": 0, "pivotZ": 0,
+			"offsetX": 0.5, "offsetZ": 0.5,
+			"flippedOffset": 1,
+			"nodes": 
+			[
+				1, 1, 0,
+				1, 1, 2,
+				0, 2, 2
+			],
+			"generatorConfig": 
+			{
+				"buildingSizeX": 2,
+				"buildingSizeZ": 2,
+				"buildingLeftBottomX" : 0,
+				"buildingLeftBottomZ" : 1,
+				"buildingInteractionLayout" : 0
+			}
+		},
+
+
+
+		{
+			"id": "time_dragon_bank",
+			"tag": "Interact",
+			"isInteractable": true,
+			"prefs": [ "interactive/time_dragon_bank" ],
+			"canBeMirrored": true,
+			"selectionUiPrefabID":"2x2",
+
+			"sizeX": 3, "sizeZ": 3,
+			"pivotX": 0, "pivotZ": 0,
+			"offsetX": 0.5, "offsetZ": 0.5,
+			"flippedOffset": 1,
+			"nodes": 
+			[
+				1, 1, 0,
+				1, 1, 2,
+				0, 2, 2
+			],
+			"generatorConfig": 
+			{
+				"buildingSizeX": 2,
+				"buildingSizeZ": 2,
+				"buildingLeftBottomX" : 0,
+				"buildingLeftBottomZ" : 1,
+				"buildingInteractionLayout" : 0
+			}
+		},
+
+
+
+		{
+			"id": "magic_dragon_bank",
+			"tag": "Interact",
+			"isInteractable": true,
+			"prefs": [ "interactive/magic_dragon_bank" ],
+			"canBeMirrored": true,
+			"selectionUiPrefabID":"2x2",
+
+			"sizeX": 3, "sizeZ": 3,
+			"pivotX": 0, "pivotZ": 0,
+			"offsetX": 0.5, "offsetZ": 0.5,
+			"flippedOffset": 1,
+			"nodes": 
+			[
+				1, 1, 0,
+				1, 1, 2,
+				0, 2, 2
+			],
+			"generatorConfig": 
+			{
+				"buildingSizeX": 2,
+				"buildingSizeZ": 2,
+				"buildingLeftBottomX" : 0,
+				"buildingLeftBottomZ" : 1,
+				"buildingInteractionLayout" : 0
+			}
+		},
+
+
+
+		{
 			"id": "infernal_cirque",
 			"tag": "Interact",
 			"isInteractable": true,
@@ -7237,7 +7357,60 @@
 				"buildingInteractionLayout" : 0
 			}
 		},
+		{
+			"id": "barracks_neutral_18",
+			"tag": "Interact",
+			"isInteractable": true,
+			"prefs": [ "barracks/barracks_neutral_trickster" ],
+			"canBeMirrored": true,
+			"selectionUiPrefabID":"2x2",
 
+			"sizeX": 3, "sizeZ": 3,
+			"pivotX": 0, "pivotZ": 0,
+			"offsetX": 0.55, "offsetZ": 0.5,
+			"flippedOffset": 1,
+			"nodes": 
+			[
+				1, 1, 0,
+				1, 1, 2,
+				0, 2, 2
+			],
+			"generatorConfig": 
+			{
+				"buildingSizeX": 2,
+				"buildingSizeZ": 2,
+				"buildingLeftBottomX" : 0,
+				"buildingLeftBottomZ" : 1,
+				"buildingInteractionLayout" : 0
+			}
+		},
+		{
+			"id": "barracks_neutral_19",
+			"tag": "Interact",
+			"isInteractable": true,
+			"prefs": [ "barracks/barracks_neutral_mummy" ],
+			"canBeMirrored": true,
+			"selectionUiPrefabID":"2x2",
+
+			"sizeX": 3, "sizeZ": 3,
+			"pivotX": 0, "pivotZ": 0,
+			"offsetX": 0.55, "offsetZ": 0.5,
+			"flippedOffset": 1,
+			"nodes": 
+			[
+				1, 1, 0,
+				1, 1, 2,
+				0, 2, 2
+			],
+			"generatorConfig": 
+			{
+				"buildingSizeX": 2,
+				"buildingSizeZ": 2,
+				"buildingLeftBottomX" : 0,
+				"buildingLeftBottomZ" : 1,
+				"buildingInteractionLayout" : 0
+			}
+		},
 
 
 		{
@@ -7452,7 +7625,34 @@
 			}
 		},
 
+		{
+			"id": "gladiator_spire",
+			"tag": "Interact",
+			"isInteractable": true,
+			"prefs": [ "interactive/gladiator_spire" ],
+			"canBeMirrored": true,
+			"selectionUiPrefabID":"1x1",
 
+			"sizeX": 3, "sizeZ": 3,
+			
+			"pivotX": 1, "pivotZ": 1,
+			"offsetX": 0, "offsetZ": 0,
+			"flippedOffset": 0,
+			"nodes": 
+			[
+				2, 2, 2,
+				2, 1, 2,
+				2, 2, 2
+			],
+			"generatorConfig": 
+			{
+				"buildingSizeX": 1,
+				"buildingSizeZ": 1,
+        		"buildingLeftBottomX" : 1,
+        		"buildingLeftBottomZ" : 1,
+        		"buildingInteractionLayout" : 3
+			}
+		},
 
 		{
 			"id": "stinging_sword_campaign",
@@ -8549,7 +8749,7 @@
 
 			"tag": "Interact",
 			"isInteractable": true,
-			"prefs": [ "interactive/mine_crystals" ],
+			"prefs": [ "interactive/campaign_empty_mine_crystals" ],
 			"customTerrain": true,
 			"canBeMirrored": true,
 			"selectionUiPrefabID":"2x2",
@@ -9271,6 +9471,38 @@
 				"buildingSizeX": 1,
 				"buildingSizeZ": 1,
         		"buildingLeftBottomX" : 1,
+        		"buildingLeftBottomZ" : 0,
+        		"buildingInteractionLayout" : 0
+			}
+		},
+		
+		{
+			"id": "cm_dc_pile_of_books",
+
+			"name": "cm_dc_pile_of_books_name",
+			"description": "cm_dc_pile_of_books_description",
+			"narrativeDescription": "cm_dc_pile_of_books_narrativeDescription",
+
+			"tag": "Interact",
+			"isInteractable": true,
+			"prefs": [ "interactive/pile_of_books" ],
+			"canBeMirrored": true,
+			"selectionUiPrefabID":"1x1",
+
+			"sizeX": 2, "sizeZ": 2,
+			"pivotX": 0, "pivotZ": 0,
+			"offsetX": 0, "offsetZ": 0,
+			"flippedOffset": 0,
+			"nodes": 
+			[
+				1, 2,
+				2, 2
+			],
+			"generatorConfig": 
+			{
+				"buildingSizeX": 1,
+				"buildingSizeZ": 1,
+        		"buildingLeftBottomX" : 0,
         		"buildingLeftBottomZ" : 0,
         		"buildingInteractionLayout" : 0
 			}

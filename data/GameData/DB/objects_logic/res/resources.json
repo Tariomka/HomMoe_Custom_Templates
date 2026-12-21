@@ -8,13 +8,13 @@
 			"customGuardValue": 250,
 			"rollChance": 10,
 
-			"chances": [ 75, 85, 100, 100, 85, 75 ],
+			"chances": [ 75, 85, 100, 85, 75 ],
 
 			"resArr":
 			[
 				{
 					"resName": "gold",
-					"values": [ 400, 500, 600, 700, 800, 900 ]
+					"values": [ 400, 500, 600, 700, 800 ]
 				}
 			]
 		},

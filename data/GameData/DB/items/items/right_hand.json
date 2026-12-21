@@ -12,6 +12,7 @@
 			"narrativeDescription": "beelzebubs_blessing_demon_claw_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -52,6 +53,7 @@
 			"narrativeDescription": "ogres_club_of_havoc_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 60,
 			"costPerLevel": 60,
@@ -83,6 +85,7 @@
 			"narrativeDescription": "angelic_alliance_sword_of_judgement_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -141,6 +144,7 @@
 			"narrativeDescription": "power_of_the_dragon_father_red_dragon_flame_tongue_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -181,6 +185,7 @@
 			"narrativeDescription": "shamaniac_soul_shaman_staff_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -212,6 +217,7 @@
 			"narrativeDescription": "living_arrows_shroomwood_bow_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -244,6 +250,7 @@
 			"narrativeDescription": "shadow_of_death_dark_hatchet_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -263,7 +270,7 @@
 				},
 				{
 					"type": "heroStat",
-					"parameters": [ "offencePer", "0.15" ]
+					"parameters": [ "offencePer", "0.1" ]
 				}
 			]
 		},
@@ -279,6 +286,7 @@
 			"narrativeDescription": "garotte_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -306,6 +314,7 @@
 			"narrativeDescription": "knights_honor_lance_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -337,6 +346,7 @@
 			"narrativeDescription": "paupers_glory_dumb_club_artifact_narrativeDescription",
 
 			"goodsValue": 3000,
+			"aiValue": 15000,
 
 			"costBase": 15,
 			"costPerLevel": 10,
@@ -368,6 +378,7 @@
 			"narrativeDescription": "duelists_pride_rapier_artifact_narrativeDescription",
 
 			"goodsValue": 6000,
+			"aiValue": 30000,
 
 			"costBase": 30,
 			"costPerLevel": 20,
@@ -400,6 +411,7 @@
 			"narrativeDescription": "excalibur_artifact_narrativeDescription",
 
 			"goodsValue": 24000,
+			"aiValue": 120000,
 
 			"costBase": 60,
 			"costPerLevel": 40,
@@ -455,6 +467,7 @@
 			"narrativeDescription": "rule_of_shadow_the_truthmaker_artifact_narrativeDescription",
 
 			"goodsValue": 12000,
+			"aiValue": 60000,
 
 			"costBase": 45,
 			"costPerLevel": 30,
@@ -472,6 +485,84 @@
 						"increment": -0.05,
 						"levelStep": 1
 					}
+				}
+			]
+		},
+
+
+
+		
+
+		{ 
+			"id" :"infantryman_sword_artifact", "slot_": "left_hand", "rarity": "common",
+
+			"icon": "infantryman_sword_artifact",
+
+			"name": "infantryman_sword_artifact",
+			"description": "infantryman_sword_art_description",
+			"upgradeDescription": "artifact_tech_cannot_be_upgraded",
+			"narrativeDescription": "infantryman_sword_art_narrativeDescription",
+
+			"goodsValue": 3000,
+			"aiValue": 15000,
+
+			"costBase": 15,
+			"costPerLevel": 10,
+			"rewardForDestroy": 10,
+			"maxLevel": 1,
+
+			"bonuses":
+			[
+				{
+					"type": "heroStat",
+					"parameters": [ "offence", "1" ]
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "spellPower", "1" ]
+				}
+			]
+		},
+
+		{
+			"id" :"blade_of_divinity_artifact", "slot_": "left_hand", "rarity": "mythical", "itemSet": "divinity_chosen_item_set",
+
+			"icon": "blade_of_divinity_artifact",
+
+			"name": "blade_of_divinity_artifact",
+			"description": "blade_of_divinity_art_description",
+			"upgradeDescription": "blade_of_divinity_art_upgradeDescription",
+			"narrativeDescription": "blade_of_divinity_art_narrativeDescription",
+
+			"goodsValue": 96000,
+			"aiValue": 240000,
+
+			"costBase": 120,
+			"costPerLevel": 80,
+			"rewardForDestroy": 80,
+			"maxLevel": 2,
+
+			"bonuses":
+			[
+				{
+					"type": "heroStat",
+					"parameters": [ "offence", "6" ],
+					"upgrade": { "increment": 2, "levelStep": 1 }
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "defence", "6" ],
+					"upgrade": { "increment": 2, "levelStep": 1 }
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "spellPower", "6" ],
+					"upgrade": { "increment": 2, "levelStep": 1 }
+				},
+				{
+					"type": "heroStat",
+					"parameters": [ "intelligence", "6" ],
+					"upgrade": { "increment": 2, "levelStep": 1 }
 				}
 			]
 		}

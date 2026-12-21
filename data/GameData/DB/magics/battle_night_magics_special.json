@@ -239,7 +239,7 @@
 						"buff": 
 						{
 							"sid": "magic_web_effect_0",
-							"duration": 1,
+							"duration": 2,
 							"durationPerStack": [ 5, 1 ]
 						},
 						"targetMechanics":
@@ -275,7 +275,7 @@
 						"buff": 
 						{
 							"sid": "magic_web_effect_1",
-							"duration": 1,
+							"duration": 2,
 							"durationPerStack": [ 5, 1 ]
 						},
 						"targetMechanics":
@@ -311,7 +311,7 @@
 						"buff": 
 						{
 							"sid": "magic_web_effect_1",
-							"duration": 1,
+							"duration": 2,
 							"durationPerStack": [ 5, 1 ]
 						},
 						"targetMechanics":
@@ -348,7 +348,7 @@
 						"buff": 
 						{
 							"sid": "magic_web_effect_2",
-							"duration": 1,
+							"duration": 2,
 							"durationPerStack": [ 5, 1 ]
 						},
 						"targetMechanics":

@@ -17,6 +17,7 @@
 				{
 					"rollChance": 30,
 					"value": 13200,
+					"aiValue": 40000,
 					"customGuardValue": 13100,
 
 					"guardUnits":
@@ -44,7 +45,7 @@
 								"rewardDesc": "default",
 								"rewardNotificationDesc": "resReward_notification",
 								
-								"parameters": [ "gold", "15000", "wood", "8", "ore", "8", "gemstones", "8", "mercury", "8", "crystals", "8", "dust", "120" ]
+								"parameters": [ "gold", "15000", "wood", "8", "ore", "8", "gemstones", "8", "mercury", "8", "crystals", "8", "dust", "60" ]
 							}
 						]
 					}
@@ -52,14 +53,14 @@
 				{
 					"rollChance": 30,
 					"value": 21800,
+					"aiValue": 65000,
 					"customGuardValue": 13100,
 
 					"guardUnits":
 					[
-						{ "sid": "sentinel", "amount": 2 },
-						{ "sid": "sentinel", "amount": 2 },
-						{ "sid": "sentinel", "amount": 2 },
-						{ "sid": "sentinel", "amount": 2 }	
+						{ "sid": "sentinel", "amount": 3 },
+						{ "sid": "sentinel", "amount": 3 },
+						{ "sid": "sentinel", "amount": 3 }	
 					],
 
 					"rewardSet":
@@ -80,7 +81,7 @@
 								"rewardDesc": "default",
 								"rewardNotificationDesc": "resReward_notification",
 								
-								"parameters": [ "gold", "20000", "wood", "12", "ore", "12", "gemstones", "12", "mercury", "12", "crystals", "12", "dust", "180" ]
+								"parameters": [ "gold", "20000", "wood", "12", "ore", "12", "gemstones", "12", "mercury", "12", "crystals", "12", "dust", "90" ]
 							}
 						]
 					}
@@ -88,15 +89,14 @@
 				{
 					"rollChance": 25,
 					"value": 30900,
+					"aiValue": 93000,
 					"customGuardValue": 13100,
 
 					"guardUnits":
 					[						
-						{ "sid": "sentinel", "amount": 2 },
-						{ "sid": "sentinel", "amount": 2 },
-						{ "sid": "sentinel", "amount": 2 },
-						{ "sid": "sentinel", "amount": 2 },
-						{ "sid": "sentinel", "amount": 2 }		
+						{ "sid": "sentinel", "amount": 4 },
+						{ "sid": "sentinel", "amount": 4 },
+						{ "sid": "sentinel", "amount": 4 }		
 					],
 
 					"rewardSet":
@@ -117,7 +117,7 @@
 								"rewardDesc": "default",
 								"rewardNotificationDesc": "resReward_notification",
 								
-								"parameters": [ "gold", "25000", "wood", "16", "ore", "16", "gemstones", "16", "mercury", "16", "crystals", "16", "dust", "240" ]
+								"parameters": [ "gold", "25000", "wood", "16", "ore", "16", "gemstones", "16", "mercury", "16", "crystals", "16", "dust", "120" ]
 							}
 						]
 					}
@@ -125,16 +125,14 @@
 				{
 					"rollChance": 15,
 					"value": 40000,
+					"aiValue": 120000,
 					"customGuardValue": 13100,
 
 					"guardUnits":
 					[						
-						{ "sid": "sentinel", "amount": 2 },
-						{ "sid": "sentinel", "amount": 2 },
-						{ "sid": "sentinel", "amount": 2 },
-						{ "sid": "sentinel", "amount": 2 },
-						{ "sid": "sentinel", "amount": 2 },
-						{ "sid": "sentinel", "amount": 2 }
+						{ "sid": "sentinel", "amount": 5 },
+						{ "sid": "sentinel", "amount": 5 },
+						{ "sid": "sentinel", "amount": 5 }
 					],
 
 					"rewardSet":
@@ -155,7 +153,7 @@
 								"rewardDesc": "default",
 								"rewardNotificationDesc": "resReward_notification",
 								
-								"parameters": [ "gold", "30000", "wood", "20", "ore", "20", "gemstones", "20", "mercury", "20", "crystals", "20", "dust", "300" ]
+								"parameters": [ "gold", "30000", "wood", "20", "ore", "20", "gemstones", "20", "mercury", "20", "crystals", "20", "dust", "150" ]
 							}
 						]
 					}

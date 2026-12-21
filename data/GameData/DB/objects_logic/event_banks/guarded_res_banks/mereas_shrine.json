@@ -17,11 +17,14 @@
 				{
 					"rollChance": 30,
 					"value": 3000,
+					"aiValue": 9000,
 					"customGuardValue": 3000,
 
 					"guardUnits":
 					[
-						{ "sid": "coatl", "amount": 3 }					
+						{ "sid": "coatl", "amount": 1 },
+						{ "sid": "coatl", "amount": 1 },
+						{ "sid": "coatl", "amount": 1 }
 					],
 
 					"rewardSet":
@@ -50,11 +53,14 @@
 				{
 					"rollChance": 30,
 					"value": 4500,
+					"aiValue": 14000,
 					"customGuardValue": 3000,
 
 					"guardUnits":
 					[
-						{ "sid": "coatl", "amount": 4 }	
+						{ "sid": "coatl", "amount": 1 },
+						{ "sid": "coatl", "amount": 2 },
+						{ "sid": "coatl", "amount": 1 }
 					],
 
 					"rewardSet":
@@ -83,11 +89,14 @@
 				{
 					"rollChance": 25,
 					"value": 6000,
+					"aiValue": 18000,
 					"customGuardValue": 3000,
 
 					"guardUnits":
 					[						
-						{ "sid": "coatl", "amount": 5 }	
+						{ "sid": "coatl", "amount": 2 },
+						{ "sid": "coatl", "amount": 1 },
+						{ "sid": "coatl", "amount": 2 }
 					],
 
 					"rewardSet":
@@ -116,11 +125,14 @@
 				{
 					"rollChance": 15,
 					"value": 7500,
+					"aiValue": 23000,
 					"customGuardValue": 3000,
 
 					"guardUnits":
 					[						
-						{ "sid": "coatl", "amount": 6 }		
+						{ "sid": "coatl", "amount": 2 },
+						{ "sid": "coatl", "amount": 2 },
+						{ "sid": "coatl", "amount": 2 }
 					],
 
 					"rewardSet":

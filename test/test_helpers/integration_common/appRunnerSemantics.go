@@ -152,6 +152,33 @@ func (this *AppRunner) ClickNthButtonIn(area image.Rectangle, label string, inde
 	this.clickBounds(matches[index])
 }
 
+// ButtonRectangles returns the bounds of every button labelled label whose
+// centre lies between left and right, top to bottom. Unlike the other lookups
+// it sets no vertical limit: Gio reports a button's bounds whether or not an
+// enclosing list clips it, so a button scrolled out of its panel is listed too,
+// with bounds outside the panel. A caller scrolls it into view before clicking.
+func (this *AppRunner) ButtonRectangles(label string, left, right int) []image.Rectangle {
+	this.tb.Helper()
+	this.mu.Lock()
+	this.frameLocked()
+	matches := make([]image.Rectangle, 0)
+	for _, node := range this.router.AppendSemantics(nil) {
+		bounds := node.Desc.Bounds
+		if node.Desc.Class != semantic.Button || node.Desc.Label != label {
+			continue
+		}
+		if centerX := (bounds.Min.X + bounds.Max.X) / 2; centerX >= left && centerX < right {
+			matches = append(matches, bounds)
+		}
+	}
+	this.mu.Unlock()
+
+	slices.SortFunc(matches, func(upper, lower image.Rectangle) int {
+		return cmp.Compare(upper.Min.Y, lower.Min.Y)
+	})
+	return matches
+}
+
 func (this *AppRunner) clickBounds(bounds image.Rectangle) {
 	this.tb.Helper()
 	center := bounds.Min.Add(bounds.Max).Div(2)

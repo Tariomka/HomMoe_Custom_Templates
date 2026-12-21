@@ -118,6 +118,62 @@
 							], 
 							
 							"countUnit": 15
+						},
+
+						{ 
+							"sid": "magic_dragon" , 
+							"sidConvert": "lich_dragon",
+
+							"costResArray":
+							[
+								{ "name": "crystals", 	"cost": 15 },
+								{ "name": "gemstones",	"cost": 15 },
+								{ "name": "mercury", 	"cost": 15 }
+							], 
+							
+							"countUnit": 1
+						},
+
+						{ 
+							"sid": "mirage_dragon" , 
+							"sidConvert": "lich_dragon",
+
+							"costResArray":
+							[
+								{ "name": "crystals", 	"cost": 15 },
+								{ "name": "gemstones",	"cost": 15 },
+								{ "name": "mercury", 	"cost": 15 }
+							], 
+							
+							"countUnit": 1
+						},
+
+						{ 
+							"sid": "rage_dragon" , 
+							"sidConvert": "lich_dragon",
+
+							"costResArray":
+							[
+								{ "name": "crystals", 	"cost": 15 },
+								{ "name": "gemstones",	"cost": 15 },
+								{ "name": "mercury", 	"cost": 15 }
+							], 
+							
+							"countUnit": 1
+						},
+
+						{ 
+							"sid": "time_dragon" , 
+							"sidConvert": "lich_dragon",
+
+							"costResArray":
+							[
+								{ "name": "crystals", 	"cost": 15 },
+								{ "name": "gemstones",	"cost": 15 },
+								{ "name": "mercury", 	"cost": 15 }
+							], 
+							
+							"countUnit": 1
 						}
 					] 
 				}

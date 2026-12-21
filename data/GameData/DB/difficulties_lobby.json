@@ -1,0 +1,236 @@
+﻿{
+	"economic":
+	[
+		{ 
+			"name": "easy",
+			"playerStartResources":	{ "gold": 25000,	"wood": 30,	"ore": 30,		"gemstones": 20,	"crystals": 20,		"mercury": 20,		"alchemicalDust": 200 },
+			"aiStartResources": 	{ "gold": 10000,	"wood": 5,	"ore": 5,		"gemstones": 5,		"crystals": 5,		"mercury": 5,		"alchemicalDust": 50 },
+			"coefFractionLawAI": 1.00, "coefFractionLawPlayer": 1.00, "coefAstrologyAI": 1.00, "coefAstrologyPlayer": 1.00
+		},
+		{ 
+			"name": "normal",
+			"playerStartResources":	{ "gold": 20000,	"wood": 20,	"ore": 20,		"gemstones": 15,	"crystals": 15,		"mercury": 15,		"alchemicalDust": 150 },
+			"aiStartResources": 	{ "gold": 10000,	"wood": 10,	"ore": 10,		"gemstones": 5,		"crystals": 5,		"mercury": 5,		"alchemicalDust": 50 },
+			"coefFractionLawAI": 1.00, "coefFractionLawPlayer": 1.00, "coefAstrologyAI": 1.00, "coefAstrologyPlayer": 1.00
+		},
+		{ 
+			"name": "hard",
+			"playerStartResources":	{ "gold": 15000,	"wood": 15,	"ore": 15,		"gemstones": 10,	"crystals": 10,		"mercury": 10,		"alchemicalDust": 100 },
+			"aiStartResources":		{ "gold": 15000,	"wood": 15,	"ore": 15,		"gemstones": 10,	"crystals": 10,		"mercury": 10,		"alchemicalDust": 100 },
+			"coefFractionLawAI": 1.00, "coefFractionLawPlayer": 1.00, "coefAstrologyAI": 1.00, "coefAstrologyPlayer": 1.00
+		},
+		{ 
+			"name": "impossible",
+			"playerStartResources":	{ "gold": 10000,	"wood": 10,	"ore": 10,		"gemstones": 5,		"crystals": 5,		"mercury": 5,		"alchemicalDust": 50 },
+			"aiStartResources":		{ "gold": 20000,	"wood": 20,	"ore": 20,		"gemstones": 15,	"crystals": 15,		"mercury": 15,		"alchemicalDust": 150 },
+			"coefFractionLawAI": 1.00, "coefFractionLawPlayer": 1.00, "coefAstrologyAI": 1.25, "coefAstrologyPlayer": 1.00
+		},
+		{ 
+			"name": "deadly",
+			"playerStartResources":	{ "gold": 5000,		"wood": 5,	"ore": 5,		"gemstones": 2,		"crystals": 2,		"mercury": 2,		"alchemicalDust": 25 },
+			"aiStartResources":		{ "gold": 25000,	"wood": 30,	"ore": 30,		"gemstones": 20,	"crystals": 20,		"mercury": 20,		"alchemicalDust": 200 },
+			"coefFractionLawAI": 1.00, "coefFractionLawPlayer": 1.00, "coefAstrologyAI": 1.50, "coefAstrologyPlayer": 1.00
+		},
+		{ 
+			"name": "hell",
+			"playerStartResources":	{ "gold": 2500,		"wood": 0,	"ore": 0,		"gemstones": 0,		"crystals": 0,		"mercury": 0,		"alchemicalDust": 0 },
+			"aiStartResources":		{ "gold": 25000,	"wood": 30,	"ore": 30,		"gemstones": 20,	"crystals": 20,		"mercury": 20,		"alchemicalDust": 200 },
+			"coefFractionLawAI": 1.00, "coefFractionLawPlayer": 1.00, "coefAstrologyAI": 2.00, "coefAstrologyPlayer": 1.00
+		}
+	],
+
+	"squad":
+	[
+		{ "name": "easy",			"power": 0.50,		"weeklyIncrementBonus": -0.10 },
+		{ "name": "normal",			"power": 0.75,		"weeklyIncrementBonus": -0.05 },
+		{ "name": "hard",			"power": 1.00,		"weeklyIncrementBonus":  0.00 },
+		{ "name": "impossible",		"power": 1.25,		"weeklyIncrementBonus":  0.05 },
+		{ "name": "deadly",			"power": 1.50,		"weeklyIncrementBonus":  0.05 },
+		{ "name": "hell",			"power": 2.00,		"weeklyIncrementBonus":  0.10 }
+	],
+
+	"guard":
+	[
+		{ "name": "easy",			"power": 0.50,		"weeklyIncrementBonus":  0.00 },
+		{ "name": "normal",			"power": 0.75,		"weeklyIncrementBonus":  0.00 },
+		{ "name": "hard",			"power": 1.00,		"weeklyIncrementBonus":  0.00 },
+		{ "name": "impossible",		"power": 1.00,		"weeklyIncrementBonus":  0.10 },
+		{ "name": "deadly",			"power": 1.25,		"weeklyIncrementBonus":  0.10 },
+		{ "name": "hell",			"power": 1.50,		"weeklyIncrementBonus":  0.20 }
+	],
+
+	"ai":
+	[
+		{ 
+			"name": "multiplayer_ai",
+			"script": "multi_hero_hard",
+			"heroBaseValuesId": "default",
+			"battleScript": "simple",
+			"buildTag": "hard",
+			"buildTagAnotherSide": "hard_another",
+			"resourceGoldAddPercent": 1.20,
+			"resourceNormalAddPercent": 0.90,
+			"resourceRareAddPercent": 0.60,
+			"tempStacksMultiplier": 0.30,
+
+			"heroCountMax": 3,
+			"heroCountIncrement": 1,
+			"heroMaxHirePerDay": 1,
+			"heroMaxHirePerDayIncrement": 1,
+			"heroCountMaxHard": 6,
+
+			"heroPowerMultipler": 0.90,
+			"valuesVsMobsMultiplier": 0.90,
+			"surrenderThreshold": 0.30,
+			"blockAreaByEnemyMultiplier": 1.4,
+			"cityCaptureMultipler": 2.25,
+
+			"manaPerDay": 18,
+
+			"shuffleMagicPriority": false
+		},
+		{ 
+			"name": "easy_ai",
+			"script": "multi_hero_easy",
+			"heroBaseValuesId": "default",
+			"battleScript": "simple",
+			"buildTag": "easy",
+			"buildTagAnotherSide": "easy_another",
+			"resourceGoldAddPercent": 0.00,
+			"resourceNormalAddPercent": 0.00,
+			"resourceRareAddPercent": 0.00,
+			"tempStacksMultiplier": 0.15,
+			"buildingColdown": 3,
+
+			"heroCountMax": 2,
+			"heroCountIncrement": 0,
+			"heroMaxHirePerDay": 1,
+			"heroMaxHirePerDayIncrement": 0,
+			"heroCountMaxHard": 2,
+			
+			"heroPowerMultipler": 0.50,
+			"valuesVsMobsMultiplier": 0.50,
+			"surrenderThreshold": 0.15,
+			"blockAreaByEnemyMultiplier": 2.0,
+			"cityCaptureMultipler": 3.00,
+
+			"manaPerDay": 0,
+
+			"shuffleMagicPriority": true
+		},
+		{ 
+			"name": "normal_ai",
+			"script": "multi_hero_normal",
+			"heroBaseValuesId": "default",
+			"battleScript": "normal",
+			"buildTag": "easy",
+			"buildTagAnotherSide": "easy_another",
+			"resourceGoldAddPercent": 0.40,
+			"resourceNormalAddPercent": 0.30,
+			"resourceRareAddPercent": 0.20,
+			"tempStacksMultiplier": 0.20,
+			"buildingColdown": 2,
+
+			"heroCountMax": 2,
+			"heroCountIncrement": 0,
+			"heroMaxHirePerDay": 1,
+			"heroMaxHirePerDayIncrement": 0,
+			"heroCountMaxHard": 2,
+			
+			"heroPowerMultipler": 0.60,
+			"valuesVsMobsMultiplier": 0.60,
+			"surrenderThreshold": 0.20,
+			"blockAreaByEnemyMultiplier": 1.8,
+			"cityCaptureMultipler": 2.75,
+
+			"manaPerDay": 6,
+
+			"shuffleMagicPriority": true
+		},
+		{ 
+			"name": "complicated_ai",
+			"script": "multi_hero_complicated",
+			"heroBaseValuesId": "default",
+			"battleScript": "normal",
+			"buildTag": "normal",
+			"buildTagAnotherSide": "normal_another",
+			"resourceGoldAddPercent": 0.80,
+			"resourceNormalAddPercent": 0.60,
+			"resourceRareAddPercent": 0.40,
+			"tempStacksMultiplier": 0.25,
+			"buildingColdown": 1,
+
+			"heroCountMax": 2,
+			"heroCountIncrement": 1,
+			"heroMaxHirePerDay": 1,
+			"heroMaxHirePerDayIncrement": 0,
+			"heroCountMaxHard": 4,
+
+			"heroPowerMultipler": 0.70,
+			"valuesVsMobsMultiplier": 0.70,
+			"surrenderThreshold": 0.25,
+			"blockAreaByEnemyMultiplier": 1.6,
+			"cityCaptureMultipler": 2.50,
+
+			"manaPerDay": 12,
+
+			"shuffleMagicPriority": true
+		},
+		{ 
+			"name": "hard_ai",
+			"script": "multi_hero_hard",
+			"heroBaseValuesId": "default",
+			"battleScript": "hard",
+			"buildTag": "hard",
+			"buildTagAnotherSide": "hard_another",
+			"resourceGoldAddPercent": 1.20,
+			"resourceNormalAddPercent": 0.90,
+			"resourceRareAddPercent": 0.60,
+			"tempStacksMultiplier": 0.30,
+
+			"heroCountMax": 3,
+			"heroCountIncrement": 1,
+			"heroMaxHirePerDay": 1,
+			"heroMaxHirePerDayIncrement": 1,
+			"heroCountMaxHard": 6,
+
+			"heroPowerMultipler": 0.80,
+			"valuesVsMobsMultiplier": 0.80,
+			"surrenderThreshold": 0.30,
+			"blockAreaByEnemyMultiplier": 1.4,
+			"cityCaptureMultipler": 2.25,
+
+			"manaPerDay": 18,
+
+			"shuffleMagicPriority": true
+		},
+		{ 
+			"name": "unfair_ai",
+			"script": "multi_hero_unfair",
+			"heroBaseValuesId": "default",
+			"battleScript": "hard",
+			"buildTag": "hard",
+			"buildTagAnotherSide": "hard_another",
+			"resourceGoldAddPercent": 1.60,
+			"resourceNormalAddPercent": 1.20,
+			"resourceRareAddPercent": 0.80,
+			"tempStacksMultiplier": 0.40,
+
+			"heroCountMax": 4,
+			"heroCountIncrement": 1,
+			"heroMaxHirePerDay": 1,
+			"heroMaxHirePerDayIncrement": 1,
+			"heroCountMaxHard": 8,
+
+			"heroPowerMultipler": 0.90,
+			"valuesVsMobsMultiplier": 0.90,
+			"surrenderThreshold": 0.30,
+			"blockAreaByEnemyMultiplier": 1.4,
+			"cityCaptureMultipler": 2.00,
+
+			"manaPerDay": 24,
+
+			"shuffleMagicPriority": false
+		}
+	]
+}

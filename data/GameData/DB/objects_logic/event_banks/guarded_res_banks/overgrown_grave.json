@@ -17,14 +17,15 @@
 				{
 					"rollChance": 30,
 					"value": 7000,
+					"aiValue": 21000,
 					"customGuardValue": 4550,
 
 					"guardUnits":
 					[
-						{ "sid": "animated_armor", "amount": 20 },
-						{ "sid": "animated_armor", "amount": 20 },
-						{ "sid": "animated_armor", "amount": 20 },
-						{ "sid": "animated_armor", "amount": 20 }						
+						{ "sid": "animated_armor", "amount": 22 },
+						{ "sid": "animated_armor", "amount": 22 },
+						{ "sid": "animated_armor", "amount": 22 },
+						{ "sid": "animated_armor", "amount": 22 }						
 					],
 
 					"rewardSet":
@@ -68,14 +69,15 @@
 				{
 					"rollChance": 30,
 					"value": 10000,
+					"aiValue": 30000,
 					"customGuardValue": 4550,
 
 					"guardUnits":
 					[
-						{ "sid": "animated_armor", "amount": 24 },
-						{ "sid": "animated_armor", "amount": 24 },
-						{ "sid": "animated_armor", "amount": 24 },
-						{ "sid": "animated_armor", "amount": 24 }	
+						{ "sid": "animated_armor", "amount": 26 },
+						{ "sid": "animated_armor", "amount": 26 },
+						{ "sid": "animated_armor", "amount": 26 },
+						{ "sid": "animated_armor", "amount": 26 }	
 					],
 
 					"rewardSet":
@@ -119,16 +121,17 @@
 				{
 					"rollChance": 25,
 					"value": 13000,
+					"aiValue": 39000,
 					"customGuardValue": 4550,
 
 					"guardUnits":
 					[
-						{ "sid": "animated_armor", "amount": 20 },
-						{ "sid": "animated_armor", "amount": 20 },
-						{ "sid": "animated_armor", "amount": 20 },
-						{ "sid": "animated_armor", "amount": 20 },
-						{ "sid": "animated_armor", "amount": 20 },
-						{ "sid": "animated_armor", "amount": 20 }	
+						{ "sid": "animated_armor", "amount": 22 },
+						{ "sid": "animated_armor", "amount": 22 },
+						{ "sid": "animated_armor", "amount": 22 },
+						{ "sid": "animated_armor", "amount": 22 },
+						{ "sid": "animated_armor", "amount": 22 },
+						{ "sid": "animated_armor", "amount": 22 }	
 					],
 
 					"rewardSet":
@@ -172,16 +175,17 @@
 				{
 					"rollChance": 15,
 					"value": 16000,
+					"aiValue": 48000,
 					"customGuardValue": 4550,
 
 					"guardUnits":
 					[
-						{ "sid": "animated_armor", "amount": 24 },
-						{ "sid": "animated_armor", "amount": 24 },
-						{ "sid": "animated_armor", "amount": 24 },
-						{ "sid": "animated_armor", "amount": 24 },
-						{ "sid": "animated_armor", "amount": 24 },
-						{ "sid": "animated_armor", "amount": 24 }	
+						{ "sid": "animated_armor", "amount": 26 },
+						{ "sid": "animated_armor", "amount": 26 },
+						{ "sid": "animated_armor", "amount": 26 },
+						{ "sid": "animated_armor", "amount": 26 },
+						{ "sid": "animated_armor", "amount": 26 },
+						{ "sid": "animated_armor", "amount": 26 }	
 					],
 
 					"rewardSet":

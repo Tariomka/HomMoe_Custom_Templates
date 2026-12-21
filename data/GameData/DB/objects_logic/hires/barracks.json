@@ -6,10 +6,11 @@
 			"id": "barracks_human_1",
 			"goodsValue": 4000,
 			"customGuardValue": 4000,
-			"aiValue": 12000,
+			"aiValue": 40000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "human",
             "tier": 1,
@@ -29,10 +30,11 @@
 			"id": "barracks_human_2",
 			"goodsValue": 6000,
 			"customGuardValue": 4500,
-			"aiValue": 18000,
+			"aiValue": 60000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "human",
             "tier": 2,
@@ -52,10 +54,11 @@
 			"id": "barracks_human_3",
 			"goodsValue": 8000,
 			"customGuardValue": 5000,
-			"aiValue": 24000,
+			"aiValue": 80000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "human",
             "tier": 3,
@@ -75,10 +78,11 @@
 			"id": "barracks_human_4",
 			"goodsValue": 10000,
 			"customGuardValue": 6000,
-			"aiValue": 30000,
+			"aiValue": 100000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "human",
             "tier": 4,
@@ -98,10 +102,11 @@
 			"id": "barracks_human_5",
 			"goodsValue": 12000,
 			"customGuardValue": 8000,
-			"aiValue": 36000,
+			"aiValue": 120000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "human",
             "tier": 5,
@@ -119,12 +124,13 @@
 		},
 		{
 			"id": "barracks_human_6",
-			"goodsValue": 12000,
+			"goodsValue": 14000,
 			"customGuardValue": 11000,
-			"aiValue": 42000,
+			"aiValue": 140000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "human",
             "tier": 6,
@@ -144,10 +150,11 @@
 			"id": "barracks_human_7",
 			"goodsValue": 16000,
 			"customGuardValue": 15000,
-			"aiValue": 48000,
+			"aiValue": 160000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "human",
             "tier": 7,
@@ -168,10 +175,11 @@
 			"id": "barracks_necropolis_1",
 			"goodsValue": 4000,
 			"customGuardValue": 4000,
-			"aiValue": 12000,
+			"aiValue": 40000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "undead",
             "tier": 1,
@@ -191,10 +199,11 @@
 			"id": "barracks_necropolis_2",
 			"goodsValue": 6000,
 			"customGuardValue": 4500,
-			"aiValue": 18000,
+			"aiValue": 60000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "undead",
             "tier": 2,
@@ -207,17 +216,18 @@
 				}
 			],
 
-			"unitsData":  {  "units": [ { "sids": [ "flicker", "flicker_upg", "flicker_upg_alt" ], "weeklyIncrement": 19 } ]  },
+			"unitsData":  {  "units": [ { "sids": [ "flicker", "flicker_upg", "flicker_upg_alt" ], "weeklyIncrement": 18 } ]  },
 			"guardUnits": [  ]
 		},
 		{
 			"id": "barracks_necropolis_3",
 			"goodsValue": 8000,
 			"customGuardValue": 5000,
-			"aiValue": 24000,
+			"aiValue": 80000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "undead",
             "tier": 3,
@@ -230,17 +240,18 @@
 				}
 			],
 
-			"unitsData":  {  "units": [ { "sids": [ "pet", "pet_upg", "pet_upg_alt" ], "weeklyIncrement": 14 } ]  },
+			"unitsData":  {  "units": [ { "sids": [ "pet", "pet_upg", "pet_upg_alt" ], "weeklyIncrement": 13 } ]  },
 			"guardUnits": [  ]
 		},
 		{
 			"id": "barracks_necropolis_4",
 			"goodsValue": 10000,
 			"customGuardValue": 6000,
-			"aiValue": 30000,
+			"aiValue": 100000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "undead",
             "tier": 4,
@@ -253,17 +264,18 @@
 				}
 			],
 
-			"unitsData":  {  "units": [ { "sids": [ "graverobber", "graverobber_upg", "graverobber_upg_alt" ], "weeklyIncrement": 10 } ]  },
+			"unitsData":  {  "units": [ { "sids": [ "graverobber", "graverobber_upg", "graverobber_upg_alt" ], "weeklyIncrement": 9 } ]  },
 			"guardUnits": [ { "sid": "graverobber", "amount": 20 }, { "sid": "graverobber", "amount": 20 } ]
 		},
 		{
 			"id": "barracks_necropolis_5",
 			"goodsValue": 12000,
 			"customGuardValue": 8000,
-			"aiValue": 36000,
+			"aiValue": 120000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "undead",
             "tier": 5,
@@ -281,12 +293,13 @@
 		},
 		{
 			"id": "barracks_necropolis_6",
-			"goodsValue": 12000,
+			"goodsValue": 14000,
 			"customGuardValue": 11000,
-			"aiValue": 42000,
+			"aiValue": 140000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "undead",
             "tier": 6,
@@ -306,10 +319,11 @@
 			"id": "barracks_necropolis_7",
 			"goodsValue": 16000,
 			"customGuardValue": 15000,
-			"aiValue": 48000,
+			"aiValue": 160000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "undead",
             "tier": 7,
@@ -330,10 +344,11 @@
 			"id": "barracks_nature_1",
 			"goodsValue": 4000,
 			"customGuardValue": 4000,
-			"aiValue": 12000,
+			"aiValue": 40000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "nature",
             "tier": 1,
@@ -346,17 +361,18 @@
 				}
 			],
 
-			"unitsData":  {  "units": [ { "sids": [ "elf_tracker", "elf_tracker_upg", "elf_tracker_upg_alt" ], "weeklyIncrement": 13 } ]  },
+			"unitsData":  {  "units": [ { "sids": [ "elf_tracker", "elf_tracker_upg", "elf_tracker_upg_alt" ], "weeklyIncrement": 14 } ]  },
 			"guardUnits": [  ]
 		},
 		{
 			"id": "barracks_nature_2",
 			"goodsValue": 6000,
 			"customGuardValue": 4500,
-			"aiValue": 18000,
+			"aiValue": 60000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "nature",
             "tier": 2,
@@ -369,17 +385,18 @@
 				}
 			],
 
-			"unitsData":  {  "units": [ { "sids": [ "twinkle", "twinkle_upg", "twinkle_upg_alt" ], "weeklyIncrement": 9 } ]  },
+			"unitsData":  {  "units": [ { "sids": [ "twinkle", "twinkle_upg", "twinkle_upg_alt" ], "weeklyIncrement": 10 } ]  },
 			"guardUnits": [  ]
 		},
 		{
 			"id": "barracks_nature_3",
 			"goodsValue": 8000,
 			"customGuardValue": 5000,
-			"aiValue": 24000,
+			"aiValue": 80000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "nature",
             "tier": 3,
@@ -399,10 +416,11 @@
 			"id": "barracks_nature_4",
 			"goodsValue": 10000,
 			"customGuardValue": 6000,
-			"aiValue": 30000,
+			"aiValue": 100000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "nature",
             "tier": 4,
@@ -422,10 +440,11 @@
 			"id": "barracks_nature_5",
 			"goodsValue": 12000,
 			"customGuardValue": 8000,
-			"aiValue": 36000,
+			"aiValue": 120000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "nature",
             "tier": 5,
@@ -443,12 +462,13 @@
 		},
 		{
 			"id": "barracks_nature_6",
-			"goodsValue": 12000,
+			"goodsValue": 14000,
 			"customGuardValue": 11000,
-			"aiValue": 42000,
+			"aiValue": 140000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "nature",
             "tier": 6,
@@ -468,10 +488,11 @@
 			"id": "barracks_nature_7",
 			"goodsValue": 16000,
 			"customGuardValue": 15000,
-			"aiValue": 48000,
+			"aiValue": 160000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "nature",
             "tier": 7,
@@ -492,10 +513,11 @@
 			"id": "barracks_dungeon_1",
 			"goodsValue": 4000,
 			"customGuardValue": 4000,
-			"aiValue": 12000,
+			"aiValue": 40000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "dungeon",
             "tier": 1,
@@ -515,10 +537,11 @@
 			"id": "barracks_dungeon_2",
 			"goodsValue": 6000,
 			"customGuardValue": 4500,
-			"aiValue": 18000,
+			"aiValue": 60000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "dungeon",
             "tier": 2,
@@ -538,10 +561,11 @@
 			"id": "barracks_dungeon_3",
 			"goodsValue": 8000,
 			"customGuardValue": 5000,
-			"aiValue": 24000,
+			"aiValue": 80000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "dungeon",
             "tier": 3,
@@ -554,17 +578,18 @@
 				}
 			],
 
-			"unitsData":  {  "units": [ { "sids": [ "blade_dancer", "blade_dancer_upg", "blade_dancer_upg_alt" ], "weeklyIncrement": 8 } ]  },
+			"unitsData":  {  "units": [ { "sids": [ "blade_dancer", "blade_dancer_upg", "blade_dancer_upg_alt" ], "weeklyIncrement": 7 } ]  },
 			"guardUnits": [  ]
 		},
 		{
 			"id": "barracks_dungeon_4",
 			"goodsValue": 10000,
 			"customGuardValue": 6000,
-			"aiValue": 30000,
+			"aiValue": 100000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "dungeon",
             "tier": 4,
@@ -584,10 +609,11 @@
 			"id": "barracks_dungeon_5",
 			"goodsValue": 12000,
 			"customGuardValue": 8000,
-			"aiValue": 36000,
+			"aiValue": 120000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "dungeon",
             "tier": 5,
@@ -605,12 +631,13 @@
 		},
 		{
 			"id": "barracks_dungeon_6",
-			"goodsValue": 12000,
+			"goodsValue": 14000,
 			"customGuardValue": 11000,
-			"aiValue": 42000,
+			"aiValue": 140000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "dungeon",
             "tier": 6,
@@ -630,10 +657,11 @@
 			"id": "barracks_dungeon_7",
 			"goodsValue": 16000,
 			"customGuardValue": 15000,
-			"aiValue": 48000,
+			"aiValue": 160000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "dungeon",
             "tier": 7,
@@ -654,10 +682,11 @@
 			"id": "barracks_unfrozen_1",
 			"goodsValue": 4000,
 			"customGuardValue": 4000,
-			"aiValue": 12000,
+			"aiValue": 40000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "unfrozen",
             "tier": 1,
@@ -677,10 +706,11 @@
 			"id": "barracks_unfrozen_2",
 			"goodsValue": 6000,
 			"customGuardValue": 4500,
-			"aiValue": 18000,
+			"aiValue": 60000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "unfrozen",
             "tier": 2,
@@ -700,10 +730,11 @@
 			"id": "barracks_unfrozen_3",
 			"goodsValue": 8000,
 			"customGuardValue": 5000,
-			"aiValue": 24000,
+			"aiValue": 80000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "unfrozen",
             "tier": 3,
@@ -723,10 +754,11 @@
 			"id": "barracks_unfrozen_4",
 			"goodsValue": 10000,
 			"customGuardValue": 6000,
-			"aiValue": 30000,
+			"aiValue": 100000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "unfrozen",
             "tier": 4,
@@ -746,10 +778,11 @@
 			"id": "barracks_unfrozen_5",
 			"goodsValue": 12000,
 			"customGuardValue": 8000,
-			"aiValue": 36000,
+			"aiValue": 120000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "unfrozen",
             "tier": 5,
@@ -767,12 +800,13 @@
 		},
 		{
 			"id": "barracks_unfrozen_6",
-			"goodsValue": 12000,
+			"goodsValue": 14000,
 			"customGuardValue": 11000,
-			"aiValue": 42000,
+			"aiValue": 140000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "unfrozen",
             "tier": 6,
@@ -792,10 +826,11 @@
 			"id": "barracks_unfrozen_7",
 			"goodsValue": 16000,
 			"customGuardValue": 15000,
-			"aiValue": 48000,
+			"aiValue": 160000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "unfrozen",
             "tier": 7,
@@ -816,10 +851,11 @@
 			"id": "barracks_demon_1",
 			"goodsValue": 4000,
 			"customGuardValue": 4000,
-			"aiValue": 12000,
+			"aiValue": 40000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "demon",
             "tier": 1,
@@ -839,10 +875,11 @@
 			"id": "barracks_demon_2",
 			"goodsValue": 6000,
 			"customGuardValue": 4500,
-			"aiValue": 18000,
+			"aiValue": 60000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "demon",
             "tier": 2,
@@ -862,10 +899,11 @@
 			"id": "barracks_demon_3",
 			"goodsValue": 8000,
 			"customGuardValue": 5000,
-			"aiValue": 24000,
+			"aiValue": 80000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "demon",
             "tier": 3,
@@ -885,10 +923,11 @@
 			"id": "barracks_demon_4",
 			"goodsValue": 10000,
 			"customGuardValue": 6000,
-			"aiValue": 30000,
+			"aiValue": 100000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "demon",
             "tier": 4,
@@ -908,10 +947,11 @@
 			"id": "barracks_demon_5",
 			"goodsValue": 12000,
 			"customGuardValue": 8000,
-			"aiValue": 36000,
+			"aiValue": 120000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "demon",
             "tier": 5,
@@ -929,12 +969,13 @@
 		},
 		{
 			"id": "barracks_demon_6",
-			"goodsValue": 12000,
+			"goodsValue": 14000,
 			"customGuardValue": 11000,
-			"aiValue": 42000,
+			"aiValue": 140000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "demon",
             "tier": 6,
@@ -954,10 +995,11 @@
 			"id": "barracks_demon_7",
 			"goodsValue": 16000,
 			"customGuardValue": 15000,
-			"aiValue": 48000,
+			"aiValue": 160000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "demon",
             "tier": 7,
@@ -980,10 +1022,11 @@
 			"id": "barracks_neutral_1",
 			"goodsValue": 16000,
 			"customGuardValue": 15000,
-			"aiValue": 48000,
+			"aiValue": 160000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "neutral",
             "tier": 7,
@@ -998,12 +1041,13 @@
 		},
 		{
 			"id": "barracks_neutral_3",
-			"goodsValue": 12000,
+			"goodsValue": 14000,
 			"customGuardValue": 11000,
-			"aiValue": 42000,
+			"aiValue": 140000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "neutral",
             "tier": 6,
@@ -1018,12 +1062,13 @@
 		},
 		{
 			"id": "barracks_neutral_4",
-			"goodsValue": 12000,
+			"goodsValue": 14000,
 			"customGuardValue": 11000,
-			"aiValue": 42000,
+			"aiValue": 140000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "neutral",
             "tier": 6,
@@ -1040,10 +1085,11 @@
 			"id": "barracks_neutral_6",
 			"goodsValue": 12000,
 			"customGuardValue": 8000,
-			"aiValue": 36000,
+			"aiValue": 120000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "neutral",
             "tier": 5,
@@ -1060,10 +1106,11 @@
 			"id": "barracks_neutral_7",
 			"goodsValue": 12000,
 			"customGuardValue": 8000,
-			"aiValue": 36000,
+			"aiValue": 120000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "neutral",
             "tier": 5,
@@ -1080,10 +1127,11 @@
 			"id": "barracks_neutral_8",
 			"goodsValue": 12000,
 			"customGuardValue": 8000,
-			"aiValue": 36000,
+			"aiValue": 120000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "neutral",
             "tier": 5,
@@ -1100,10 +1148,11 @@
 			"id": "barracks_neutral_9",
 			"goodsValue": 12000,
 			"customGuardValue": 8000,
-			"aiValue": 36000,
+			"aiValue": 120000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "neutral",
             "tier": 5,
@@ -1120,10 +1169,11 @@
 			"id": "barracks_neutral_10",
 			"goodsValue": 10000,
 			"customGuardValue": 6000,
-			"aiValue": 30000,
+			"aiValue": 100000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "neutral",
             "tier": 4,
@@ -1140,10 +1190,11 @@
 			"id": "barracks_neutral_11",
 			"goodsValue": 10000,
 			"customGuardValue": 6000,
-			"aiValue": 30000,
+			"aiValue": 100000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "neutral",
             "tier": 4,
@@ -1160,10 +1211,11 @@
 			"id": "barracks_neutral_12",
 			"goodsValue": 10000,
 			"customGuardValue": 6000,
-			"aiValue": 30000,
+			"aiValue": 100000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
 			"bonuses":
 			[
@@ -1177,10 +1229,11 @@
 			"id": "barracks_neutral_13",
 			"goodsValue": 8000,
 			"customGuardValue": 5000,
-			"aiValue": 24000,
+			"aiValue": 80000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "neutral",
             "tier": 3,
@@ -1197,10 +1250,11 @@
 			"id": "barracks_neutral_14",
 			"goodsValue": 8000,
 			"customGuardValue": 5000,
-			"aiValue": 24000,
+			"aiValue": 80000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "neutral",
             "tier": 3,
@@ -1217,10 +1271,11 @@
 			"id": "barracks_neutral_15",
 			"goodsValue": 6000,
 			"customGuardValue": 4500,
-			"aiValue": 18000,
+			"aiValue": 60000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "neutral",
             "tier": 2,
@@ -1237,10 +1292,11 @@
 			"id": "barracks_neutral_16",
 			"goodsValue": 6000,
 			"customGuardValue": 4500,
-			"aiValue": 18000,
+			"aiValue": 60000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "neutral",
             "tier": 2,
@@ -1257,10 +1313,11 @@
 			"id": "barracks_neutral_17",
 			"goodsValue": 4000,
 			"customGuardValue": 4000,
-			"aiValue": 12000,
+			"aiValue": 40000,
 
 			"viewRadius": 3,
 			"applyDifficultyModifier": true,
+			"applyMultipleInteraction" : true,
             
             "fraction": "neutral",
             "tier": 1,
@@ -1272,6 +1329,46 @@
 
 			"unitsData":  {  "units": [ { "sids": [ "pixie" ], "weeklyIncrement": 100 } ]  },
 			"guardUnits": [ { "sid": "pixie", "amount": 200 }, { "sid": "pixie", "amount": 200 } ]
+		},
+		{
+			"id": "barracks_neutral_18",
+			"goodsValue": 16000,
+			"customGuardValue": 15000,
+			"aiValue": 160000,
+
+			"viewRadius": 3,
+			"applyDifficultyModifier": true,
+            
+            "fraction": "neutral",
+            "tier": 7,
+
+			"bonuses":
+			[
+
+			],
+
+			"unitsData":  {  "units": [ { "sids": [ "trickster" ], "weeklyIncrement": 2 } ]  },
+			"guardUnits": [ { "sid": "trickster", "amount": 4 }, { "sid": "trickster", "amount": 4 } ]
+		},
+		{
+			"id": "barracks_neutral_19",
+			"goodsValue": 10000,
+			"customGuardValue": 6000,
+			"aiValue": 100000,
+
+			"viewRadius": 3,
+			"applyDifficultyModifier": true,
+            
+            "fraction": "neutral",
+            "tier": 4,
+
+			"bonuses":
+			[
+
+			],
+
+			"unitsData":  {  "units": [ { "sids": [ "mummy" ], "weeklyIncrement": 16 } ]  },
+			"guardUnits": [ { "sid": "mummy", "amount": 32 }, { "sid": "mummy", "amount": 32 } ]
 		}
 	]
 	

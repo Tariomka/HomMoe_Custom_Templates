@@ -17,14 +17,15 @@
 				{
 					"rollChance": 25,
 					"value": 4000,
+					"aiValue": 20000,
 					"customGuardValue": 6100,
 
 					"guardUnits":
 					[
-						{ "sid": "minos", "amount": 5 },
-						{ "sid": "minos", "amount": 5 },
-						{ "sid": "minos", "amount": 5 },
-						{ "sid": "minos", "amount": 5 }
+						{ "sid": "minos", "amount": 7 },
+						{ "sid": "minos", "amount": 7 },
+						{ "sid": "minos", "amount": 7 },
+						{ "sid": "minos", "amount": 7 }
 					],
 
 					"rewardSet":
@@ -53,14 +54,15 @@
 				{
 					"rollChance": 25,
 					"value": 8000,
+					"aiValue": 40000,
 					"customGuardValue": 6100,
 
 					"guardUnits":
 					[
-						{ "sid": "minos", "amount": 10 },
-						{ "sid": "minos_upg", "amount": 10 },
-						{ "sid": "minos", "amount": 10 },
-						{ "sid": "minos_upg_alt", "amount": 10 }
+						{ "sid": "minos", "amount": 13 },
+						{ "sid": "minos", "amount": 13 },
+						{ "sid": "minos", "amount": 13 },
+						{ "sid": "minos", "amount": 13 }
 					],
 
 					"rewardSet":
@@ -89,14 +91,15 @@
 				{
 					"rollChance": 25,
 					"value": 12000,
+					"aiValue": 60000,
 					"customGuardValue": 6100,
 
 					"guardUnits":
 					[
-						{ "sid": "minos", "amount": 14 },
-						{ "sid": "minos_upg", "amount": 14 },
-						{ "sid": "minos", "amount": 14 },
-						{ "sid": "minos_upg_alt", "amount": 14 }
+						{ "sid": "minos", "amount": 18 },
+						{ "sid": "minos_upg", "amount": 18 },
+						{ "sid": "minos", "amount": 18 },
+						{ "sid": "minos_upg_alt", "amount": 18 }
 					],
 
 					"rewardSet":
@@ -125,14 +128,15 @@
 				{
 					"rollChance": 15,
 					"value": 16000,
+					"aiValue": 80000,
 					"customGuardValue": 6100,
 
 					"guardUnits":
 					[
-						{ "sid": "minos_upg_alt", "amount": 18 },
-						{ "sid": "minos_upg", "amount": 18 },
-						{ "sid": "minos_upg", "amount": 18 },
-						{ "sid": "minos_upg_alt", "amount": 18 }
+						{ "sid": "minos_upg_alt", "amount": 22 },
+						{ "sid": "minos_upg", "amount": 22 },
+						{ "sid": "minos_upg", "amount": 22 },
+						{ "sid": "minos_upg_alt", "amount": 22 }
 					],
 
 					"rewardSet":

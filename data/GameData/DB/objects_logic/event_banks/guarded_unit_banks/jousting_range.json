@@ -17,15 +17,16 @@
 				{
 					"rollChance": 25,
 					"value": 4000,
+					"aiValue": 20000,
 					"customGuardValue": 5400,
 
 					"guardUnits":
 					[
-						{ "sid": "griffin", "amount": 7 },
-						{ "sid": "griffin", "amount": 7 },
-						{ "sid": "griffin", "amount": 7 },
-						{ "sid": "griffin", "amount": 7 },
-						{ "sid": "griffin", "amount": 7 }
+						{ "sid": "griffin", "amount": 11 },
+						{ "sid": "griffin", "amount": 11 },
+						{ "sid": "griffin", "amount": 11 },
+						{ "sid": "griffin", "amount": 11 },
+						{ "sid": "griffin", "amount": 11 }
 					],
 
 					"rewardSet":
@@ -54,15 +55,16 @@
 				{
 					"rollChance": 25,
 					"value": 8000,
+					"aiValue": 40000,
 					"customGuardValue": 5400,
 
 					"guardUnits":
 					[
-						{ "sid": "griffin", "amount": 14 },
-						{ "sid": "griffin_upg", "amount": 14 },
-						{ "sid": "griffin", "amount": 14 },
-						{ "sid": "griffin_upg_alt", "amount": 14 },
-						{ "sid": "griffin", "amount": 14 }
+						{ "sid": "griffin", "amount": 19 },
+						{ "sid": "griffin", "amount": 19 },
+						{ "sid": "griffin", "amount": 19 },
+						{ "sid": "griffin", "amount": 19 },
+						{ "sid": "griffin", "amount": 19 }
 					],
 
 					"rewardSet":
@@ -91,15 +93,16 @@
 				{
 					"rollChance": 25,
 					"value": 12000,
+					"aiValue": 60000,
 					"customGuardValue": 5400,
 
 					"guardUnits":
 					[
-						{ "sid": "griffin", "amount": 20 },
-						{ "sid": "griffin_upg", "amount": 20 },
-						{ "sid": "griffin", "amount": 20 },
-						{ "sid": "griffin_upg_alt", "amount": 20 },
-						{ "sid": "griffin", "amount": 20 }
+						{ "sid": "griffin", "amount": 26 },
+						{ "sid": "griffin_upg", "amount": 26 },
+						{ "sid": "griffin", "amount": 26 },
+						{ "sid": "griffin_upg_alt", "amount": 26 },
+						{ "sid": "griffin", "amount": 26 }
 					],
 
 					"rewardSet":
@@ -128,15 +131,16 @@
 				{
 					"rollChance": 15,
 					"value": 16000,
+					"aiValue": 80000,
 					"customGuardValue": 5400,
 
 					"guardUnits":
 					[
-						{ "sid": "griffin_upg", "amount": 25 },
-						{ "sid": "griffin_upg_alt", "amount": 25 },
-						{ "sid": "griffin", "amount": 25 },
-						{ "sid": "griffin_upg_alt", "amount": 25 },
-						{ "sid": "griffin_upg", "amount": 25 }
+						{ "sid": "griffin_upg", "amount": 31 },
+						{ "sid": "griffin_upg_alt", "amount": 31 },
+						{ "sid": "griffin", "amount": 31 },
+						{ "sid": "griffin_upg_alt", "amount": 31 },
+						{ "sid": "griffin_upg", "amount": 31 }
 					],
 
 					"rewardSet":

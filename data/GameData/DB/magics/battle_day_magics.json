@@ -1708,7 +1708,7 @@
 						{
 							"sid": "magic_masterful_parry_effect_0",
 							"duration": 1,
-							"durationPerStack": [ 5, 1 ]
+							"durationPerStack": [ 6, 1 ]
 						}
 					},
 					{
@@ -1737,7 +1737,7 @@
 						{
 							"sid": "magic_masterful_parry_effect_1",
 							"duration": 1,
-							"durationPerStack": [ 5, 1 ]
+							"durationPerStack": [ 6, 1 ]
 						},
 						"targetMechanics":
 						[
@@ -1770,7 +1770,7 @@
 						{
 							"sid": "magic_masterful_parry_effect_2",
 							"duration": 1,
-							"durationPerStack": [ 5, 1 ]
+							"durationPerStack": [ 6, 1 ]
 						},
 						"targetMechanics":
 						[
@@ -1806,7 +1806,7 @@
 						{
 							"sid": "magic_masterful_parry_effect_2",
 							"duration": 1,
-							"durationPerStack": [ 5, 1 ]
+							"durationPerStack": [ 6, 1 ]
 						},
 						"targetMechanics":
 						[

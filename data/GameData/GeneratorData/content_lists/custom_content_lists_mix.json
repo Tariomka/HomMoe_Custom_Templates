@@ -1,0 +1,47 @@
+[
+	{
+		"name": "content_list_pickup_pandora_box_stats_and_gold_mix_supertreasure",
+		"content": 
+		[
+			{ "sid" : "pandora_box",	"variant": 51,	"weight": 30	},			
+			{ "sid" : "pandora_box",	"variant": 52,	"weight": 30	},
+			{ "sid" : "pandora_box",	"variant": 53,	"weight": 70	},
+			{ "sid" : "pandora_box",	"variant": 54,	"weight": 70	},
+
+			{ "sid" : "pandora_box",	"variant": 36,	"weight": 0		},			
+			{ "sid" : "pandora_box",	"variant": 37,	"weight": 0		},
+			{ "sid" : "pandora_box",	"variant": 38,	"weight": 10	},
+			{ "sid" : "pandora_box",	"variant": 39,	"weight": 50	}
+		]
+	},
+	{
+		"name": "content_list_pickup_pandora_box_stats_and_gold_mix_treasure",
+		"content": 
+		[
+			{ "sid" : "pandora_box",	"variant": 51,	"weight": 20	},			
+			{ "sid" : "pandora_box",	"variant": 52,	"weight": 20	},
+			{ "sid" : "pandora_box",	"variant": 53,	"weight": 50	},
+			{ "sid" : "pandora_box",	"variant": 54,	"weight": 50	},
+
+			{ "sid" : "pandora_box",	"variant": 36,	"weight": 10	},			
+			{ "sid" : "pandora_box",	"variant": 37,	"weight": 20	},
+			{ "sid" : "pandora_box",	"variant": 38,	"weight": 50	},
+			{ "sid" : "pandora_box",	"variant": 39,	"weight": 50	}
+		]
+	},
+	{
+		"name": "content_list_pickup_pandora_box_stats_and_gold_mix_spawn",
+		"content": 
+		[
+			{ "sid" : "pandora_box",	"variant": 51,	"weight": 50	},			
+			{ "sid" : "pandora_box",	"variant": 52,	"weight": 50	},
+			{ "sid" : "pandora_box",	"variant": 53,	"weight": 10	},
+			{ "sid" : "pandora_box",	"variant": 54,	"weight": 10	},
+
+			{ "sid" : "pandora_box",	"variant": 36,	"weight": 50	},			
+			{ "sid" : "pandora_box",	"variant": 37,	"weight": 50	},
+			{ "sid" : "pandora_box",	"variant": 38,	"weight": 20	},
+			{ "sid" : "pandora_box",	"variant": 39,	"weight": 10	}
+		]
+	}
+]

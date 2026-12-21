@@ -4,7 +4,6 @@
 		{
 			"id": "forge",
 			"aiIgnore": true,
-
 			"goodsValue": 10000,
 
 			"extraChargePurchase": 2.0,

@@ -18,8 +18,19 @@ func (this *TemplateMapper) ToModel(entity template_entity.RmgTemplate) template
 		GameMode:            entity.GameMode,
 		Description:         entity.Description,
 		DisplayWinCondition: entity.DisplayWinCondition,
-		MapSize:             entity.SizeX,
-		ValueOverrides:      this.GetValueOverrideModelList(entity.ValueOverrides),
+		DescriptionBlocks: helpers.MapPointer(
+			entity.DescriptionBlocks,
+			func(entity template_entity.DescriptionBlocks) template_model.DescriptionBlocks {
+				return template_model.DescriptionBlocks{DescriptionBlocks: entity}
+			}),
+		SpawnInfos: helpers.MapSlice(
+			entity.SpawnInfos,
+			func(entity template_entity.SpawnInfo) template_model.SpawnInfo {
+				return template_model.SpawnInfo{SpawnInfo: entity}
+			}),
+		MaxAlliancesCount: entity.MaxAlliancesCount,
+		MapSize:           entity.SizeX,
+		ValueOverrides:    this.GetValueOverrideModelList(entity.ValueOverrides),
 		Orientation: helpers.MapPointer(
 			entity.Orientation,
 			func(entity template_entity.Orientation) template_model.Orientation {
@@ -38,6 +49,7 @@ func (this *TemplateMapper) ToModel(entity template_entity.RmgTemplate) template
 		ContentCountLimits: this.GetContentCountLimitModelList(entity.ContentCountLimits),
 		ContentPools:       this.GetContentPoolModelList(entity.ContentPools),
 		ContentLists:       this.GetContentListModelList(entity.ContentLists),
+		MetaContent:        this.GetMetaContentModelList(entity.MetaContent),
 	}
 }
 
@@ -47,9 +59,18 @@ func (this *TemplateMapper) ToEntity(model template_model.Template) template_ent
 		GameMode:            model.GameMode,
 		Description:         model.Description,
 		DisplayWinCondition: model.DisplayWinCondition,
-		SizeX:               model.MapSize,
-		SizeZ:               model.MapSize,
-		ValueOverrides:      this.GetValueOverrideEntityList(model.ValueOverrides),
+		DescriptionBlocks: helpers.MapPointer(
+			model.DescriptionBlocks,
+			func(model template_model.DescriptionBlocks) template_entity.DescriptionBlocks {
+				return model.DescriptionBlocks
+			}),
+		SpawnInfos: helpers.MapSlice(
+			model.SpawnInfos,
+			func(model template_model.SpawnInfo) template_entity.SpawnInfo { return model.SpawnInfo }),
+		MaxAlliancesCount: model.MaxAlliancesCount,
+		SizeX:             model.MapSize,
+		SizeZ:             model.MapSize,
+		ValueOverrides:    this.GetValueOverrideEntityList(model.ValueOverrides),
 		Orientation: helpers.MapPointer(
 			model.Orientation,
 			func(model template_model.Orientation) template_entity.Orientation { return model.Orientation }),
@@ -64,6 +85,7 @@ func (this *TemplateMapper) ToEntity(model template_model.Template) template_ent
 		ContentCountLimits: this.GetContentCountLimitEntityList(model.ContentCountLimits),
 		ContentPools:       this.GetContentPoolEntityList(model.ContentPools),
 		ContentLists:       this.GetContentListEntityList(model.ContentLists),
+		MetaContent:        this.GetMetaContentEntityList(model.MetaContent),
 	}
 }
 
@@ -204,6 +226,9 @@ func (this *TemplateMapper) ToVariantModel(entity template_entity.Variant) templ
 	return template_model.Variant{
 		Orientation: template_model.Orientation{Orientation: entity.Orientation},
 		Border:      this.ToBorderModel(entity.Border),
+		River: helpers.MapPointer(
+			entity.River,
+			func(entity template_entity.River) template_model.River { return template_model.River{River: entity} }),
 		Zones:       this.GetZoneModelList(entity.Zones),
 		Connections: this.GetConnectionModelList(entity.Connections),
 	}
@@ -213,6 +238,9 @@ func (this *TemplateMapper) ToVariantEntity(model template_model.Variant) templa
 	return template_entity.Variant{
 		Orientation: model.Orientation.Orientation,
 		Border:      this.ToBorderEntity(model.Border),
+		River: helpers.MapPointer(
+			model.River,
+			func(model template_model.River) template_entity.River { return model.River }),
 		Zones:       this.GetZoneEntityList(model.Zones),
 		Connections: this.GetConnectionEntityList(model.Connections),
 	}
@@ -276,25 +304,32 @@ func (this *TemplateMapper) ToZoneModel(entity template_entity.Zone) template_mo
 			func(entity template_entity.EncounterHolesSettings) template_model.EncounterHolesSettings {
 				return template_model.EncounterHolesSettings{EncounterHolesSettings: entity}
 			}),
-		RandomHireEnableWeeklyUnitIncrement: entity.RandomHireEnableWeeklyUnitIncrement,
-		RandomHireInitialUnitIncrement:      entity.RandomHireInitialUnitIncrement,
-		GuardedContentPool:                  entity.GuardedContentPool,
-		UnguardedContentPool:                entity.UnguardedContentPool,
-		ResourcesContentPool:                entity.ResourcesContentPool,
-		MandatoryContent:                    template_model.StringList(entity.MandatoryContent),
-		ContentCountLimits:                  template_model.StringList(entity.ContentCountLimits),
-		GuardedContentValue:                 entity.GuardedContentValue,
-		GuardedContentValuePerArea:          entity.GuardedContentValuePerArea,
-		UnguardedContentValue:               entity.UnguardedContentValue,
-		UnguardedContentValuePerArea:        entity.UnguardedContentValuePerArea,
-		ResourcesValue:                      entity.ResourcesValue,
-		ResourcesValuePerArea:               entity.ResourcesValuePerArea,
-		MainObjects:                         this.GetMainObjectModelList(entity.MainObjects),
-		ZoneBiome:                           template_model.TypedRef{TypedRef: entity.ZoneBiome},
-		ContentBiome:                        template_model.TypedRef{TypedRef: entity.ContentBiome},
-		MetaObjectsBiome:                    template_model.TypedRef{TypedRef: entity.MetaObjectsBiome},
-		CrossroadsPosition:                  entity.CrossroadsPosition,
-		Roads:                               this.GetRoadModelList(entity.Roads),
+		RandomHireEnableWeeklyUnitIncrement:            entity.RandomHireEnableWeeklyUnitIncrement,
+		RandomHireEnableModificatorWeeklyUnitIncrement: entity.RandomHireEnableModificatorWeeklyUnitIncrement,
+		RandomHireInitialUnitIncrement:                 entity.RandomHireInitialUnitIncrement,
+		GuardedContentPool:                             entity.GuardedContentPool,
+		UnguardedContentPool:                           entity.UnguardedContentPool,
+		ResourcesContentPool:                           entity.ResourcesContentPool,
+		MandatoryContent:                               template_model.StringList(entity.MandatoryContent),
+		ContentCountLimits:                             template_model.StringList(entity.ContentCountLimits),
+		GuardedContentValue:                            entity.GuardedContentValue,
+		GuardedContentValuePerArea:                     entity.GuardedContentValuePerArea,
+		UnguardedContentValue:                          entity.UnguardedContentValue,
+		UnguardedContentValuePerArea:                   entity.UnguardedContentValuePerArea,
+		ResourcesValue:                                 entity.ResourcesValue,
+		ResourcesValuePerArea:                          entity.ResourcesValuePerArea,
+		ContentMatchGroup:                              entity.ContentMatchGroup,
+		MatchLimits:                                    entity.MatchLimits,
+		MatchedGuardedContentPool:                      entity.MatchedGuardedContentPool,
+		MatchedGuardedContentValue:                     entity.MatchedGuardedContentValue,
+		MatchedUnguardedContentPool:                    entity.MatchedUnguardedContentPool,
+		MatchedUnguardedContentValue:                   entity.MatchedUnguardedContentValue,
+		MainObjects:                                    this.GetMainObjectModelList(entity.MainObjects),
+		ZoneBiome:                                      template_model.TypedRef{TypedRef: entity.ZoneBiome},
+		ContentBiome:                                   template_model.TypedRef{TypedRef: entity.ContentBiome},
+		MetaObjectsBiome:                               template_model.TypedRef{TypedRef: entity.MetaObjectsBiome},
+		CrossroadsPosition:                             entity.CrossroadsPosition,
+		Roads:                                          this.GetRoadModelList(entity.Roads),
 	}
 }
 
@@ -314,25 +349,32 @@ func (this *TemplateMapper) ToZoneEntity(model template_model.Zone) template_ent
 			func(model template_model.EncounterHolesSettings) template_entity.EncounterHolesSettings {
 				return model.EncounterHolesSettings
 			}),
-		RandomHireEnableWeeklyUnitIncrement: model.RandomHireEnableWeeklyUnitIncrement,
-		RandomHireInitialUnitIncrement:      model.RandomHireInitialUnitIncrement,
-		GuardedContentPool:                  model.GuardedContentPool,
-		UnguardedContentPool:                model.UnguardedContentPool,
-		ResourcesContentPool:                model.ResourcesContentPool,
-		MandatoryContent:                    template_entity.StringList(model.MandatoryContent),
-		ContentCountLimits:                  template_entity.StringList(model.ContentCountLimits),
-		GuardedContentValue:                 model.GuardedContentValue,
-		GuardedContentValuePerArea:          model.GuardedContentValuePerArea,
-		UnguardedContentValue:               model.UnguardedContentValue,
-		UnguardedContentValuePerArea:        model.UnguardedContentValuePerArea,
-		ResourcesValue:                      model.ResourcesValue,
-		ResourcesValuePerArea:               model.ResourcesValuePerArea,
-		MainObjects:                         this.GetMainObjectEntityList(model.MainObjects),
-		ZoneBiome:                           model.ZoneBiome.TypedRef,
-		ContentBiome:                        model.ContentBiome.TypedRef,
-		MetaObjectsBiome:                    model.MetaObjectsBiome.TypedRef,
-		CrossroadsPosition:                  model.CrossroadsPosition,
-		Roads:                               this.GetRoadEntityList(model.Roads),
+		RandomHireEnableWeeklyUnitIncrement:            model.RandomHireEnableWeeklyUnitIncrement,
+		RandomHireEnableModificatorWeeklyUnitIncrement: model.RandomHireEnableModificatorWeeklyUnitIncrement,
+		RandomHireInitialUnitIncrement:                 model.RandomHireInitialUnitIncrement,
+		GuardedContentPool:                             model.GuardedContentPool,
+		UnguardedContentPool:                           model.UnguardedContentPool,
+		ResourcesContentPool:                           model.ResourcesContentPool,
+		MandatoryContent:                               template_entity.StringList(model.MandatoryContent),
+		ContentCountLimits:                             template_entity.StringList(model.ContentCountLimits),
+		GuardedContentValue:                            model.GuardedContentValue,
+		GuardedContentValuePerArea:                     model.GuardedContentValuePerArea,
+		UnguardedContentValue:                          model.UnguardedContentValue,
+		UnguardedContentValuePerArea:                   model.UnguardedContentValuePerArea,
+		ResourcesValue:                                 model.ResourcesValue,
+		ResourcesValuePerArea:                          model.ResourcesValuePerArea,
+		ContentMatchGroup:                              model.ContentMatchGroup,
+		MatchLimits:                                    model.MatchLimits,
+		MatchedGuardedContentPool:                      model.MatchedGuardedContentPool,
+		MatchedGuardedContentValue:                     model.MatchedGuardedContentValue,
+		MatchedUnguardedContentPool:                    model.MatchedUnguardedContentPool,
+		MatchedUnguardedContentValue:                   model.MatchedUnguardedContentValue,
+		MainObjects:                                    this.GetMainObjectEntityList(model.MainObjects),
+		ZoneBiome:                                      model.ZoneBiome.TypedRef,
+		ContentBiome:                                   model.ContentBiome.TypedRef,
+		MetaObjectsBiome:                               model.MetaObjectsBiome.TypedRef,
+		CrossroadsPosition:                             model.CrossroadsPosition,
+		Roads:                                          this.GetRoadEntityList(model.Roads),
 	}
 }
 
@@ -371,6 +413,12 @@ func (this *TemplateMapper) ToMainObjectModel(entity template_entity.MainObject)
 		GuardRandomization:       entity.GuardRandomization,
 		GuardWeeklyIncrement:     entity.GuardWeeklyIncrement,
 		BuildingsConstructionSid: entity.BuildingsConstructionSid,
+		BuildingsBanSid:          entity.BuildingsBanSid,
+		UniformPlacementAnchors: helpers.MapSlice(
+			entity.UniformPlacementAnchors,
+			func(entity template_entity.UniformPlacementAnchor) template_model.UniformPlacementAnchor {
+				return template_model.UniformPlacementAnchor{UniformPlacementAnchor: entity}
+			}),
 		Faction: helpers.MapPointer(
 			entity.Faction,
 			func(entity template_entity.TypedRef) template_model.TypedRef {
@@ -397,6 +445,12 @@ func (this *TemplateMapper) ToMainObjectEntity(model template_model.MainObject) 
 		GuardRandomization:       model.GuardRandomization,
 		GuardWeeklyIncrement:     model.GuardWeeklyIncrement,
 		BuildingsConstructionSid: model.BuildingsConstructionSid,
+		BuildingsBanSid:          model.BuildingsBanSid,
+		UniformPlacementAnchors: helpers.MapSlice(
+			model.UniformPlacementAnchors,
+			func(model template_model.UniformPlacementAnchor) template_entity.UniformPlacementAnchor {
+				return model.UniformPlacementAnchor
+			}),
 		Faction: helpers.MapPointer(
 			model.Faction,
 			func(model template_model.TypedRef) template_entity.TypedRef { return model.TypedRef }),
@@ -644,5 +698,27 @@ func (this *TemplateMapper) GetContentPoolEntityList(
 	models []template_model.ContentPool) []template_entity.ContentPool {
 	return helpers.MapSlice(models, func(model template_model.ContentPool) template_entity.ContentPool {
 		return template_entity.ContentPool(model)
+	})
+}
+
+func (this *TemplateMapper) GetMetaContentModelList(
+	entities []template_entity.MetaContent) []template_model.MetaContent {
+	return helpers.MapSlice(entities, func(entity template_entity.MetaContent) template_model.MetaContent {
+		return template_model.MetaContent{
+			Name:    entity.Name,
+			Value:   entity.Value,
+			Content: this.GetWeightedContentModelList(entity.Content),
+		}
+	})
+}
+
+func (this *TemplateMapper) GetMetaContentEntityList(
+	models []template_model.MetaContent) []template_entity.MetaContent {
+	return helpers.MapSlice(models, func(model template_model.MetaContent) template_entity.MetaContent {
+		return template_entity.MetaContent{
+			Name:    model.Name,
+			Value:   model.Value,
+			Content: this.GetWeightedContentEntityList(model.Content),
+		}
 	})
 }

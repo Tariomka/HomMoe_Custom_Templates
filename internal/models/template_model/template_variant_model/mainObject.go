@@ -20,12 +20,15 @@ type MainObject struct {
 	GuardWeeklyIncrement float64
 
 	BuildingsConstructionSid string
+	BuildingsBanSid          string
 
 	Faction  *TypedRef
 	Factions []string
 
 	Placement     string
 	PlacementArgs []string
+
+	UniformPlacementAnchors []UniformPlacementAnchor
 
 	HoldCityWinCon bool
 
@@ -40,6 +43,7 @@ func (this MainObject) Clone() MainObject {
 	clone.Faction = helpers.MapPointer(this.Faction, TypedRef.Clone)
 	clone.Factions = slices.Clone(this.Factions)
 	clone.PlacementArgs = slices.Clone(this.PlacementArgs)
+	clone.UniformPlacementAnchors = slices.Clone(this.UniformPlacementAnchors)
 	return clone
 }
 
@@ -54,6 +58,8 @@ func ToMainObjectModel(entity template_entity.MainObject) MainObject {
 		GuardRandomization:        entity.GuardRandomization,
 		GuardWeeklyIncrement:      entity.GuardWeeklyIncrement,
 		BuildingsConstructionSid:  entity.BuildingsConstructionSid,
+		BuildingsBanSid:           entity.BuildingsBanSid,
+		UniformPlacementAnchors:   ToUniformPlacementAnchorModels(entity.UniformPlacementAnchors),
 		Faction:                   helpers.MapPointer(entity.Faction, ToTypedRefModel),
 		Factions:                  entity.Factions,
 		Placement:                 entity.Placement,
@@ -76,6 +82,8 @@ func ToMainObjectEntity(model MainObject) template_entity.MainObject {
 		GuardRandomization:        model.GuardRandomization,
 		GuardWeeklyIncrement:      model.GuardWeeklyIncrement,
 		BuildingsConstructionSid:  model.BuildingsConstructionSid,
+		BuildingsBanSid:           model.BuildingsBanSid,
+		UniformPlacementAnchors:   ToUniformPlacementAnchorEntities(model.UniformPlacementAnchors),
 		Faction:                   helpers.MapPointer(model.Faction, ToTypedRefEntity),
 		Factions:                  model.Factions,
 		Placement:                 model.Placement,

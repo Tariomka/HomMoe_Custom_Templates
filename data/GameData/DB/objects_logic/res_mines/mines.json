@@ -8,6 +8,7 @@
 			"customGuardValue": 3000,
 
 			"viewRadius": 3,
+			"applyMultipleInteraction" : true,
 
 			"guardUnits":
 			[
@@ -22,6 +23,7 @@
 			"customGuardValue": 2000,
 
 			"viewRadius": 3,
+			"applyMultipleInteraction" : true,
 
 			"guardUnits":
 			[
@@ -36,6 +38,7 @@
 			"customGuardValue": 2000,
 
 			"viewRadius": 3,
+			"applyMultipleInteraction" : true,
 
 			"guardUnits":
 			[
@@ -50,6 +53,7 @@
 			"customGuardValue": 4000,
 
 			"viewRadius": 3,
+			"applyMultipleInteraction" : true,
 
 			"guardUnits":
 			[
@@ -64,6 +68,7 @@
 			"customGuardValue": 4000,
 
 			"viewRadius": 3,
+			"applyMultipleInteraction" : true,
 
 			"guardUnits":
 			[
@@ -78,6 +83,7 @@
 			"customGuardValue": 4000,
 
 			"viewRadius": 3,
+			"applyMultipleInteraction" : true,
 
 			"guardUnits":
 			[

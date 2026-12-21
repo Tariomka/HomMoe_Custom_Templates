@@ -3,27 +3,38 @@
 	[
 		{
 			"sid": "random_item_common",
-			"value": 3500,
+			"value": 3000,
+			"guardValue": 2500,
 			"type": "RandomItem",
 			"args": ["Common"]
 		},
 		{
 			"sid": "random_item_rare",
-			"value": 7000,
+			"value": 6000,
+			"guardValue": 5000,
 			"type": "RandomItem",
 			"args": ["Rare"]
 		},
 		{
 			"sid": "random_item_epic",
-			"value": 14000,
+			"value": 12000,
+			"guardValue": 10000,
 			"type": "RandomItem",
 			"args": ["Epic"]
 		},
 		{
 			"sid": "random_item_legendary",
-			"value": 28000,
+			"value": 24000,
+			"guardValue": 20000,
 			"type": "RandomItem",
 			"args": ["Legendary"]
+		},
+		{
+			"sid": "random_item_mythical",
+			"value": 96000,
+			"guardValue": 80000,
+			"type": "RandomItem",
+			"args": ["Mythical"]
 		},
 
 		{

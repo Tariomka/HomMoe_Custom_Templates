@@ -17,14 +17,15 @@
 				{
 					"rollChance": 25,
 					"value": 5000,
+					"aiValue": 25000,
 					"customGuardValue": 6750,
 
 					"guardUnits":
 					[
-						{ "sid": "mech_guard", "amount": 4 },
-						{ "sid": "mech_guard", "amount": 4 },
-						{ "sid": "mech_guard", "amount": 4 },
-						{ "sid": "mech_guard", "amount": 4 }
+						{ "sid": "mech_guard", "amount": 6 },
+						{ "sid": "mech_guard", "amount": 6 },
+						{ "sid": "mech_guard", "amount": 6 },
+						{ "sid": "mech_guard", "amount": 6 }
 					],
 
 					"rewardSet":
@@ -53,14 +54,15 @@
 				{
 					"rollChance": 25,
 					"value": 10000,
+					"aiValue": 50000,
 					"customGuardValue": 6750,
 
 					"guardUnits":
 					[						
-						{ "sid": "mech_guard", "amount": 8 },
-						{ "sid": "mech_guard", "amount": 8 },
-						{ "sid": "mech_guard", "amount": 8 },
-						{ "sid": "mech_guard", "amount": 8 }
+						{ "sid": "mech_guard", "amount": 11 },
+						{ "sid": "mech_guard", "amount": 11 },
+						{ "sid": "mech_guard", "amount": 11 },
+						{ "sid": "mech_guard", "amount": 11 }
 					],
 
 					"rewardSet":
@@ -89,14 +91,15 @@
 				{
 					"rollChance": 25,
 					"value": 15000,
+					"aiValue": 75000,
 					"customGuardValue": 6750,
 
 					"guardUnits":
 					[
-						{ "sid": "mech_guard", "amount": 11 },
-						{ "sid": "mech_guard", "amount": 11 },
-						{ "sid": "mech_guard", "amount": 11 },
-						{ "sid": "mech_guard", "amount": 11 }
+						{ "sid": "mech_guard", "amount": 15 },
+						{ "sid": "mech_guard", "amount": 15 },
+						{ "sid": "mech_guard", "amount": 15 },
+						{ "sid": "mech_guard", "amount": 15 }
 					],
 
 					"rewardSet":
@@ -125,14 +128,15 @@
 				{
 					"rollChance": 15,
 					"value": 20000,
+					"aiValue": 100000,
 					"customGuardValue": 6750,
 
 					"guardUnits":
 					[
-						{ "sid": "mech_guard", "amount": 14 },
-						{ "sid": "mech_guard", "amount": 14 },
-						{ "sid": "mech_guard", "amount": 14 },
-						{ "sid": "mech_guard", "amount": 14 }
+						{ "sid": "mech_guard", "amount": 18 },
+						{ "sid": "mech_guard", "amount": 18 },
+						{ "sid": "mech_guard", "amount": 18 },
+						{ "sid": "mech_guard", "amount": 18 }
 					],
 
 					"rewardSet":

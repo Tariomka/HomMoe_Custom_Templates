@@ -1,10 +1,10 @@
 ﻿{
 	"array":
 	[
-		{
-			"id": "fickle_shrine",
-			"tooltipVisitType": "CurrentHeroVisit",
-			"goodsValue": 30000
-		}
+        {
+            "goodsValue": 30000,
+            "id": "fickle_shrine",
+            "tooltipVisitType": "CurrentHeroVisit"
+        }
 	]
 }

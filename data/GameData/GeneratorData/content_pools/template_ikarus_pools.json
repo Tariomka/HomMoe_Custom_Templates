@@ -8,7 +8,7 @@
     [
 		{ 	"weight": 10000,
 		"includeLists": 	[ "content_list_pickup_random_items" ],
-		"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 10 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+		"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 10 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 	},
 	{ 	"weight": 7500,
 		"includeLists": 	[ "content_list_pickup_scroll_box" ]
@@ -38,7 +38,7 @@
 				"includeLists": 	[ "content_list_building_uncommon_hero_stats" ],
 				"content": 			[ { "sid" : "fort", "weight": 200 }, { "sid" : "orb_observatory", "weight": 200 }, { "sid" : "college_of_wonder", "weight": 100 } ]
 			},
-	{ 	"weight": 200000,
+	{ 	"weight": 20000,
 		"includeLists": 	[ "content_list_building_random_hires" ],
 		"content": 			[ { "sid" : "random_hire_1", "weight": 75 }, { "sid" : "random_hire_2", "weight": 100 }, { "sid" : "random_hire_3", "weight": 125 }, { "sid" : "random_hire_4", "weight": 150 }, { "sid" : "random_hire_5", "weight": 100 }, { "sid" : "random_hire_6", "weight": 75 }, { "sid" : "random_hire_7", "weight": 50 } ]
 	},
@@ -54,7 +54,7 @@
 		"includeLists": 	[ "content_list_building_commons_magic" ]
 	},
 
-	{ 	"weight": 15000,
+	{ 	"weight": 25000,
 		"includeLists": 	[ "content_list_building_common_resource_banks" ]
 	},
 	{ 	"weight": 15000,
@@ -83,7 +83,7 @@
     [
 		{ 	"weight": 2500,
 		"includeLists": 	[ "content_list_pickup_random_items" ],
-		"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+		"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 0 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 	},
 
 	{ 	"weight": 5000,
@@ -102,7 +102,7 @@
 		"includeLists": 	[ "content_list_building_common_hero_buffs" ]
 	},
 
-	{ 	"weight": 5000,
+	{ 	"weight": 7500,
 		"includeLists": 	[ "content_list_building_common_guarded_resource_banks" ]
 	}
     ],
@@ -116,7 +116,7 @@
 		[
 			{ 	"weight": 150000,
 			"includeLists": 	[ "content_list_pickup_random_items" ],
-			"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 } ]
+			"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 80 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 40 }, { "sid" : "random_item_mythical", "weight": 6 } ]
 		},
 
 		{ 	"weight": 40000,
@@ -222,7 +222,7 @@
 
 			{ 	"weight": 500000,
 				"includeLists": 	[ "content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 0 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 60 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 0 }, { "sid" : "random_item_rare", "weight": 0 }, { "sid" : "random_item_epic", "weight": 60 }, { "sid" : "random_item_legendary", "weight": 60 }, { "sid" : "random_item_mythical", "weight": 2 } ]
 			},
 
 			{ 	"weight": 40000,

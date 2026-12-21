@@ -6,6 +6,7 @@ package template_variant_entity
 type Variant struct {
 	Orientation Orientation  `json:"orientation"`
 	Border      Border       `json:"border"`
+	River       *River       `json:"river,omitempty"`
 	Zones       []Zone       `json:"zones"`
 	Connections []Connection `json:"connections"`
 }

@@ -8,7 +8,7 @@
 		[
 			{ 	"weight": 30000,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 75 }, { "sid" : "random_item_epic", "weight": 50 }, { "sid" : "random_item_legendary", "weight": 0 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 100 }, { "sid" : "random_item_rare", "weight": 75 }, { "sid" : "random_item_epic", "weight": 50 }, { "sid" : "random_item_legendary", "weight": 0 }, { "sid" : "random_item_mythical", "weight": 0 } ]
 			},
 
 			{ 	"weight": 30000,
@@ -131,7 +131,7 @@
 		[
 			{ 	"weight": 50000,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 25 }, { "sid" : "random_item_rare", "weight": 75 }, { "sid" : "random_item_epic", "weight": 50 }, { "sid" : "random_item_legendary", "weight": 25 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 50 }, { "sid" : "random_item_rare", "weight": 75 }, { "sid" : "random_item_epic", "weight": 50 }, { "sid" : "random_item_legendary", "weight": 25 }, { "sid" : "random_item_mythical", "weight": 4 } ]
 			},
 
 			{ 	"weight": 2500,
@@ -263,7 +263,7 @@
 		[
 			{ 	"weight": 150000,
 				"includeLists": 	[ "basic_content_list_pickup_random_items" ],
-				"content": 			[ { "sid" : "random_item_common", "weight": 0 }, { "sid" : "random_item_rare", "weight": 25 }, { "sid" : "random_item_epic", "weight": 33 }, { "sid" : "random_item_legendary", "weight": 200 } ]
+				"content": 			[ { "sid" : "random_item_common", "weight": 25 }, { "sid" : "random_item_rare", "weight": 25 }, { "sid" : "random_item_epic", "weight": 33 }, { "sid" : "random_item_legendary", "weight": 200 }, { "sid" : "random_item_mythical", "weight": 6 } ]
 			},
 
 			{ 	"weight": 25000,
@@ -338,7 +338,7 @@
 				"includeLists": 	[ "basic_content_list_building_guarded_resource_banks_tier_3" ]
 			},
 
-			{ 	"weight": 10000,
+			{ 	"weight": 20000,
 				"includeLists": 	[ "basic_content_list_building_resource_banks_tier_2" ]
 			},
 
@@ -346,7 +346,7 @@
 				"includeLists": 	[ "basic_content_list_building_guarded_units_banks" ]
 			}
 		],
-		"bans": [ { "sid" : "pandora_box", "variant": 9 }, { "sid" : "pandora_box", "variant": 8 }  ]
+		"bans": [ { "sid" : "pandora_box", "variant": 45 }, { "sid" : "pandora_box", "variant": 44 }  ]
 	},
 
 	{

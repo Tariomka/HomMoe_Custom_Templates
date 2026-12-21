@@ -43,6 +43,19 @@ func (this *GeneralTabHandler) DragPlayerCountToMaximum() *GeneralTabHandler {
 	return this
 }
 
+// DragFactionLawExperienceToMaximum drags the Rules section's "Faction law
+// experience" slider from its default to past its right end, which the slider
+// clamps to its maximum.
+func (this *GeneralTabHandler) DragFactionLawExperienceToMaximum() *GeneralTabHandler {
+	this.runner.tb.Helper()
+	this.runner.NextFrame()
+	this.runner.DragTo(
+		image.Pt(factionLawSliderStartX, factionLawSliderCenterY),
+		image.Pt(factionLawSliderEndX, factionLawSliderCenterY))
+	this.commit()
+	return this
+}
+
 // SelectVictoryCondition opens the Conditions section's victory dropdown and
 // picks the row with the given label, exactly as constants.GetVictoryConditionList
 // spells it.

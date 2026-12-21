@@ -1,0 +1,19 @@
+{
+	"seed": 1,
+	"spawnCount": 4,
+	"spawnFactions": ["human", "undead", "nature", "dungeon"],
+	"size": 128,
+	"symmetrical": true,
+	"portalShuffle": false,
+	"difficulty": 0,
+	"richness": 0,
+	"singleHero": true,
+	"classicWinCon": true,
+	"holdCapitalWinCon": false,
+	"holdCityWinCon": false,
+	"startingHeroWinCon": false,
+	"finalBattleWinCon": false,
+	"finalBattleDay": 28,
+	"tournamentWinCon": false,
+	"tournamentDays": [14, 21, 28]
+}

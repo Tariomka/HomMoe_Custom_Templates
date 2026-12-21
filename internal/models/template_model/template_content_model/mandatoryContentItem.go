@@ -32,7 +32,7 @@ func (this MandatoryContentItem) Clone() MandatoryContentItem {
 	clone.Rules = helpers.MapSlice(this.Rules, template_common_model.PlacementRule.Clone)
 	clone.Variant = helpers.ClonePointer(this.Variant)
 	clone.IncludeLists = slices.Clone(this.IncludeLists)
-	clone.Content = slices.Clone(this.Content)
+	clone.Content = helpers.MapSlice(this.Content, WeightedContent.Clone)
 	clone.DesignatedEncounter = helpers.ClonePointer(this.DesignatedEncounter)
 	clone.Road = helpers.ClonePointer(this.Road)
 	return clone

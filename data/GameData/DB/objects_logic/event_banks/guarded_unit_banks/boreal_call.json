@@ -17,15 +17,16 @@
 				{
 					"rollChance": 25,
 					"value": 4000,
+					"aiValue": 20000,
 					"customGuardValue": 5100,
 
 					"guardUnits":
 					[
-						{ "sid": "frostworm_rider", "amount": 11 },
-						{ "sid": "frostworm_rider", "amount": 11 },
-						{ "sid": "frostworm_rider", "amount": 11 },
-						{ "sid": "frostworm_rider", "amount": 11 },
-						{ "sid": "frostworm_rider", "amount": 11 }
+						{ "sid": "frostworm_rider", "amount": 15 },
+						{ "sid": "frostworm_rider", "amount": 15 },
+						{ "sid": "frostworm_rider", "amount": 15 },
+						{ "sid": "frostworm_rider", "amount": 15 },
+						{ "sid": "frostworm_rider", "amount": 15 }
 					],
 
 					"rewardSet":
@@ -54,15 +55,16 @@
 				{
 					"rollChance": 25,
 					"value": 8000,
+					"aiValue": 40000,
 					"customGuardValue": 5100,
 
 					"guardUnits":
 					[
-						{ "sid": "frostworm_rider_upg", "amount": 22 },
-						{ "sid": "frostworm_rider", "amount": 22 },
-						{ "sid": "frostworm_rider", "amount": 22 },
-						{ "sid": "frostworm_rider", "amount": 22 },
-						{ "sid": "frostworm_rider_upg_alt", "amount": 22 }
+						{ "sid": "frostworm_rider", "amount": 26 },
+						{ "sid": "frostworm_rider", "amount": 26 },
+						{ "sid": "frostworm_rider", "amount": 26 },
+						{ "sid": "frostworm_rider", "amount": 26 },
+						{ "sid": "frostworm_rider", "amount": 26 }
 					],
 
 					"rewardSet":
@@ -91,15 +93,16 @@
 				{
 					"rollChance": 25,
 					"value": 12000,
+					"aiValue": 60000,
 					"customGuardValue": 5100,
 
 					"guardUnits":
 					[
-						{ "sid": "frostworm_rider_upg", "amount": 32 },
-						{ "sid": "frostworm_rider", "amount": 32 },
-						{ "sid": "frostworm_rider_upg", "amount": 32 },
-						{ "sid": "frostworm_rider", "amount": 32 },
-						{ "sid": "frostworm_rider_upg_alt", "amount": 32 }
+						{ "sid": "frostworm_rider", "amount": 35 },
+						{ "sid": "frostworm_rider_upg", "amount": 35 },
+						{ "sid": "frostworm_rider", "amount": 35 },
+						{ "sid": "frostworm_rider_upg_alt", "amount": 35 },
+						{ "sid": "frostworm_rider", "amount": 35 }
 					],
 
 					"rewardSet":
@@ -128,15 +131,16 @@
 				{
 					"rollChance": 15,
 					"value": 16000,
+					"aiValue": 80000,
 					"customGuardValue": 5100,
 
 					"guardUnits":
 					[
-						{ "sid": "frostworm_rider_upg_alt", "amount": 40 },
-						{ "sid": "frostworm_rider_upg", "amount": 40 },
-						{ "sid": "frostworm_rider", "amount": 40 },
-						{ "sid": "frostworm_rider_upg", "amount": 40 },
-						{ "sid": "frostworm_rider_upg_alt", "amount": 40 }
+						{ "sid": "frostworm_rider_upg_alt", "amount": 42 },
+						{ "sid": "frostworm_rider_upg", "amount": 42 },
+						{ "sid": "frostworm_rider", "amount": 42 },
+						{ "sid": "frostworm_rider_upg", "amount": 42 },
+						{ "sid": "frostworm_rider_upg_alt", "amount": 42 }
 					],
 
 					"rewardSet":
