@@ -1017,13 +1017,17 @@ Batch N delivers review §2.7 and §2.9 with no behaviour change.
   change, +26 allocations per operation (+0.5%), explained and accepted (N20).
 - **Reviews.** Plan: two rounds (reject, then approve with changes), 18 findings applied.
   Implementation: approve with three test findings, applied.
-- **Commits.** The owner committed Phases 0–1 as `7aa20ff`. Phases 2–6 are uncommitted in the
-  working tree and await the owner's review.
+- **Commits.** The owner committed Phases 0–1 as `7aa20ff` and Phases 2–6 as `4dbc7d7`; the
+  batch was merged to `master` in #57 (`d188aa9`) on 2026-12-21.
 
 Not done here, by owner decision: the game's new template data (`descBlocks`, alliances),
-which needs a change to the read-only template schema. It follows Batch N.
+which needs a change to the read-only template schema. It followed Batch N in the same
+session and was merged with it in #57.
 
 ## Deployment Plan
+**Deployed:** steps 1 to 4 are done (owner commits `7aa20ff` and `4dbc7d7`, PR #57 merged to
+`master` as `d188aa9` on 2026-12-21). Only step 5 remains: removing this plan, and Batch O.
+
 1. **Owner review.** Read the working tree against the Phase 2–6 summaries. Worth a look:
    `app/gui/drivers/stateZoneContent.go`, `app/gui/panels/types.go`, one section of each panel
    (for the shape), and `test_observations.md`.
