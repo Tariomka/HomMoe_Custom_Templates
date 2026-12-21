@@ -11,20 +11,20 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/neutral_zone"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/builders/variant_content"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 type TopologyBase struct {
-	ZoneLabelProvider zone_interfaces.IZoneLabelProvider
-	roadFactory       zone_interfaces.IRoadFactory
-	zoneFactory       zone_interfaces.IZoneFactory
+	ZoneLabelProvider zone_service_interfaces.IZoneLabelProvider
+	roadFactory       zone_service_interfaces.IRoadFactory
+	zoneFactory       zone_service_interfaces.IZoneFactory
 	connectionService ITopologyConnectionService
 }
 
 func NewTopologyBase(
-	zoneFactory zone_interfaces.IZoneFactory,
-	roadFactory zone_interfaces.IRoadFactory,
-	zoneLabelProvider zone_interfaces.IZoneLabelProvider,
+	zoneFactory zone_service_interfaces.IZoneFactory,
+	roadFactory zone_service_interfaces.IRoadFactory,
+	zoneLabelProvider zone_service_interfaces.IZoneLabelProvider,
 	connectionService ITopologyConnectionService) TopologyBase {
 	return TopologyBase{
 		ZoneLabelProvider: zoneLabelProvider,

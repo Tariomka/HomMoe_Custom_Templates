@@ -1,118 +1,70 @@
-# Carry-forward: READY FOR BATCH O (review §2.8 + §2.10); Batches A–N, the GameData cleanup and the template entity update are CLOSED
+# Carry-forward: BATCH O COMPLETE, AWAITS THE OWNER'S REVIEW (review §2.8 + §2.10); Batches A–N are CLOSED
 
 Date: 2026-12-21.
 
-**Everything is merged.** `master` is at `d188aa9` ("Panel state organization (#57)"), in sync
-with `origin/master`, working tree clean, nothing staged. PR #57 carried Batch N, the GameData
-cleanup and the template entity update. Nothing is in progress and nothing awaits review.
+**Batch O is implemented, verified and independently reviewed. It is uncommitted** on the
+owner's branch `AD/service_renaming_work` (HEAD `c4f41cda`, which is `master` `d188aa9` plus one
+docs commit). Nothing is staged. **Do not start new work before the owner has reviewed and
+committed it.** Next after that: Batch P (review §4.1, Vec2 audit).
 
-## Batch O brief (NEXT: nothing is planned, asked or edited yet)
+## Batch O (COMPLETE: uncommitted, awaits the owner's review)
 
-**Scope** (review §9 row O, "focused naming and lookup": two separate behaviour-preserving
-changes). Read [§2.8 and §2.10](backlog/review-gpt-6-astra-09-07.md) first; they hold the
-approved targets and the verification list.
+Plan and source of truth: [batch-o-naming-and-lookup.md](plans/batch-o-naming-and-lookup.md)
+(owner decisions O1–O14 and A1–A3, design D1–D8, both review logs, phase summaries, Final
+Recap, Deployment Plan, and a "Recorded for the owner" list).
 
-- **§2.8 / O16:** rename `internal/services/zones` to `internal/services/zone_services` and its
-  nested `zone_interfaces` to `zone_service_interfaces`. Naming only.
-- **§2.10 / O19:** replace the private `neutralRowsForQuality` in
+**Delivered, with no behaviour change:**
+
+- **§2.8 / O16.** `internal/services/zones` is `internal/services/zone_services`
+  (`package zone_services`); its contracts nest at
+  `internal/services/zone_services/zone_service_interfaces`; `utils` kept its name under the
+  new path. 55 files moved (16 package files, 39 mirrored tests, now under
+  `test/unit/internal/services/zone_services/`), 61 edited in place: 98 import paths, 23
+  redundant `zone_services` aliases dropped, 14 package clauses, 200 qualifiers, the seven
+  regenerated lines of `wire_gen.go`, three mock doc comments, one over-long signature wrapped.
+- **§2.10 / O19.** `(*GeneratorConfig).GetNeutralMandatoryContent(quality)` in
+  [generatorConfig.go](../internal/models/config/generatorConfig.go) replaces the private
+  `neutralRowsForQuality`: same switch (Highest answers with the Hub rows, unknown or
+  out-of-range with nil), same borrowed slice, stated in the doc comment. Both callers in
   [mandatoryContentProvider.go](../internal/services/template_generator/providers/mandatoryContentProvider.go)
-  with a public `GeneratorConfig` method. Same mapping, same borrowed-slice contract.
+  keep their inputs and their clone. The driver's `getNeutralContentRows` was left alone (O9).
+- **Tests.** `getNeutralMandatoryContent_test.go`, plus seven dedicated files for public
+  methods that had none: `createPlayerSpawnCastle`, `createAbandonedOutposts` (castle
+  factory), `isTournamentMode`, `isCityHoldMode`, `isSingleHeroMode`, `getHeroSettings`,
+  `getGameEndConditions` (generator config).
+- **Documents.** AGENTS.md §4.2.2 example 2, README (tree line and dependency diagram),
+  `test_observations.md`, `owner_findings.md` (O16 and O19 entries removed), the review file
+  (§2.8 and §2.10 fixed, progress header, row O, six link paths, one anchor corrected).
 
-**Process** (AGENTS.md §3.1, as in Batch N): inventory, ask every open question, summarize the
-scope back, write the plan to `.agent/plans/batch-o-<name>.md`, independent plan review, owner
-approval, Phase 0 baseline, implement, final gate, implementation review, docs, handoff. **No Go
-edit before the owner approves the plan.**
+**Verification (Windows/amd64, Go 1.27.5, golangci-lint 2.14.0), all after the review fixes:**
+build, vet, unit, untagged `./test/...`, `integration_test` and `integration_test,gui` suites
+exit 0 with no `.failure` file; layout check passed; lint **0 issues**; `wire diff` clean;
+`gofmt -l` empty; `go mod tidy -diff` exit 0 in both modules. **Coverage 6312 / 8628
+statements in 72 packages (73.1572%), comparable set 6084 / 8123 (74.8984%): exactly the
+baseline.** Per package: `zone_services` 379 / 385 and its `utils` 77 / 77 (as before the
+rename), `providers` 247 / 249 → 239 / 241, `config` 24 / 24 → 32 / 32 (the lookup's eight
+statements moved).
 
-**Baseline, measured on `master` `d188aa9` (2026-12-21, Windows/amd64, Go 1.27.5,
-golangci-lint 2.14.0):** build, vet, unit, untagged `./test/...`, `integration_test` and
-`integration_test,gui` suites all exit 0 with no `.failure` file; layout check passed; lint
-**0 issues**; `wire diff` clean; `gofmt -l` empty; `go mod tidy -diff` now exits 0 in both
-modules (the old pre-existing failure is gone). **Unit coverage 73.1572% (6312 / 8628
-statements, 72 packages)**: this is the floor for Batch O. Neither change should move it: §2.8
-moves no statement, §2.10 moves about a dozen covered statements from `providers` to `config`.
-Log and profile: `.agent/memories/batch-o/` (gitignored; `baseline-master-d188aa9.log`,
-`coverage-baseline.txt`, `packages-baseline.txt`). Rerun Phase 0 if `master` has moved.
+**Evidence that nothing else moved:** a content check with distinct populated rows for every
+tier is byte-identical before, after the rename and after the lookup; escape analysis shows no
+new heap line (39 before, 39 after); `BenchmarkTemplateGenerator_Generate` allocations per
+operation are unchanged; no generator hash, no GUI golden, no layering allow-list, nothing
+under `data/`, `internal/registry/` or `internal/entities/` changed.
 
-**Verified inventory for §2.8:**
+**Reviews (GPT-6.3 Astra, owner decision O13):** plan, approve with changes, 11 findings
+applied; implementation, approve with changes, no production defect, 4 test and bookkeeping
+findings applied.
 
-- `internal/services/zones` (package `zones`, 8 files): `castleFactory`, `roadFactory`,
-  `roadPolicyScope`, `roadPolicyService`, `zoneFactory`, `zoneFactoryNeutralLike`,
-  `zoneLabelProvider`, `zoneTierService`.
-- `internal/services/zones/zone_interfaces` (6 interface files, one per service above except
-  the two helper files).
-- `internal/services/zones/utils` (package `utils`, 2 files: `misc`, `zoneCandidate`). Its
-  import path changes with the parent; its name is **not** among the approved targets.
-- **99 import lines in 95 Go files:** `zones` 58 (1 production: `providerSets.go`; 1 generated:
-  `wire_gen.go`; 56 test), `zone_interfaces` 34 (29 production, 5 test), `utils` 7
-  (1 production: `zoneLabelProvider.go`; 6 test). The 30 production files are the two
-  composition files, two handlers, four `connection_editor` services, `previewLayoutService`,
-  fifteen `template_generator` files and six files of the package itself.
-- **23 of the 58 `zones` imports already use the alias `zone_services`** (including
-  `providerSets.go`, so Wire's provider set already says `zone_services.NewZoneFactory`); the
-  other 35 use the bare `zones.` qualifier. After the rename the alias equals the package name.
-- Qualifier uses: `zone_services.` 130, `zones.` 113, `zone_interfaces.` 97. **`zones` is also a
-  common local variable name**, so the qualifier must not be regex-replaced.
-- Mirrored unit tests: `test/unit/internal/services/zones/` (39 files; folders `castleFactory`,
-  `roadFactory`, `roadPolicyService`, `zoneFactory`, `zoneLabelProvider`, `zoneTierService`,
-  `utils/misc`, `utils/zoneCandidate`). They move to `.../services/zone_services/`; their
-  package names follow the file folder, so they do not change.
-- No Go string literal, lint config, CI workflow or VS Code file names the old path. Documents
-  that do: **AGENTS.md §4.2.2 example 2** (the owner's file), the root README tree
-  (`zones/` line), `test_observations.md` (one path), `owner_findings.md` (the O16 entry).
-  Historical review evidence keeps the old paths.
+**Scratch (gitignored), `.agent/memories/batch-o/`:** the rename program and its dry-run
+output (`rename/`, `rename-files.txt`, `rename-dry-run.txt`), the manifest tool and one
+manifest per checkpoint, the HEAD snapshot of the moved folders, the escape, benchmark and
+content captures, the coverage profiles, both gate logs, and the review inputs (`review/`).
 
-**Verified inventory for §2.10:**
-
-- `neutralRowsForQuality(configuration, quality)` maps `QualityHighest` to
-  `HubZoneMandatoryContent`, High/Medium/Low/Lowest to the matching `…NeutralMandatoryContent`
-  list, and `QualityUnknown` or anything else to `nil`. It returns the configured slice
-  itself (no clone).
-- Two callers, both in the same file and both wrapping the result in `cloneContentItems`: one
-  passes `zone.Quality`, the other `this.tierService.ResolveQuality(zone)`.
-- [generatorConfig.go](../internal/models/config/generatorConfig.go) holds the six lists and
-  twelve methods, all on a pointer receiver. `config` does not import `neutral_zone` today;
-  adding it creates no cycle (`neutral_zone` imports neither, `template_model` already
-  imports it).
-- Mirrored tests live in `test/unit/internal/models/config/generatorConfig/` (one file per
-  method); the new method gets its own file there.
-- Batch N added a second quality switch,
-  [getNeutralContentRows](../app/gui/drivers/stateZoneContent.go), over `EditorState` rows (it
-  returns a pointer for the setter). The review scopes §2.10 to the provider lookup only.
-
-**Questions to put to the owner before planning (none is answered yet):**
-
-1. Interface package location: nested `zone_services/zone_service_interfaces` (the review's
-   approved target, and what AGENTS.md §4.2.2 prescribes) or the sibling
-   `internal/services/zone_service_interfaces` (the literal wording of the O16 entry)?
-2. `zones/utils`: keep the package name `utils` under the new path?
-3. Import style after the rename: drop the now-redundant `zone_services` alias in the 23
-   files and switch the 35 `zones.` users to `zone_services.`?
-4. Rename mechanism under AGENTS.md §2.6 (no bulk in-place rewrite): gopls package rename, or
-   scripted edits over the explicit 95-file list followed by `gofmt -l`?
-5. Moves are plain filesystem moves (`git mv` would stage). Git shows delete plus add until
-   the owner stages. Acceptable, as in Batch N?
-6. Documents: may AGENTS.md §4.2.2 be edited to the new paths? README tree,
-   `test_observations.md` and the O16 / O19 entries of `owner_findings.md` as well?
-7. §2.10 method name, signature and receiver (pointer, like its twelve siblings?), and where
-   the doc comment states the read-only borrowed-slice contract.
-8. §2.10 boundary: leave the driver's `getNeutralContentRows` alone (recommended, different
-   type and it needs a pointer)?
-9. One plan with two phases and one owner commit each, or two plans?
-10. Review model: GPT-6.3 Astra (the owner's choice for Batch N) or GPT-6.1 Sol (AGENTS.md
-    §3.4 default)?
-11. Benchmarks: none planned (a rename has no runtime effect and the lookup runs at
-    generation time). Confirm.
-12. Branch: the session starts on `master` and the assistant may not create or switch
-    branches, so the owner creates the Batch O branch first.
-
-**Guards that must stay untouched by Batch O:** the generator hash guard
-(`test/integration/testdata/generatorOutputHashes.json`: no `rmg` or `model` hash may move,
-because no model field changes), every GUI golden, the layering test's two allow-lists, and
-`wire_gen.go` (regenerate with `wire gen ./internal/composition/...`, verify with `wire diff`,
-never hand-edit).
-
-**After Batch O:** Batch P (§4.1, Vec2 audit), then the owner's backlog (exposing the new
-template fields, the validation tab research).
+**For the owner (details in the plan's "Recorded for the owner"):** `wire gen` exits 0 on
+success here, not 1; `golangci-lint fmt` wraps signatures in a shape the codebase does not
+use; this checkout holds some LF-committed files with CRLF line endings (Git sees no change);
+two older config tests share the weakness the review fixed in the new one; other files were
+not audited for missing dedicated test files.
 
 ## Template entity update (CLOSED: merged to `master` in #57, `d188aa9`; the text below is historical)
 
@@ -371,13 +323,20 @@ else §8 retains as later scope remains **binding**. Do not edit §8.
 
 ## 1. Session goal
 
-**Last session (2026-12-20 to 2026-12-21, complete and merged in #57):** Batch N (review §2.7
+**This session (2026-12-21, complete, awaiting the owner's review):** Batch O (review §2.8 and
+§2.10) from the question round through plan, plan review, owner approval, implementation,
+final gate, implementation review and documents, in one session.
+
+**Next session:** nothing until the owner has reviewed and committed Batch O. Then Batch P
+(review §4.1, Vec2 audit), starting with AGENTS.md §3.1 (inventory, questions, plan).
+
+**Session before (2026-12-20 to 2026-12-21, complete and merged in #57):** Batch N (review §2.7
 and §2.9), then, at the owner's request, the `data/GameData` cleanup with its inventory
 document, then the template entity update for the game's new template data with the
 `start_hero` registry fix.
 
-**Next session:** Batch O (review §2.8 and §2.10), starting from the brief at the top of this
-file with the question round.
+**Earlier wording (before Batch O, historical):** next session is Batch O (review §2.8 and
+§2.10), starting from the brief at the top of this file with the question round.
 
 **Earlier wording (Batch N, historical):** review §2.7 (zone-content accessors onto
 `drivers.State`) and §2.9 (General, Layout and Bonuses panels into subpackages with private
@@ -432,6 +391,17 @@ Planned, implemented and verified Batch H (CI/tooling) and Batch I (docs); the o
 released and confirmed both.
 
 ## 2. Fixes applied
+
+### Batch O (2026-12-21, uncommitted)
+
+No bug fixes: two behaviour-preserving changes and added tests. Two things were corrected on
+the way:
+
+- [topologyConnectionService.go](../internal/services/template_generator/providers/topology/base/topologyConnectionService.go):
+  the longer qualifier pushed `NewTopologyConnectionService`'s signature to 124 columns; it is
+  wrapped in the house shape.
+- [review file](backlog/review-gpt-6-astra-09-07.md): the foothold-road link of §1.10 pointed
+  at stale lines (`#L69-L77`); it now points at the moved file's `#L78-L85` (owner decision A3).
 
 ### GameData cleanup and template entity update (2026-12-20/21, merged in #57)
 
@@ -630,6 +600,22 @@ All are committed in `35e0fab` and **marked FIXED**. They are closed; do not reo
 
 ## 3. Features added / changed
 
+### Batch O decisions (owner, 2026-12-21; details O1–O14 and A1–A3 in the plan)
+
+- The interface package is **nested** (`zone_services/zone_service_interfaces`), as AGENTS.md
+  §4.2.2 prescribes; `utils` keeps its name; the redundant `zone_services` import alias is
+  gone everywhere, so every importer says `zone_services.` and `zone_service_interfaces.`.
+- The lookup is `GetNeutralMandatoryContent` with a pointer receiver, returning the
+  configured slice itself. **Callers must clone before changing it**; both provider callers do.
+- The driver's `getNeutralContentRows` stays private and separate (different type, and its
+  setter needs a pointer).
+- Dedicated test files were added for all seven public methods of `castleFactory.go` and
+  `generatorConfig.go` that lacked one, in their own phase.
+- Mechanism for wide renames, accepted by the owner under AGENTS.md §2.6: a throwaway Go AST
+  program over an explicit file list, byte-range edits only, dry run first, kept in the
+  gitignored scratch folder. Formatter fixes run on explicit files, never repository-wide.
+- Reviews ran on GPT-6.3 Astra.
+
 ### GameData cleanup and template entity update (owner decisions, 2026-12-20/21; settled)
 
 - `data/GameData` holds only what a template can reference or what defines such a value:
@@ -822,6 +808,11 @@ in the tree; the merged code is the reference.
 
 ### Settled behavior that must stay preserved
 
+- Batch O naming and lookup (settled once the owner commits): the zones services live in
+  `internal/services/zone_services` with nested `zone_service_interfaces`; importers use no
+  alias. `GeneratorConfig.GetNeutralMandatoryContent` lends the configured rows (Highest
+  means Hub, unknown means nil): clone before mutating, and do not add a second lookup beside
+  it.
 - The road tri-state is unchanged: explicit `false` is roadless, explicit `true` is roaded,
   and `nil` is roaded only for explicit Portals (`IsExplicitPortal`). Effective
   classification never feeds `HasRoad` or road policy.
@@ -872,6 +863,31 @@ in the tree; the merged code is the reference.
     state with manual edits again.
 
 ## 4. File modifications
+
+### Batch O (uncommitted; full accounting in the plan's phase summaries)
+
+- **Moved (55):** `internal/services/zones/**` (16 files) to
+  `internal/services/zone_services/**`, with `zone_interfaces/` renamed to
+  `zone_service_interfaces/`; `test/unit/internal/services/zones/**` (39 files) to
+  `test/unit/internal/services/zone_services/**`. 45 of them also changed content (package
+  clause, imports, qualifiers); the two `utils` files and eight test files are byte-identical.
+- **Edited in place (62 Go files):** the 57 remaining importers (composition, handlers,
+  `connection_editor`, `preview_service`, `template_generator`, test helpers, unit,
+  integration and performance tests), the regenerated `internal/composition/wire_gen.go`,
+  three mocks under `test/test_helpers/` (doc comment only), and
+  `internal/models/config/generatorConfig.go` (the new method).
+  `mandatoryContentProvider.go` is among the importers and also lost the private lookup.
+- **Created (8 tests):** `test/unit/internal/models/config/generatorConfig/` gained
+  `getNeutralMandatoryContent_test.go`, `isTournamentMode_test.go`, `isCityHoldMode_test.go`,
+  `isSingleHeroMode_test.go`, `getHeroSettings_test.go`, `getGameEndConditions_test.go`;
+  `test/unit/internal/services/zone_services/castleFactory/` gained
+  `createPlayerSpawnCastle_test.go` and `createAbandonedOutposts_test.go`.
+- **Documents:** `AGENTS.md`, `README.md`, `.agent/backlog/owner_findings.md`,
+  `.agent/backlog/test_observations.md`, `.agent/backlog/review-gpt-6-astra-09-07.md`, this
+  handoff (edited); `.agent/plans/batch-o-naming-and-lookup.md` (created).
+- **Not touched:** `data/`, `internal/registry/`, `internal/entities/`,
+  `test/integration/testdata/`, every golden, `test/unit/architecture/`, `go.mod`, `go.sum`,
+  `tools/`, CI workflows, lint configuration.
 
 ### GameData cleanup (merged in #57)
 
@@ -1080,7 +1096,32 @@ batches; the review's §0 is the disposition of record).
 
 ## 5. Tests added or updated
 
-### Last full run: `master` `d188aa9`, 2026-12-21 (all green)
+### Last full run: `AD/service_renaming_work`, working tree with Batch O, 2026-12-21 (all green)
+
+- `go build ./...`, `go vet ./...`: exit 0.
+- `go test ./test/unit/... -count=1` with coverage: exit 0, **6312 / 8628 (73.1572%)**,
+  comparable set 6084 / 8123 (74.8984%).
+- `go test ./test/... -count=1` (no tag): exit 0.
+- `go test -tags=integration_test ./test/integration/...`: exit 0.
+- `go test -tags='integration_test,gui' ./test/integration/gui/...`: exit 0, no `.failure`.
+- `go run ./cmd/testlayoutcheck .`: passed. `golangci-lint run ./...`: 0 issues.
+  `wire diff ./internal/composition/...`: clean. `gofmt -l`: empty. `go mod tidy -diff`:
+  exit 0 in both modules.
+- Log: `.agent/memories/batch-o/final-gate-after-review.log`.
+
+### Batch O
+
+- New: `getNeutralMandatoryContent_test.go` (six tests: a five-tier table, unknown, out of
+  range, nil rows, empty rows, shared storage).
+- New, for methods that had no dedicated file: `createPlayerSpawnCastle_test.go` (1),
+  `createAbandonedOutposts_test.go` (4), `isTournamentMode_test.go` (6 cases),
+  `isCityHoldMode_test.go` (4 cases), `isSingleHeroMode_test.go` (2),
+  `getHeroSettings_test.go` (2), `getGameEndConditions_test.go` (2).
+- Moved without behaviour change: the 39 files of the zones test mirror.
+- No existing test was weakened or deleted; the two `createContents*` provider test files are
+  identical to HEAD.
+
+### Earlier full run: `master` `d188aa9`, 2026-12-21 (all green)
 
 - `go build ./...`, `go vet ./...`: exit 0.
 - `go test ./test/unit/... -count=1` with coverage: exit 0, **73.1572% (6312 / 8628)**.
@@ -1331,7 +1372,17 @@ in-game behaviour.
 
 ## 6. Git status snapshot
 
-**Current (2026-12-21, end of session):** branch **`master`**, HEAD **`d188aa9`** ("Panel state
+**Current (2026-12-21, end of the Batch O session):** branch **`AD/service_renaming_work`**
+(created by the owner, no upstream configured), HEAD **`c4f41cd`** ("docs"), then `d188aa9`
+("Panel state organization (#57)", = `master` = `origin/master`).
+`git status --short --untracked-files=all`: **187 entries**, all Batch O: 62 modified and 55
+deleted Go files, 63 untracked Go files (the 55 moved files at their new paths and 8 new
+tests), 6 modified Markdown documents (`AGENTS.md`, `README.md`, three backlog documents,
+this handoff) and the untracked plan. The moves are plain filesystem moves, so Git shows
+delete plus add until the owner stages; after `git add -A` they appear as renames.
+**Nothing staged.** The assistant performed no Git mutation.
+
+**Previous (2026-12-21, before Batch O, historical):** branch **`master`**, HEAD **`d188aa9`** ("Panel state
 organization (#57)"), then `2440fa8` (#54, Batches L and M), `570195e` (#51), `8cf9c80` (#50).
 `master` equals `origin/master`. `git status --short --untracked-files=all` was **empty**
 before this handoff refresh; the refresh leaves three tracked `.agent` documents modified
@@ -1411,6 +1462,22 @@ fixtures under `test/test_helpers/testdata/`.
 unstaging, commit, push, stash, branch switch or worktree change.**
 
 ## 7. Rejections / things the user declined
+
+- **Batch O (2026-12-21):**
+  - the sibling location `internal/services/zone_service_interfaces` (the literal wording of
+    the O16 note): the owner chose the nested package;
+  - renaming `utils`, keeping the redundant import alias, a gopls rename, manual edits file
+    by file, a value receiver, other method names, touching the driver's
+    `getNeutralContentRows`, two plans, a commit per phase, recording the missing test files
+    instead of writing them, rerunning the full baseline, GPT-6.1 Sol as reviewer: each was
+    offered and the owner chose otherwise (O1–O14);
+  - leaving or dropping the stale `#L69-L77` anchor in the review file: the owner chose to
+    correct it (A3);
+  - the formatter's three-line signature shape: applied, then replaced by hand with the
+    house shape (the assistant's call, recorded in the plan for the owner);
+  - a repository-wide `golangci-lint --fix`: allowed by O7 but not used; one explicit file
+    was formatted instead (plan review finding 8);
+  - nothing the tools did was rejected or errored.
 
 - **GameData cleanup and template entity update (2026-12-20/21):**
   - keeping `GeneratorData/encounter_templates`, the biome decoration files and the campaign
@@ -1604,10 +1671,10 @@ Retained owner decisions for later work:
 - §2.5/O12: structured entries following BonusEntry; bans carry SID, overrides SID/GuardValue, preserve semantics and Variant=-1. Legacy/UI text parsing stays at boundaries.
 - §2.6/O13: section current groups except TemplateIdentity, MapSettings and SchemaOptions remain flat. Coordinate migration with §2.5 and approved §2.4 outcome; retain supported legacy loading. Section keys need planning.
 - §2.7/O14: **delivered in Batch N**, merged in #57.
-- §2.8/O16: **Batch O (next).** Rename services/zones to zone_services and nested interfaces to zone_service_interfaces, updating imports/tests/links/generated wiring without behavior change.
+- §2.8/O16: **delivered in Batch O**, awaiting the owner's commit. Rename services/zones to zone_services and nested interfaces to zone_service_interfaces, updating imports/tests/links/generated wiring without behavior change.
 - §2.9/O18: **delivered in Batch N**, merged in #57.
 - Template entity update for the game's new template data: **delivered**, merged in #57. Exposing those fields in the generator and GUI stays on the owner's backlog (see [owner_findings.md](backlog/owner_findings.md), last entry).
-- §2.10/O19: **Batch O (next).** Public GeneratorConfig lookup preserving Highest→Hub, unknown→nil and read-only borrowed-row semantics.
+- §2.10/O19: **delivered in Batch O**, awaiting the owner's commit. Public GeneratorConfig lookup preserving Highest→Hub, unknown→nil and read-only borrowed-row semantics.
 - §4.1/O20: permitted production Vec2 audit, equivalent methods, justified tested additions, numerical and hot-path behavior preserved.
 - §2.2: zone-content DTO removal reopened; bonuses exception remains accepted. Replacement row/result API and full-exception versus single-seam scope still need approval.
 - O09 presets remain deferred and uninvestigated.
@@ -1615,6 +1682,30 @@ Retained owner decisions for later work:
 Other pending decisions: arena/manual invalidation and effective-mode aliases (§1.5), custom guards/preset identity (§1.11), previous non-tournament player count (§1.12), GUI/PNG curve agreement (§2.1), tooling version/EOL/release tags (§6.2/§6.3/§6.5). Review §10 retains in-game bonuses/bans, hero-hire and historical preview validation. Previous tidy differences were Windows checksum EOL-only, not dependency drift.
 
 ## 9. Next recommended actions
+
+**Batch O awaits the owner. In order:**
+1. **Owner:** review the working tree (the plan's Deployment Plan describes how to read the
+   moved files as renames), then stage and commit. The assistant never stages.
+2. **Owner:** push and open the PR; the Ubuntu CI jobs are the first native Linux build of the
+   renamed folders.
+3. **Next session, after the commit:** Batch P (review §4.1 / O20, the Vec2 audit). Follow
+   AGENTS.md §3.1 from the start: inventory, every open question, read-back, plan in
+   `.agent/plans/`, independent review, owner approval, baseline, then code. Rerun the
+   baseline on the new HEAD; coverage floor **6312 / 8628** unless the commit changes it.
+4. Afterwards: the owner's backlog (exposing the new template fields, the validation tab
+   research).
+
+**Owner follow-ups (not assigned):**
+- the five notes under "Recorded for the owner" in the Batch O plan;
+- old `.gen.json` saves still hold `receiverFilter: "starting_hero"`; decide whether loading
+  should rewrite it;
+- `extra_poor_buildings_construction` is used by an example template and defined nowhere in
+  the game data;
+- the finished plans in `.agent/plans/` (Batch M, Batch N and, once committed, Batch O) can
+  go, by the owner's document lifecycle;
+- the content dialog's regrouping on open; `NewLayoutPanel`'s unread `previewHandler`.
+
+### Earlier next actions (before Batch O, historical)
 
 **Batch O is next. In order:**
 1. **Owner:** create the Batch O branch from `master` (the assistant may not create or switch
@@ -1741,6 +1832,56 @@ commits, merges and releases. Native Linux and Steam Deck remain unmeasured.
 
 ## 10. Carry-forward prompt
 
+> Read [AGENTS.md](../AGENTS.md) first, then [this handoff](session-carry-forward.md). It is
+> self-contained.
+>
+> **Batches A–N are CLOSED** (on `master`, `d188aa9`, PR #57). Never revisit them.
+>
+> **Batch O is COMPLETE and awaits the owner's review.** It is uncommitted on
+> `AD/service_renaming_work` (HEAD `c4f41cd`): the zones services were renamed to
+> `internal/services/zone_services` with nested `zone_service_interfaces` (review §2.8), the
+> private `neutralRowsForQuality` became `GeneratorConfig.GetNeutralMandatoryContent` (§2.10),
+> and eight test files were added. Everything is in
+> [batch-o-naming-and-lookup.md](plans/batch-o-naming-and-lookup.md): decisions O1–O14 and
+> A1–A3, design, both review logs, phase summaries, Final Recap and Deployment Plan. Every
+> suite green, lint 0, `wire diff` clean, coverage **6312 / 8628 (73.1572%)**, exactly the
+> baseline. **Do not start new work before the owner has committed it**, and do not redo or
+> "improve" any of it.
+>
+> **After that:** Batch P (review §4.1 / O20, the Vec2 audit). Nothing is planned yet: follow
+> AGENTS.md §3.1 (inventory, ask every open question, summarize, plan in `.agent/plans/`,
+> independent review, owner approval, baseline) before any Go edit.
+>
+> **State:** 187 uncommitted entries, all Batch O (62 modified, 55 deleted and 63 untracked Go
+> files, 6 modified Markdown documents, the plan). Nothing staged. Moved files show as delete
+> plus add until the owner stages. Preserve the owner's state exactly; the assistant never
+> creates or switches branches.
+>
+> **Hard rules (AGENTS.md §2), one line each:** never modify `data/`, the template schema or
+> the registry without the owner's explicit approval; keep Windows and Linux working; test
+> every non-trivial change and check coverage before and after; plans are durable files under
+> `.agent/plans/`; never stage, unstage, commit, push, stash or switch branches; never
+> bulk-rewrite; never change or persist the machine-detected output directory.
+>
+> **Traps that bit recent sessions:** PowerShell 5.1 drops embedded double quotes passed to
+> native commands, so `git grep '"…"'` silently searches for something else (use the search
+> tool or `Select-String`); never round-trip a `.go` file through `Get-Content`/`Set-Content`;
+> **`wire gen` exited 0 on success in Batch O** (an earlier note said 1), so ignore its exit
+> code and trust `wire diff` plus the diff of `wire_gen.go`; `golangci-lint fmt` wraps long
+> signatures in a shape this codebase does not use, so format explicit files and fix the
+> shape by hand; unstaged moves are invisible to plain `git diff`, so use
+> `git status --short --untracked-files=all`, a content-hash manifest per checkpoint and
+> `git diff --no-index` against an export of HEAD; parallel tool calls do not see each
+> other's files; a model field added to `template_model.Zone` must be mirrored in
+> `editor_state.ZoneFieldOverrides` and changes the generator guard's `model` hash; no Python
+> on this machine (Node 22 is available); keep scratch files under the gitignored
+> `.agent/memories/`.
+>
+> The **Traps**, **Hard rules** and **Preserve** lists of the historical prompts below still
+> apply, as do §3 "Settled behavior" and the binding later-scope decisions in §8.
+>
+> **Historical (the Batch O start prompt follows; it no longer directs work).**
+>
 > Read [AGENTS.md](../AGENTS.md) first, then [this handoff](session-carry-forward.md). It is
 > self-contained.
 >

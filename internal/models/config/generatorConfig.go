@@ -1,6 +1,7 @@
 package config
 
 import (
+	"github.com/Tariomka/hommoe_custom_templates/internal/models/neutral_zone"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/registry"
 )
@@ -166,6 +167,26 @@ func (this *GeneratorConfig) GetTournamentRules() TournamentRules {
 	}
 
 	return TournamentRules{}
+}
+
+func (this *GeneratorConfig) GetNeutralMandatoryContent(
+	quality neutral_zone.Quality) []template_model.MandatoryContentItem {
+	switch quality {
+	case neutral_zone.QualityHighest:
+		return this.HubZoneMandatoryContent
+	case neutral_zone.QualityHigh:
+		return this.HighNeutralMandatoryContent
+	case neutral_zone.QualityMedium:
+		return this.MediumNeutralMandatoryContent
+	case neutral_zone.QualityLow:
+		return this.LowNeutralMandatoryContent
+	case neutral_zone.QualityLowest:
+		return this.LowestNeutralMandatoryContent
+	case neutral_zone.QualityUnknown:
+		fallthrough
+	default:
+		return nil
+	}
 }
 
 func (this *GeneratorConfig) EnsureNameExists() {

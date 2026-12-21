@@ -10,7 +10,14 @@
 
 **Finding count:** **32 actionable items: 8 High, 17 Medium, 7 Low.** This includes owner-requested architecture/product work scoped on 2026-09-08, not just proved defects. Informational observations and prior-item dispositions are not included in that count. Findings are source-verified unless a runtime reproduction is explicitly recorded. Performance claims are reasoned, not benchmark measurements. In-game behavior was not tested. **Current total (2026-10-12): 33 actionable items: 9 High, 17 Medium, 7 Low**, including the owner-added §1.16.
 
-**Current progress (2026-12-21):** **30 fixed, 3 remaining**: 0 High, 0 Medium,
+**Current progress (2026-12-21, after Batch O):** **32 fixed, 1 remaining**: 0 High,
+0 Medium, 1 Low (§4.1). Batch O (§2.8, §2.10) is implemented and independently reviewed
+(plan and implementation, GPT-6.3 Astra); it is uncommitted on `AD/service_renaming_work` and
+awaits the owner's review and commit. Coverage is unchanged at 6312 / 8628 statements
+(73.16%; comparable set 6084 / 8123, 74.90%), lint zero.
+Next: Batch P (§4.1).
+
+**Previous progress (2026-12-21, before Batch O):** **30 fixed, 3 remaining**: 0 High, 0 Medium,
 3 Low. Batch N (§2.7, §2.9) is owner-reviewed, committed (`7aa20ff`, `4dbc7d7`) and merged to
 `master` in #57 (`d188aa9`), together with the GameData cleanup and the template entity update
 for the game's new template data (neither is a review item).
@@ -181,7 +188,7 @@ session-only picker confirmation. Owner committed the fix in `a9eb35c`
 
 **Progress (2026-09-11).** Owner committed policy/finalization in `abf0d36`, pending
 editor policy and GUI styling through `a574a9e`, and PNG opacity in `0a55306`.
-[RoadPolicyService](../../internal/services/zones/roadPolicyService.go) stamps every
+[RoadPolicyService](../../internal/services/zone_services/roadPolicyService.go) stamps every
 non-explicit-Portal flag from current settings and removes whole disabled approach
 segments. Explicit Portal flags/valid approaches are preserved, including false/nil;
 internal castle/object roads remain independent of the checkbox. Custom valid and
@@ -302,7 +309,7 @@ unchanged by this scoped work. Owner committed the fix in `a9eb35c`
 ### 1.10 ✅ FIXED — Foothold changes leave roads targeting removed mandatory content
 
 **Progress (2026-09-11).** Owner commit `abf0d36` installs one
-[road reconciliation policy](../../internal/services/zones/roadPolicyService.go)
+[road reconciliation policy](../../internal/services/zone_services/roadPolicyService.go)
 after final mandatory content/arena placement in generation and Apply. It resolves
 named targets through each zone's final content groups, treating nil/empty final
 content as authoritative; removes only confirmed invalid references and restores
@@ -314,7 +321,7 @@ Nil EditorState preserves supplied content/roads without reconciliation. Scoped,
 count/toggle, alias, arena-only and final JSON matrices pass; policy/scope functions
 are 100% covered. Final independent review approved; owner engine acceptance is in §10.
 
-**Evidence.** [road preservation](../../internal/services/connection_editor/zoneEditorService.go#L102-L121) keeps every road that is neither a connection road nor a castle road. [RoadFactory](../../internal/services/zones/roadFactory.go#L69-L77) creates foothold roads targeting `name_remote_foothold_N`. [CreateContentsForZones](../../internal/services/template_generator/providers/mandatoryContentProvider.go#L79-L85) recalculates foothold content from the current enabled/count settings, independently of those preserved roads. [UpdateTemplate](../../internal/handlers/templateHandler.go#L81-L90) combines those two results.
+**Evidence.** [road preservation](../../internal/services/connection_editor/zoneEditorService.go#L102-L121) keeps every road that is neither a connection road nor a castle road. [RoadFactory](../../internal/services/zone_services/roadFactory.go#L78-L85) creates foothold roads targeting `name_remote_foothold_N`. [CreateContentsForZones](../../internal/services/template_generator/providers/mandatoryContentProvider.go#L79-L85) recalculates foothold content from the current enabled/count settings, independently of those preserved roads. [UpdateTemplate](../../internal/handlers/templateHandler.go#L81-L90) combines those two results.
 
 **Why wrong.** With manual edits present, disabling remote footholds or reducing their count removes content definitions but retains old road references. Export contains a reference to a mandatory object that no longer exists. Increasing counts can leave newly added footholds without matching roads.
 
@@ -565,9 +572,11 @@ K1–K16, F1–F6), owner commits `1ee746b` (Phase 1) and `27b2933` (Phases 2–
 
 **Verification.** Add mirrored unit tests for every new public driver accessor, covering all six targets, unrelated rows unchanged, empty/nil values, input/output mutation isolation, no-op versus changed updates, and invalid selectors if the API permits them. Use existing production update paths rather than test-only exports. Extend content-dialog GUI flows for open, edit, cancel, and Apply. Coordinate with §2.9 so the panel move reuses the driver API rather than recreating closure-based setters inside the new sections.
 
-### 2.8 🟡 Rename the zones service package and its nested interface package
+### 2.8 ✅ FIXED — Rename the zones service package and its nested interface package
 
-**Evidence / owner request O16.** [ZoneFactory](../../internal/services/zones/zoneFactory.go) lives under the zones service package, with [IZoneFactory](../../internal/services/zones/zone_interfaces/zoneFactoryInterface.go) in its interface subpackage.
+**Progress (2026-12-21).** Batch O Phase 1 (branch `AD/service_renaming_work`, awaiting the owner's commit; plan [batch-o-naming-and-lookup.md](../plans/batch-o-naming-and-lookup.md)): the package is `internal/services/zone_services` and its contracts nest at `internal/services/zone_services/zone_service_interfaces`; `utils` kept its name under the new path. 55 files moved (16 package files, 39 mirrored tests) and 61 were edited in place: 98 import paths, 23 redundant `zone_services` aliases dropped, 14 package clauses, 200 qualifiers, the seven regenerated lines of `wire_gen.go`, three mock doc comments, and one signature wrapped because the longer qualifier pushed it past 120 columns. A diff of the moved folders against a byte-exact export of the base commit holds nothing but those renames. No exported symbol, file name or behaviour changed; coverage stayed at exactly 6312 / 8628 statements, with the two renamed packages at their old 379 / 385 and 77 / 77.
+
+**Evidence / owner request O16.** [ZoneFactory](../../internal/services/zone_services/zoneFactory.go) lives under the zones service package, with [IZoneFactory](../../internal/services/zone_services/zone_service_interfaces/zoneFactoryInterface.go) in its interface subpackage.
 
 **Approved targets.** Rename the implementation package to internal/services/zone_services and its **nested** contract package to internal/services/zone_services/zone_service_interfaces. Update package declarations, imports, qualifiers, mirrored test directories, relevant documentation references, and Wire provider references together. Keep interfaces prefixed `I` in their separate `*Interface.go` files. This is a naming-only owner request: do not combine it with behavior changes, new abstractions, or unrelated renames.
 
@@ -585,7 +594,9 @@ K1–K16, F1–F6), owner commits `1ee746b` (Phase 1) and `27b2933` (Phases 2–
 
 **Verification.** Keep one primary struct per file and mirrored test layout. Move the existing tagged General/Layout panel test-export methods with their owning structs: Go cannot define methods on aliases of non-local types. Preserve per-file tags and run both gated integration and GUI suites that consume those exports. Run build and architecture checks after package moves, existing window/tab save/load and content-dialog GUI suites, and snapshot comparisons without blindly updating goldens. Exercise each section's state round trip and event routing through integration tests; any extracted non-Gio logic requires its own unit coverage. Compare TabCycling performance before/after because Gio widget identity and retained state are load-bearing; do not introduce an automated global allocation threshold.
 
-### 2.10 🟡 Move neutral content-row selection to GeneratorConfig
+### 2.10 ✅ FIXED — Move neutral content-row selection to GeneratorConfig
+
+**Progress (2026-12-21).** Batch O Phase 2 (same branch and plan as §2.8): the lookup is `(*GeneratorConfig).GetNeutralMandatoryContent(quality)` in [generatorConfig.go](../../internal/models/config/generatorConfig.go), with the same switch, case for case (Highest answers with the Hub rows, an unknown or out-of-range quality with nil), and a doc comment that states the borrowed-slice contract. The private `neutralRowsForQuality` is gone; both provider callers keep their inputs and still clone the result. A dedicated mirrored test covers each tier, unknown, out of range, nil, empty and shared storage. Evidence that nothing else moved: a content check with distinct populated rows for every tier produced byte-identical mandatory content before and after; escape analysis shows no new heap line (39 before, 39 after); `BenchmarkTemplateGenerator_Generate` allocations per operation are unchanged in all five cases. Eight covered statements moved from `providers` (247 / 249 to 239 / 241) to `config` (24 / 24 to 32 / 32). The driver's `getNeutralContentRows` was left alone by owner decision. Phase 3 of the same batch added the seven dedicated test files that `castleFactory.go` and `generatorConfig.go` lacked.
 
 **Evidence / owner request O19.** The package-level [neutralRowsForQuality](../../internal/services/template_generator/providers/mandatoryContentProvider.go) maps Lowest/Low/Medium/High to the corresponding configured neutral rows, Highest to Hub rows, and unknown quality to nil. [GeneratorConfig](../../internal/models/config/generatorConfig.go) already owns these configuration values.
 
@@ -802,7 +813,7 @@ The configured run includes existing exclusions (protected registry duplication,
 | L: compact-state investigation | §2.4 | Investigation delivered 2026-10-12 ([report](../investigations/batch-l-compact-state.md)); the owner's decision gate is open. Found §1.16. |
 | M: coordinated persistence format | §2.5, §2.6; approved outcome of §2.4 only | Complete: owner-reviewed and committed (`58948f9`, `a185dbe`, `f24b1fa`); plan [batch-m-persistence-format.md](../plans/batch-m-persistence-format.md). Schema 3 with sections and typed lists, C3 manual edits, generator version guard, default-row omission, cloning fix, linter v2.14.0. Independent plan and implementation reviews (GPT-6.1 Sol). Coverage 74.4% (floor 73.1%), lint zero; native Linux unavailable. |
 | N: panel/state organization | §2.7, §2.9 | Complete: owner commits `7aa20ff` and `4dbc7d7`, merged to `master` in #57 (`d188aa9`) on 2026-12-21; plan [batch-n-panel-state-organization.md](../plans/batch-n-panel-state-organization.md). Driver accessors keyed by `neutral_zone.Quality` plus a Player pair; three panel subpackages with private sections behind aliases; no golden moved. Independent plan reviews (two rounds) and implementation review (GPT-6.3 Astra). Total coverage 73.0% (one-time drop by owner decision, panels now counted), comparable set 74.7%; lint zero; native Linux unavailable. |
-| O: focused naming and lookup | §2.8, §2.10 | Next. Separate behavior-preserving changes; schedule rename outside overlapping service work, regenerate Wire, test the config lookup directly. Baseline on `master` `d188aa9`: coverage 73.16% (6312 / 8628), lint zero. |
+| O: focused naming and lookup | §2.8, §2.10 | Implemented 2026-12-21 on `AD/service_renaming_work`, awaiting the owner's commit; plan [batch-o-naming-and-lookup.md](../plans/batch-o-naming-and-lookup.md). Package renamed to `zone_services` with nested `zone_service_interfaces` (55 files moved, 61 edited, Wire regenerated); the lookup is `GeneratorConfig.GetNeutralMandatoryContent`; seven dedicated test files added for methods that had none. Independent plan and implementation reviews (GPT-6.3 Astra). Coverage unchanged at 73.16% (6312 / 8628), comparable set 74.90%; lint zero; no allocation growth; native Linux unavailable. |
 | P: vector arithmetic audit | §4.1 | Coordinate with F; equivalent permitted production edits only, dedicated numerical tests and hot-path checks. |
 | Q: snapshot-wins fix | §1.16 | Folded into M (M-D4): fixed by the C3 representation, with driver-level regressions per stale setting. |
 
@@ -962,7 +973,7 @@ All 36 app files below are Gio/rendering/view composition and should be consider
 | [geometryHelpers.go](../../internal/services/template_generator/providers/topology/geometryHelpers.go) | 94.4 |
 | [balancedClusterService.go](../../internal/services/template_generator/providers/topology/tournament_variant/balancedClusterService.go) | 99.5 |
 | [webTopology.go](../../internal/services/template_generator/providers/topology/webTopology.go) | 98.8 |
-| [zoneLabelProvider.go](../../internal/services/zones/zoneLabelProvider.go) | 90.4 |
+| [zoneLabelProvider.go](../../internal/services/zone_services/zoneLabelProvider.go) | 90.4 |
 
 Protected entity/registry rows above are informational only. Generated Wire code must be regenerated, never hand-edited. Dead plural converters are already dispositioned. Host/embedded-asset/disk-fault gaps retain the explicit observation limitations. Lower GUI percentages do not supersede the integration-only policy.
 

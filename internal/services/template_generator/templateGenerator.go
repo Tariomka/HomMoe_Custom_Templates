@@ -10,13 +10,13 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/generation_tuning"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/provider_interfaces"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 type TemplateGenerator struct {
 	configuration     *config.GeneratorConfig
-	zoneLabelProvider zone_interfaces.IZoneLabelProvider
-	roadPolicy        zone_interfaces.IRoadPolicyService
+	zoneLabelProvider zone_service_interfaces.IZoneLabelProvider
+	roadPolicy        zone_service_interfaces.IRoadPolicyService
 	tuningFactory     generation_tuning.IGenerationTuningFactory
 
 	contentLimitProvider provider_interfaces.IContentLimitProvider
@@ -29,8 +29,8 @@ type TemplateGenerator struct {
 
 func NewTemplateGenerator(
 	configuration *config.GeneratorConfig,
-	zoneLabelProvider zone_interfaces.IZoneLabelProvider,
-	roadPolicy zone_interfaces.IRoadPolicyService,
+	zoneLabelProvider zone_service_interfaces.IZoneLabelProvider,
+	roadPolicy zone_service_interfaces.IRoadPolicyService,
 	tuningFactory generation_tuning.IGenerationTuningFactory,
 	contentLimitProvider provider_interfaces.IContentLimitProvider,
 	contentProvider provider_interfaces.IMandatoryContentProvider,

@@ -11,12 +11,12 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/connection_editor/connection_editor_interfaces"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/generation_tuning"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 type zoneEditorHandler struct {
 	mapper           mappers.IGeneratorConfigMapper
-	tierService      zone_interfaces.IZoneTierService
+	tierService      zone_service_interfaces.IZoneTierService
 	connectionEditor connection_editor_interfaces.IConnectionEditorService
 	zoneEditor       connection_editor_interfaces.IZoneEditorService
 	geometry         connection_editor_interfaces.IZoneEditorGeometryService
@@ -25,7 +25,7 @@ type zoneEditorHandler struct {
 
 func NewZoneEditorHandler(
 	mapper mappers.IGeneratorConfigMapper,
-	tierService zone_interfaces.IZoneTierService,
+	tierService zone_service_interfaces.IZoneTierService,
 	connectionEditor connection_editor_interfaces.IConnectionEditorService,
 	zoneEditor connection_editor_interfaces.IZoneEditorService,
 	geometry connection_editor_interfaces.IZoneEditorGeometryService,

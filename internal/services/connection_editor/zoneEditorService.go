@@ -15,21 +15,21 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/registry"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/connection_editor/connection_editor_interfaces"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 type ZoneEditorService struct {
-	castleFactory zone_interfaces.ICastleFactory
-	zoneFactory   zone_interfaces.IZoneFactory
-	roadPolicy    zone_interfaces.IRoadPolicyService
-	tierService   zone_interfaces.IZoneTierService
+	castleFactory zone_service_interfaces.ICastleFactory
+	zoneFactory   zone_service_interfaces.IZoneFactory
+	roadPolicy    zone_service_interfaces.IRoadPolicyService
+	tierService   zone_service_interfaces.IZoneTierService
 }
 
 func NewZoneEditorService(
-	castleFactory zone_interfaces.ICastleFactory,
-	roadPolicy zone_interfaces.IRoadPolicyService,
-	zoneFactory zone_interfaces.IZoneFactory,
-	tierService zone_interfaces.IZoneTierService) connection_editor_interfaces.IZoneEditorService {
+	castleFactory zone_service_interfaces.ICastleFactory,
+	roadPolicy zone_service_interfaces.IRoadPolicyService,
+	zoneFactory zone_service_interfaces.IZoneFactory,
+	tierService zone_service_interfaces.IZoneTierService) connection_editor_interfaces.IZoneEditorService {
 	return &ZoneEditorService{
 		zoneFactory:   zoneFactory,
 		castleFactory: castleFactory,

@@ -216,7 +216,7 @@ Still unit-untestable (dialog-callback or Gio territory):
 
 ## Unreachable defensive branches (unit-test coverage gaps by design)
 
-- internal/services/zones/zoneLabelProvider.go - `createTopologyAdjacency`'s Circles
+- internal/services/zone_services/zoneLabelProvider.go - `createTopologyAdjacency`'s Circles
   branch: its only caller, `GetHoldCityLabel`, gates on `IsHubCityToHold`, which since
   Batch K (topology retirement) is true only for Geometric Hub, so only the default
   branch runs. The owner kept the branch (decision K11) for future hub-capable

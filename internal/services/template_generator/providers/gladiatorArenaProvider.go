@@ -8,7 +8,7 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/registry"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/builders/variant_content"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/provider_interfaces"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 // GladiatorArenaProvider stamps the Gladiator Arena onto a generated variant.
@@ -26,11 +26,11 @@ import (
 //     layouts), the arena falls back to a main object in the richest neutral
 //     zone so it is never silently dropped.
 type GladiatorArenaProvider struct {
-	tierService zone_interfaces.IZoneTierService
+	tierService zone_service_interfaces.IZoneTierService
 }
 
 func NewGladiatorArenaProvider(
-	tierService zone_interfaces.IZoneTierService) provider_interfaces.IGladiatorArenaProvider {
+	tierService zone_service_interfaces.IZoneTierService) provider_interfaces.IGladiatorArenaProvider {
 	return &GladiatorArenaProvider{tierService: tierService}
 }
 

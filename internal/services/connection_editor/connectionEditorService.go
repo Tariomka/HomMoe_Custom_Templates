@@ -11,15 +11,15 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/builders/variant_content"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/connection_editor/connection_editor_interfaces"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 type ConnectionEditorService struct {
-	tierService zone_interfaces.IZoneTierService
+	tierService zone_service_interfaces.IZoneTierService
 }
 
 func NewConnectionEditorService(
-	tierService zone_interfaces.IZoneTierService) connection_editor_interfaces.IConnectionEditorService {
+	tierService zone_service_interfaces.IZoneTierService) connection_editor_interfaces.IConnectionEditorService {
 	return &ConnectionEditorService{tierService: tierService}
 }
 

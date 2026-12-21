@@ -5,7 +5,7 @@ import (
 	"github.com/stretchr/testify/mock"
 )
 
-// RoadFactoryMock is a testify mock of zone_interfaces.IRoadFactory, used to
+// RoadFactoryMock is a testify mock of zone_service_interfaces.IRoadFactory, used to
 // hand a collaborator road candidates the real factory would never build.
 type RoadFactoryMock struct {
 	mock.Mock

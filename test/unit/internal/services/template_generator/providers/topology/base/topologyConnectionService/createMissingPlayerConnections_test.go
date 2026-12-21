@@ -5,14 +5,14 @@ import (
 
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/topology/base"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services"
 	"github.com/stretchr/testify/assert"
 )
 
 func TestWhenExistingConnectionHasValidPlayerEndpoints_NoFallbackIsCreated(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	zoneList := []template_model.Zone{{Name: "Spawn-A"}, {Name: "Spawn-B"}}
 	existingConnections := []template_model.Connection{{Name: "Custom-A-B", From: "Spawn-A", To: "Spawn-B"}}
 
@@ -27,7 +27,7 @@ func TestWhenExistingConnectionHasValidPlayerEndpoints_NoFallbackIsCreated(t *te
 func TestWhenExistingConnectionHasMissingEndpoint_FallbackIsCreated(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	zoneList := []template_model.Zone{{Name: "Spawn-A"}, {Name: "Spawn-B"}}
 	existingConnections := []template_model.Connection{{Name: "Ghost-A-X", From: "Spawn-A", To: "Unknown-X"}}
 
@@ -42,7 +42,7 @@ func TestWhenExistingConnectionHasMissingEndpoint_FallbackIsCreated(t *testing.T
 func TestWhenExistingConnectionIsSelfReferential_FallbackIsCreated(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	zoneList := []template_model.Zone{{Name: "Spawn-A"}, {Name: "Spawn-B"}}
 	existingConnections := []template_model.Connection{{Name: "Loop-A", From: "Spawn-A", To: "Spawn-A"}}
 
@@ -57,7 +57,7 @@ func TestWhenExistingConnectionIsSelfReferential_FallbackIsCreated(t *testing.T)
 func TestWhenOnePlayerZoneIsMissing_ExistingPlayerZoneDoesNotCreateFallback(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	zoneList := []template_model.Zone{{Name: "Spawn-B"}}
 
 	// Act
@@ -71,7 +71,7 @@ func TestWhenOnePlayerZoneIsMissing_ExistingPlayerZoneDoesNotCreateFallback(t *t
 func TestWhenFallbackRoadGenerationIsEnabled_FallbackRoadsAreMaterialized(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	zoneList := []template_model.Zone{{Name: "Spawn-A"}, {Name: "Spawn-B"}}
 
 	// Act
@@ -84,7 +84,7 @@ func TestWhenFallbackRoadGenerationIsEnabled_FallbackRoadsAreMaterialized(t *tes
 func TestWhenFallbackRoadGenerationIsDisabled_FallbackRoadsAreNotMaterialized(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	zoneList := []template_model.Zone{{Name: "Spawn-A"}, {Name: "Spawn-B"}}
 
 	// Act
@@ -97,7 +97,7 @@ func TestWhenFallbackRoadGenerationIsDisabled_FallbackRoadsAreNotMaterialized(t 
 func TestWhenFallbackNamesAreOccupied_UsesFirstFreeSuffix(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	zoneList := []template_model.Zone{{Name: "Spawn-A"}, {Name: "Spawn-B"}}
 	existingConnections := []template_model.Connection{
 		{Name: "Fallback-A-B", From: "Unknown-X", To: "Unknown-Y"},
@@ -115,7 +115,7 @@ func TestWhenFallbackNamesAreOccupied_UsesFirstFreeSuffix(t *testing.T) {
 func TestWhenFallbackNamesAreOccupied_RepeatedRepairIsEmpty(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	zoneList := []template_model.Zone{{Name: "Spawn-A"}, {Name: "Spawn-B"}}
 	existingConnections := []template_model.Connection{
 		{Name: "Fallback-A-B", From: "Unknown-X", To: "Unknown-Y"},
@@ -153,7 +153,7 @@ func TestWhenFallbackNamesAreOccupied_RoadTargetsMatchRoadGeneration(t *testing.
 		t.Run(testCase.name, func(t *testing.T) {
 			t.Parallel()
 			// Arrange
-			connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+			connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 			zoneList := []template_model.Zone{{Name: "Spawn-A"}, {Name: "Spawn-B"}}
 			existingConnections := []template_model.Connection{
 				{Name: "Fallback-A-B", From: "Unknown-X", To: "Unknown-Y"},
@@ -174,7 +174,7 @@ func TestWhenFallbackNamesAreOccupied_RoadTargetsMatchRoadGeneration(t *testing.
 func TestWhenEachPlayerHasAValidIncidentNeutralEdge_NoFallbackIsCreated(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	zoneList := []template_model.Zone{
 		{Name: "Spawn-A"}, {Name: "Spawn-B"}, {Name: "Neutral-N1"}, {Name: "Neutral-N2"},
 	}

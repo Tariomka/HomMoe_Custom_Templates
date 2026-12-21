@@ -93,11 +93,6 @@ handler must construct the dto from the service result.
 
 ---
 
-`internal\services\zones` and `internal\services\zones\zone_interfaces` has to be renamed to
-`internal\services\zone_services` and `internal\services\zone_service_interfaces` respectfully.
-
----
-
 In rare instances there are preview artifacts. This is reproducible, likely because the artifacts
 are caused because of calculation/position inaccuracies or something along those lines. There is an
 [Editor state](../../output/research/Buggy$20Preview/Buggy%20preview.gen.json) for this scenario
@@ -126,10 +121,6 @@ this should be made as separate section private classes in sub packages, like `p
 to their own structs with their respective logic (widgets, button clicks, saves and loads, etc.),
 panel structs driving the inner states and having `panels/types.go` to expose the public panel structs
 as "top level structs" (to simulate the current accessing).
-
----
-
-`neutralRowsForQuality` should be moved to either `generatorConfig`, or to helpers to a public location.
 
 ---
 

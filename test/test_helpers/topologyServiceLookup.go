@@ -6,17 +6,16 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/topology"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/topology/base"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/topology/tournament_variant"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 // NewTopologyServiceLookup mirrors the lookup that internal/composition builds
 // for production, so tests exercise the same set of topology services.
 func NewTopologyServiceLookup(
-	zoneFactory zone_interfaces.IZoneFactory,
-	roadFactory zone_interfaces.IRoadFactory,
-	zoneLabelProvider zone_interfaces.IZoneLabelProvider,
-	connectionService base.ITopologyConnectionService,
-) provider_interfaces.ITopologyServiceLookup {
+	zoneFactory zone_service_interfaces.IZoneFactory,
+	roadFactory zone_service_interfaces.IRoadFactory,
+	zoneLabelProvider zone_service_interfaces.IZoneLabelProvider,
+	connectionService base.ITopologyConnectionService) provider_interfaces.ITopologyServiceLookup {
 	return providers.NewTopologyServiceLookup(
 		topology.NewTournamentTopologyService(
 			zoneFactory,

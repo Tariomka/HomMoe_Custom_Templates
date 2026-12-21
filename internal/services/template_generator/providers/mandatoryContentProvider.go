@@ -18,16 +18,16 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/builders/placement_rule"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/connection_editor/connection_editor_interfaces"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/provider_interfaces"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 type MandatoryContentProvider struct {
-	tierService zone_interfaces.IZoneTierService
+	tierService zone_service_interfaces.IZoneTierService
 	zoneEditor  connection_editor_interfaces.IZoneEditorService
 }
 
 func NewMandatoryContentProvider(
-	tierService zone_interfaces.IZoneTierService,
+	tierService zone_service_interfaces.IZoneTierService,
 	zoneEditor connection_editor_interfaces.IZoneEditorService) provider_interfaces.IMandatoryContentProvider {
 	return &MandatoryContentProvider{
 		tierService: tierService,
@@ -54,7 +54,7 @@ func (this *MandatoryContentProvider) CreateContents(
 		})
 	}
 	for _, zone := range neutralZones {
-		content := cloneContentItems(neutralRowsForQuality(configuration, zone.Quality))
+		content := cloneContentItems(configuration.GetNeutralMandatoryContent(zone.Quality))
 		if zone.CastleCount == 0 {
 			content = stripNearCastleRules(content)
 		}
@@ -99,7 +99,8 @@ func (this *MandatoryContentProvider) CreateContentsForZones(
 
 		case preview.ZoneTypeNeutral:
 			castleCount := this.zoneEditor.CountZoneCastles(zone)
-			content := cloneContentItems(neutralRowsForQuality(configuration, this.tierService.ResolveQuality(zone)))
+			content := cloneContentItems(
+				configuration.GetNeutralMandatoryContent(this.tierService.ResolveQuality(zone)))
 			if castleCount == 0 {
 				content = stripNearCastleRules(content)
 			}
@@ -233,27 +234,4 @@ func cloneContentItems(items []template_model.MandatoryContentItem) []template_m
 		out[i] = item
 	}
 	return out
-}
-
-// neutralRowsForQuality returns the configured mandatory-content rows matching a
-// neutral zone's quality tier.
-func neutralRowsForQuality(
-	configuration config.GeneratorConfig,
-	quality neutral_zone.Quality) []template_model.MandatoryContentItem {
-	switch quality {
-	case neutral_zone.QualityHighest:
-		return configuration.HubZoneMandatoryContent
-	case neutral_zone.QualityHigh:
-		return configuration.HighNeutralMandatoryContent
-	case neutral_zone.QualityMedium:
-		return configuration.MediumNeutralMandatoryContent
-	case neutral_zone.QualityLow:
-		return configuration.LowNeutralMandatoryContent
-	case neutral_zone.QualityLowest:
-		return configuration.LowestNeutralMandatoryContent
-	case neutral_zone.QualityUnknown:
-		fallthrough
-	default:
-		return nil
-	}
 }

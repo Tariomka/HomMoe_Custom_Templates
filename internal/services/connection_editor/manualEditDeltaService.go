@@ -13,7 +13,7 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/connection_editor/connection_editor_interfaces"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/generation_tuning"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 // missingZoneCastles is the castle count a zone the generator no longer
@@ -29,7 +29,7 @@ type ManualEditDeltaService struct {
 	zoneEditor       connection_editor_interfaces.IZoneEditorService
 	connectionEditor connection_editor_interfaces.IConnectionEditorService
 	manualReapply    connection_editor_interfaces.IManualReapplyService
-	tierService      zone_interfaces.IZoneTierService
+	tierService      zone_service_interfaces.IZoneTierService
 	tuningFactory    generation_tuning.IGenerationTuningFactory
 }
 
@@ -37,7 +37,7 @@ func NewManualEditDeltaService(
 	zoneEditor connection_editor_interfaces.IZoneEditorService,
 	connectionEditor connection_editor_interfaces.IConnectionEditorService,
 	manualReapply connection_editor_interfaces.IManualReapplyService,
-	tierService zone_interfaces.IZoneTierService,
+	tierService zone_service_interfaces.IZoneTierService,
 	tuningFactory generation_tuning.IGenerationTuningFactory) connection_editor_interfaces.IManualEditDeltaService {
 	return &ManualEditDeltaService{
 		zoneEditor:       zoneEditor,

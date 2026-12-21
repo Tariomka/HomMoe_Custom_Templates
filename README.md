@@ -92,7 +92,7 @@ Generated template preview:
 │       ├── preview_service/                 # Preview layout and PNG rendering
 │       ├── template_generator/              # Generator + topology/content/rule providers
 │       ├── zone_content/                    # Zone-content editor rules and row presentation
-│       └── zones/                           # Shared zone, castle and road construction
+│       └── zone_services/                   # Shared zone, castle and road construction
 ├── tools/                                   # Second module: wire, golangci-lint, gcov2lcov
 └── test/                                    # Unit, architecture, integration and performance suites
 ```
@@ -259,7 +259,7 @@ handlers.GUIHandler → templateHandler.GenerateTemplate
    │   validates state and maps it through mappers.GeneratorConfigMapper
    ▼
 template_generator.TemplateGenerator.Generate
-   ├── zones.ZoneLabelProvider             (player + neutral labels)
+   ├── zone_services.ZoneLabelProvider     (player + neutral labels)
    ├── providers.TopologyProvider          (variant: zones + connections)
    ├── providers.GladiatorArenaProvider    (arena object / connection)
    ├── providers.GameRulesProvider         (win/loss, heroes, tournament…)
