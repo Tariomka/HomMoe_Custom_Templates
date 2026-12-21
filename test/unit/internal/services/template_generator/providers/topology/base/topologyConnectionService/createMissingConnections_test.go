@@ -6,14 +6,14 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/models"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/topology/base"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services"
 	"github.com/stretchr/testify/assert"
 )
 
 func TestWhenExistingConnectionHasValidEndpoints_NoBridgeIsCreated(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	positions := models.Positions{{X: 0.1, Y: 0.1}, {X: 0.9, Y: 0.9}}
 	existingConnections := []template_model.Connection{
 		{Name: "Custom-A-B", From: "Spawn-A", To: "Spawn-B", ConnectionType: "Direct"},
@@ -30,7 +30,7 @@ func TestWhenExistingConnectionHasValidEndpoints_NoBridgeIsCreated(t *testing.T)
 func TestWhenExistingConnectionHasMissingEndpoint_BridgeIsCreated(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	positions := models.Positions{{X: 0.1, Y: 0.1}, {X: 0.9, Y: 0.9}}
 	existingConnections := []template_model.Connection{
 		{Name: "Ghost-A-X", From: "Spawn-A", To: "Unknown-X", ConnectionType: "Direct"},
@@ -47,7 +47,7 @@ func TestWhenExistingConnectionHasMissingEndpoint_BridgeIsCreated(t *testing.T) 
 func TestWhenExistingConnectionIsSelfReferential_BridgeIsCreated(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	positions := models.Positions{{X: 0.1, Y: 0.1}, {X: 0.9, Y: 0.9}}
 	existingConnections := []template_model.Connection{
 		{Name: "Loop-A", From: "Spawn-A", To: "Spawn-A", ConnectionType: "Direct"},
@@ -64,7 +64,7 @@ func TestWhenExistingConnectionIsSelfReferential_BridgeIsCreated(t *testing.T) {
 func TestWhenBridgeRoadGenerationIsEnabled_BridgeRoadsAreMaterialized(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	positions := models.Positions{{X: 0.1, Y: 0.1}, {X: 0.9, Y: 0.9}}
 	zoneList := []template_model.Zone{{Name: "Spawn-A"}, {Name: "Spawn-B"}}
 
@@ -79,7 +79,7 @@ func TestWhenBridgeRoadGenerationIsEnabled_BridgeRoadsAreMaterialized(t *testing
 func TestWhenBridgeRoadGenerationIsDisabled_BridgeRoadsAreNotMaterialized(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	positions := models.Positions{{X: 0.1, Y: 0.1}, {X: 0.9, Y: 0.9}}
 	zoneList := []template_model.Zone{{Name: "Spawn-A"}, {Name: "Spawn-B"}}
 
@@ -94,7 +94,7 @@ func TestWhenBridgeRoadGenerationIsDisabled_BridgeRoadsAreNotMaterialized(t *tes
 func TestWhenBridgeNamesAreOccupied_UsesFirstFreeSuffix(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	positions := models.Positions{{X: 0.1, Y: 0.1}, {X: 0.9, Y: 0.9}}
 	existingConnections := []template_model.Connection{
 		{Name: "Bridge-A-B", From: "Unknown-X", To: "Unknown-Y", ConnectionType: "Direct"},
@@ -113,7 +113,7 @@ func TestWhenBridgeNamesAreOccupied_UsesFirstFreeSuffix(t *testing.T) {
 func TestWhenBridgeNamesAreOccupied_RepeatedRepairIsEmpty(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	positions := models.Positions{{X: 0.1, Y: 0.1}, {X: 0.9, Y: 0.9}}
 	existingConnections := []template_model.Connection{
 		{Name: "Bridge-A-B", From: "Unknown-X", To: "Unknown-Y", ConnectionType: "Direct"},
@@ -154,7 +154,7 @@ func TestWhenBridgeNamesAreOccupied_RoadTargetsMatchRoadGeneration(t *testing.T)
 		t.Run(testCase.name, func(t *testing.T) {
 			t.Parallel()
 			// Arrange
-			connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+			connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 			positions := models.Positions{{X: 0.1, Y: 0.1}, {X: 0.9, Y: 0.9}}
 			zoneList := []template_model.Zone{{Name: "Spawn-A"}, {Name: "Spawn-B"}}
 			existingConnections := []template_model.Connection{
@@ -176,7 +176,7 @@ func TestWhenBridgeNamesAreOccupied_RoadTargetsMatchRoadGeneration(t *testing.T)
 func TestWhenThreeDisconnectedZonesAreRepaired_TwoBridgesAreCreated(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	labels := []string{"A", "B", "C"}
 	positions := models.Positions{{X: 0.1, Y: 0.1}, {X: 0.5, Y: 0.5}, {X: 0.9, Y: 0.9}}
 
@@ -191,7 +191,7 @@ func TestWhenThreeDisconnectedZonesAreRepaired_TwoBridgesAreCreated(t *testing.T
 func TestWhenAccumulatedBridgeEndpointsConnectAllZones_NoFurtherBridgesAreCreated(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 	labels := []string{"A", "B", "C"}
 	positions := models.Positions{{X: 0.1, Y: 0.1}, {X: 0.5, Y: 0.5}, {X: 0.9, Y: 0.9}}
 	firstRepair := connectionService.CreateMissingConnections(

@@ -25,7 +25,7 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/topology/base"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_content"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services"
 	"github.com/Tariomka/hommoe_custom_templates/internal/validators"
 )
 
@@ -33,14 +33,14 @@ import (
 
 func InitializeGuiHandler() handler_interfaces.IGuiHandler {
 	generatorConfig := config.NewGeneratorConfig()
-	iZoneLabelProvider := zones.NewZoneLabelProvider()
-	iRoadFactory := zones.NewRoadFactory()
-	iRoadPolicyService := zones.NewRoadPolicyService(iRoadFactory)
+	iZoneLabelProvider := zone_services.NewZoneLabelProvider()
+	iRoadFactory := zone_services.NewRoadFactory()
+	iRoadPolicyService := zone_services.NewRoadPolicyService(iRoadFactory)
 	iGenerationTuningFactory := generation_tuning.NewGenerationTuningFactory()
 	iContentLimitProvider := providers.NewContentLimitProvider()
-	iZoneTierService := zones.NewZoneTierService()
-	iCastleFactory := zones.NewCastleFactory()
-	iZoneFactory := zones.NewZoneFactory(iCastleFactory, iRoadFactory)
+	iZoneTierService := zone_services.NewZoneTierService()
+	iCastleFactory := zone_services.NewCastleFactory()
+	iZoneFactory := zone_services.NewZoneFactory(iCastleFactory, iRoadFactory)
 	iZoneEditorService := connection_editor.NewZoneEditorService(iCastleFactory, iRoadPolicyService, iZoneFactory, iZoneTierService)
 	iMandatoryContentProvider := providers.NewMandatoryContentProvider(iZoneTierService, iZoneEditorService)
 	iGameRulesProvider := providers.NewGameRulesProvider()

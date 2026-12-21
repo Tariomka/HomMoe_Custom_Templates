@@ -2,8 +2,8 @@ package test_helpers
 
 import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/topology/base"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 // NewZoneFactories builds the collaborators that every topology service
@@ -12,13 +12,13 @@ import (
 //
 //	topology.NewGeometricHubTopologyService(test_helpers.NewZoneFactories())
 func NewZoneFactories() (
-	zone_interfaces.IZoneFactory,
-	zone_interfaces.IRoadFactory,
-	zone_interfaces.IZoneLabelProvider,
+	zone_service_interfaces.IZoneFactory,
+	zone_service_interfaces.IRoadFactory,
+	zone_service_interfaces.IZoneLabelProvider,
 	base.ITopologyConnectionService) {
-	roadFactory := zones.NewRoadFactory()
-	zoneLabelProvider := zones.NewZoneLabelProvider()
-	return zones.NewZoneFactory(zones.NewCastleFactory(), roadFactory),
+	roadFactory := zone_services.NewRoadFactory()
+	zoneLabelProvider := zone_services.NewZoneLabelProvider()
+	return zone_services.NewZoneFactory(zone_services.NewCastleFactory(), roadFactory),
 		roadFactory,
 		zoneLabelProvider,
 		base.NewTopologyConnectionService(zoneLabelProvider)

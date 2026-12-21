@@ -18,20 +18,20 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/registry"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/connection_editor/connection_editor_interfaces"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/generation_tuning"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 type ManualReapplyService struct {
 	zoneEditor    connection_editor_interfaces.IZoneEditorService
-	castleFactory zone_interfaces.ICastleFactory
-	tierService   zone_interfaces.IZoneTierService
+	castleFactory zone_service_interfaces.ICastleFactory
+	tierService   zone_service_interfaces.IZoneTierService
 	tuningFactory generation_tuning.IGenerationTuningFactory
 }
 
 func NewManualReapplyService(
 	zoneEditor connection_editor_interfaces.IZoneEditorService,
-	castleFactory zone_interfaces.ICastleFactory,
-	tierService zone_interfaces.IZoneTierService,
+	castleFactory zone_service_interfaces.ICastleFactory,
+	tierService zone_service_interfaces.IZoneTierService,
 	tuningFactory generation_tuning.IGenerationTuningFactory) connection_editor_interfaces.IManualReapplyService {
 	return &ManualReapplyService{
 		zoneEditor:    zoneEditor,

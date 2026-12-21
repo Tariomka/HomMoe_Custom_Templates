@@ -12,15 +12,15 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/preview"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/registry"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 type PreviewLayoutService struct {
 	layout      *preview.Layout
-	tierService zone_interfaces.IZoneTierService
+	tierService zone_service_interfaces.IZoneTierService
 }
 
-func NewPreviewLayoutService(tierService zone_interfaces.IZoneTierService) IPreviewLayoutService {
+func NewPreviewLayoutService(tierService zone_service_interfaces.IZoneTierService) IPreviewLayoutService {
 	return &PreviewLayoutService{tierService: tierService}
 }
 

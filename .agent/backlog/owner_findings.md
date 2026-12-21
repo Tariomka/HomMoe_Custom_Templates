@@ -2,13 +2,6 @@
 
 ---
 
-App portal connections are not being rendered in preview png - such an example can be found in
-[Colosseum v3.png](../../output/research/Topology%20when%20loaded/Colosseum%20v3.png).
-I haven't checked if this is applicable for all topologies or just Geometric Hub topology
-(it was only tested on Geometric Hub).
-
----
-
 Last time I tried, Bonuses and Bans did not apply in the generated template in the game.
 More testing is required.
 
@@ -39,62 +32,9 @@ this is the option that blocks players from recruiting additional heros.
 
 ---
 
-Need to remove old obsolete topologies (Ring, Hub, Chain and Shared Web) these topologies do not add
-any value and are not balanced.
-
----
-
 Need to add Zone Content presets to be able to be applied, preferably on top of existing contents,
 in the zone content editor dialogs for neutral zones. Maybe the same or a separate set of presets
 should be added for player zones as well.
-
----
-
-In Manual Zone Editor dialog, when a neutral zone quality is changed, it should recalculate and
-reapply connection guard strength value between the edited zone and all connected zones. The
-reapplication should be done on both value and preset - the value should be the same as the guard
-preset, and the guard preset should be of the same tier as it was before the change, for example:
-if changing from Silver to Gold, the preset should stay the same (Default (20000) -> Default (25000),
-Medium (24000) -> Medium (48000), etc.) and the value should be updated appropriately (20000 -> 25000,
-24000 -> 48000, etc.)
-
----
-
-Need to optimize the editor state object and the values saved in the .gen.json - for example,
-currently all of the connections and zones are saved if a single manual change occurs, even though
-only the manual edits should be tracked (if a single zone is removed/changed/added, that one change
-should be tracked, all other zones and connection should be applied from the topology).
-Also need to check what values are being stored that can be extrapolated from other properties -
-for example guardReactionDistribution, guardContentPool, unguardedContentPool, contentCountLimits
-and other values never change within a zone and zone type can easily be extrapolated, default
-content rows are always the same and only modifications could be tracked, etc.
-
----
-
-BannedItems, BannedMagics and ValueOverrides should be lists, not strings in the .gen.json, just
-like Bonuses.
-
----
-
-Eventually need to make the editor state in the .gen.json not a flat option mashup, but sectioned,
-possibly using the current separated structure of the editor state and the sectioned structure in
-the json.
-
----
-
-In [layoutPanelZones.go](../../app/gui/panels/layout_panel/zonesSection.go) instead of creating
-setters and getters, make Editor Stage have those setters and getters.
-
----
-
-[ZoneContentEditorService](../../internal/services/zone_content/zoneContentEditorService.go)
-creates `ContentRuleCompositionResultDto` instead of returning ZoneContentRow - need to fix this -
-handler must construct the dto from the service result.
-
----
-
-`internal\services\zones` and `internal\services\zones\zone_interfaces` has to be renamed to
-`internal\services\zone_services` and `internal\services\zone_service_interfaces` respectfully.
 
 ---
 
@@ -116,20 +56,6 @@ After adding Template model:
   exclusively use mapper (but in theory this should not even be needed).
 - [State](../../app/gui/drivers/state.go) - `templateRevision` should be completely moved to Template
   model.
-
----
-
-Panels are becoming oversized, holding a lot of state on their own. A somewhat separation was start
-in the past with the LayoutPanel and it's topology and zones vertical sections, but realisticly
-this should be made as separate section private classes in sub packages, like `panels/layout_panel`,
-`panels/general_panel` and `panels/bonuses_panel`, moving the panels there, moving the section state
-to their own structs with their respective logic (widgets, button clicks, saves and loads, etc.),
-panel structs driving the inner states and having `panels/types.go` to expose the public panel structs
-as "top level structs" (to simulate the current accessing).
-
----
-
-`neutralRowsForQuality` should be moved to either `generatorConfig`, or to helpers to a public location.
 
 ---
 

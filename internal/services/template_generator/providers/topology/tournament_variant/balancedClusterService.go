@@ -19,7 +19,7 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/topology/base"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/topology/position_layout"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/topology/tournament_variant/misc"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 type BalancedClusterService struct {
@@ -29,9 +29,9 @@ type BalancedClusterService struct {
 }
 
 func NewBalancedClusterService(
-	zoneFactory zone_interfaces.IZoneFactory,
-	roadFactory zone_interfaces.IRoadFactory,
-	zoneLabelProvider zone_interfaces.IZoneLabelProvider,
+	zoneFactory zone_service_interfaces.IZoneFactory,
+	roadFactory zone_service_interfaces.IRoadFactory,
+	zoneLabelProvider zone_service_interfaces.IZoneLabelProvider,
 	connectionService base.ITopologyConnectionService) *BalancedClusterService {
 	return &BalancedClusterService{
 		TopologyBase:          base.NewTopologyBase(zoneFactory, roadFactory, zoneLabelProvider, connectionService),

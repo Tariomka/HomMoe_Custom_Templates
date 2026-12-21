@@ -17,14 +17,15 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/registry"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/builders/placement_rule"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/builders/variant_content"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 type TopologyConnectionService struct {
-	zoneLabelProvider zone_interfaces.IZoneLabelProvider
+	zoneLabelProvider zone_service_interfaces.IZoneLabelProvider
 }
 
-func NewTopologyConnectionService(zoneLabelProvider zone_interfaces.IZoneLabelProvider) ITopologyConnectionService {
+func NewTopologyConnectionService(
+	zoneLabelProvider zone_service_interfaces.IZoneLabelProvider) ITopologyConnectionService {
 	return &TopologyConnectionService{zoneLabelProvider: zoneLabelProvider}
 }
 

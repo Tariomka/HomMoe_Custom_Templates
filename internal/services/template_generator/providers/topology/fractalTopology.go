@@ -8,7 +8,7 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/neutral_zone"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/topology/base"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 // FractalTopologyService grows one self-similar fractal per player. Every player
@@ -25,9 +25,9 @@ type FractalTopologyService struct {
 }
 
 func NewFractalTopologyService(
-	zoneFactory zone_interfaces.IZoneFactory,
-	roadFactory zone_interfaces.IRoadFactory,
-	zoneLabelProvider zone_interfaces.IZoneLabelProvider,
+	zoneFactory zone_service_interfaces.IZoneFactory,
+	roadFactory zone_service_interfaces.IRoadFactory,
+	zoneLabelProvider zone_service_interfaces.IZoneLabelProvider,
 	connectionService base.ITopologyConnectionService,
 ) *FractalTopologyService {
 	return &FractalTopologyService{

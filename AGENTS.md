@@ -300,9 +300,9 @@ Examples of each:
    contracts live in
    [internal/handlers/handler_interfaces/](internal/handlers/handler_interfaces/)
    (six files, eight interfaces). Same for
-   [internal/services/zones/](internal/services/zones/) — six implementation
+   [internal/services/zone_services/](internal/services/zone_services/) — six implementation
    files, contracts in
-   [internal/services/zones/zone_interfaces/](internal/services/zones/zone_interfaces/).
+   [internal/services/zone_services/zone_service_interfaces/](internal/services/zone_services/zone_service_interfaces/).
 3. [app/gui/interfaces/](app/gui/interfaces/) holds the shared `IDialog` /
    `IPanel` contracts: `drivers` and `panels` both implement them, and declaring
    them in either package would create a `drivers`↔`panels` and

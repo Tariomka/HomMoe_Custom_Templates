@@ -17,7 +17,7 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/preview_service"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/provider_interfaces"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones/zone_interfaces"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services/zone_service_interfaces"
 )
 
 type templateHandler struct {
@@ -26,7 +26,7 @@ type templateHandler struct {
 	contentProvider   provider_interfaces.IMandatoryContentProvider
 	connectionEditor  connection_editor_interfaces.IConnectionEditorService
 	zoneEditor        connection_editor_interfaces.IZoneEditorService
-	roadPolicy        zone_interfaces.IRoadPolicyService
+	roadPolicy        zone_service_interfaces.IRoadPolicyService
 	manualEditDelta   connection_editor_interfaces.IManualEditDeltaService
 	fileService       file_service.IFileService
 	previewGenerator  preview_service.IPreviewGeneratorService
@@ -39,7 +39,7 @@ func NewTemplateHandler(
 	contentProvider provider_interfaces.IMandatoryContentProvider,
 	connectionEditor connection_editor_interfaces.IConnectionEditorService,
 	zoneEditor connection_editor_interfaces.IZoneEditorService,
-	roadPolicy zone_interfaces.IRoadPolicyService,
+	roadPolicy zone_service_interfaces.IRoadPolicyService,
 	manualEditDelta connection_editor_interfaces.IManualEditDeltaService,
 	fileService file_service.IFileService,
 	previewGenerator preview_service.IPreviewGeneratorService,

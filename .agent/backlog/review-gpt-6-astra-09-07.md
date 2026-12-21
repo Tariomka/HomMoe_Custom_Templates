@@ -10,35 +10,14 @@
 
 **Finding count:** **32 actionable items: 8 High, 17 Medium, 7 Low.** This includes owner-requested architecture/product work scoped on 2026-09-08, not just proved defects. Informational observations and prior-item dispositions are not included in that count. Findings are source-verified unless a runtime reproduction is explicitly recorded. Performance claims are reasoned, not benchmark measurements. In-game behavior was not tested. **Current total (2026-10-12): 33 actionable items: 9 High, 17 Medium, 7 Low**, including the owner-added §1.16.
 
-**Current progress (2026-12-20):** **30 fixed, 3 remaining**: 0 High, 0 Medium,
-3 Low. Batch N (§2.7, §2.9) is implemented and independently reviewed; it awaits the
-owner's review and commit (the tests and harness of its first phases are in `7aa20ff`).
-Next: Batch O (§2.8, §2.10), then Batch P (§4.1).
-
-**Previous progress (2026-10-13):** **28 fixed, 5 remaining**: 0 High, 2 Medium,
-3 Low. Batch M (§1.16, §2.4, §2.5, §2.6; Batch Q folded in) is owner-reviewed and
-committed (`58948f9`, `a185dbe`, `f24b1fa`). Next: Batch N (§2.7, §2.9).
-
-**Previous progress (2026-10-12):** **24 fixed, 9 remaining**: 1 High, 5 Medium,
-3 Low. §1.16 (High) was added by the owner from the Batch L investigation; §2.4's
-investigation is delivered and its decision gate is open. Batch K (§2.3) closed with owner commits `1ee746b` and `27b2933` on 2026-10-04 (plan
-`d50f34d`); the owner reviewed it and accepted 73.2% coverage. Batches A/D, B, C, E, F, G, H, I,
-J and K are owner-committed and closed; Batch I
-(§7.1, §7.2) closed with owner commit `dd2b8bf` on 2026-10-04 (plan `599ff23`),
-independent plan/implementation reviews and docs-only Windows checks. Batch H
-(§6.2, §6.3, §6.5) closed with owner commit `a140e0a` on 2026-10-04, independent
-plan/implementation reviews, Windows verification, and the owner's report that the pushed
-changes and release `v0.3.9-alpha.3` work. Batch F closed with
-owner commit `b9c47a7` on 2026-09-28, independent review and Windows verification,
-coverage **74.6%** (owner-accepted, GUI-only decrease) and lint zero. Batch G closed with
-owner commit `35e0fab` on 2026-09-28, independent plan/implementation reviews and Windows
-verification, coverage **74.5%** (owner-accepted: covered statements unchanged, 15 GUI-only
-statements added) and lint zero. Batch J closed with owner commit `3c0ad87` on 2026-09-28,
-independent plan/implementation reviews and Windows verification, coverage **74.5%**
-(covered statements 6909 → 6915) and lint zero. Batch C's
-owner-reported Steam Deck acceptance is recorded separately in §10 and does not
-establish a native Linux application build or unrelated engine behavior.
-The original audit measurements above remain historical.
+**Current progress (2026-12-21):** **32 fixed, 1 remaining**: 0 High, 0 Medium, 1 Low (§4.1,
+Batch P). Batches A–N are merged to `master` (up to #57, `d188aa9`). Batch O (§2.8, §2.10) is
+owner-reviewed and committed (`36d5854` on `AD/service_renaming_work`). Unit coverage is
+6312 / 8628 statements (73.16%; 74.90% without the three panel packages that Batch N linked
+into the profile), lint zero. §9 holds one row per batch with its commits, reviews and
+coverage; the owner validation queue in §10 is still open. Batch C's owner-reported Steam Deck
+acceptance (§10) does not establish a native Linux application build or unrelated engine
+behavior. The original audit measurements above remain historical.
 
 **Fix-session protocol:** ask → plan → owner approves → implement and verify → owner commits → mark the stable item `✅ FIXED`. Owner-confirmed scope below is not permission to implement before the per-item plan is approved. Protected-directory changes remain owner-approved and owner-applied only. Each future change must follow the test layout, AAA, `t.Parallel()`, testify, coverage, build, and tag requirements in [AGENTS.md](../../AGENTS.md). Proposed new test paths below are deliberately not hyperlinks until the files exist.
 
@@ -175,7 +154,7 @@ session-only picker confirmation. Owner committed the fix in `a9eb35c`
 
 **Progress (2026-09-11).** Owner committed policy/finalization in `abf0d36`, pending
 editor policy and GUI styling through `a574a9e`, and PNG opacity in `0a55306`.
-[RoadPolicyService](../../internal/services/zones/roadPolicyService.go) stamps every
+[RoadPolicyService](../../internal/services/zone_services/roadPolicyService.go) stamps every
 non-explicit-Portal flag from current settings and removes whole disabled approach
 segments. Explicit Portal flags/valid approaches are preserved, including false/nil;
 internal castle/object roads remain independent of the checkbox. Custom valid and
@@ -296,7 +275,7 @@ unchanged by this scoped work. Owner committed the fix in `a9eb35c`
 ### 1.10 ✅ FIXED — Foothold changes leave roads targeting removed mandatory content
 
 **Progress (2026-09-11).** Owner commit `abf0d36` installs one
-[road reconciliation policy](../../internal/services/zones/roadPolicyService.go)
+[road reconciliation policy](../../internal/services/zone_services/roadPolicyService.go)
 after final mandatory content/arena placement in generation and Apply. It resolves
 named targets through each zone's final content groups, treating nil/empty final
 content as authoritative; removes only confirmed invalid references and restores
@@ -308,7 +287,7 @@ Nil EditorState preserves supplied content/roads without reconciliation. Scoped,
 count/toggle, alias, arena-only and final JSON matrices pass; policy/scope functions
 are 100% covered. Final independent review approved; owner engine acceptance is in §10.
 
-**Evidence.** [road preservation](../../internal/services/connection_editor/zoneEditorService.go#L102-L121) keeps every road that is neither a connection road nor a castle road. [RoadFactory](../../internal/services/zones/roadFactory.go#L69-L77) creates foothold roads targeting `name_remote_foothold_N`. [CreateContentsForZones](../../internal/services/template_generator/providers/mandatoryContentProvider.go#L79-L85) recalculates foothold content from the current enabled/count settings, independently of those preserved roads. [UpdateTemplate](../../internal/handlers/templateHandler.go#L81-L90) combines those two results.
+**Evidence.** [road preservation](../../internal/services/connection_editor/zoneEditorService.go#L102-L121) keeps every road that is neither a connection road nor a castle road. [RoadFactory](../../internal/services/zone_services/roadFactory.go#L78-L85) creates foothold roads targeting `name_remote_foothold_N`. [CreateContentsForZones](../../internal/services/template_generator/providers/mandatoryContentProvider.go#L79-L85) recalculates foothold content from the current enabled/count settings, independently of those preserved roads. [UpdateTemplate](../../internal/handlers/templateHandler.go#L81-L90) combines those two results.
 
 **Why wrong.** With manual edits present, disabling remote footholds or reducing their count removes content definitions but retains old road references. Export contains a reference to a mandatory object that no longer exists. Increasing counts can leave newly added footholds without matching roads.
 
@@ -415,9 +394,9 @@ an actual change, which also removes the per-frame overwrite of unlisted types.
 
 ### 1.16 ✅ FIXED — Manual snapshots silently override later zone-affecting settings
 
-**Progress (2026-10-13).** Batch M, plan [batch-m-persistence-format.md](../plans/batch-m-persistence-format.md) (owner decisions M-D1–M-D9, M1–M29), fixed by the C3 representation (Batch Q folded into M); owner commit `f24b1fa`. Manual edits now store only structure plus the fields that differ from a fresh generation, and every regeneration rebuilds them on the new one (`ManualEditDeltaService`), so untouched values follow every setting while an explicit override survives. Driver-level regressions in `test/integration/manualEditRegeneration_integration_test.go` cover map size, resource and structure density, player/neutral/hub zone size, neutral-stack and border-guard strength (incl. connection `guardValue`), abandoned outposts, advanced guard randomization, player castles and City Hold on Geometric Hub, each guarded by a check that the setting changes the generation, plus an override control and a no-op (rename) control. Hub-castle biomes are covered by the same derivation (derived hub zones follow the fresh generation) without a dedicated case.
+**Progress (2026-10-13).** Batch M (its plan was removed once the work landed; owner decisions M-D1–M-D9, M1–M29), fixed by the C3 representation (Batch Q folded into M); owner commit `f24b1fa`. Manual edits now store only structure plus the fields that differ from a fresh generation, and every regeneration rebuilds them on the new one (`ManualEditDeltaService`), so untouched values follow every setting while an explicit override survives. Driver-level regressions in `test/integration/manualEditRegeneration_integration_test.go` cover map size, resource and structure density, player/neutral/hub zone size, neutral-stack and border-guard strength (incl. connection `guardValue`), abandoned outposts, advanced guard randomization, player castles and City Hold on Geometric Hub, each guarded by a check that the setting changes the generation, plus an override control and a no-op (rename) control. Hub-castle biomes are covered by the same derivation (derived hub zones follow the fresh generation) without a dedicated case.
 
-**Origin.** Found by the Batch L investigation (2026-10-12) and added to this review by the owner, who classified it as an unintended bug. Evidence and the full per-setting table are in [the Batch L report §6](../investigations/batch-l-compact-state.md#6-the-snapshot-wins-bug-review-116).
+**Origin.** Found by the Batch L investigation (2026-10-12) and added to this review by the owner, who classified it as an unintended bug. Evidence and the full per-setting table were in §6 of the Batch L investigation report, which was removed after the fix landed (last present in commit `36d5854`, `.agent/investigations/batch-l-compact-state.md`).
 
 **Evidence.** [LayoutDefiningOptionsChanged](../../internal/models/editor_state_model/editorState.go) excludes zone-affecting settings, so after a manual edit [handleGenerateTemplate](../../app/gui/drivers/stateGeneration.go) regenerates and [reapplyManualEdits](../../app/gui/drivers/stateManualEdits.go) writes the whole stored snapshot back over the fresh variant. Only castle counts are reapplied ([ManualReapplyService](../../internal/services/connection_editor/manualReapplyService.go)); `UpdateTemplate` rebuilds template-level mandatory content and reconciles roads. Measured on the real driver with paired same-generation comparisons: `MapSize` (all six content values), resource and structure density (content values), player/neutral/hub zone size (`size`), neutral-stack strength (`guardMultiplier`, main-object guards), border-guard strength (main-object guards and connection `guardValue`), abandoned outposts (never added), City Hold (hub main objects, roads, biomes) and, in advanced mode, guard randomization stay at their pre-change values; hub castle changes leave the hub biomes stale.
 
@@ -490,8 +469,7 @@ catalogue and describe logic, which is business logic in a handler.
 
 ### 2.3 ✅ FIXED — Retire Ring, Hub, Chain, and Shared Web topologies and their tournament builders
 
-**Progress (2026-10-04).** Batch K, plan
-[batch-k-topology-retirement.md](../plans/batch-k-topology-retirement.md) (owner decisions
+**Progress (2026-10-04).** Batch K (its plan was removed once the work landed; owner decisions
 K1–K16, F1–F6), owner commits `1ee746b` (Phase 1) and `27b2933` (Phases 2–4), owner-reviewed:
 - **Gone:** the four constants and aliases; their descriptors, services, wiring and tests;
   the Ring/Hub/Chain tournament builders.
@@ -519,7 +497,7 @@ K1–K16, F1–F6), owner commits `1ee746b` (Phase 1) and `27b2933` (Phases 2–
 
 **Progress (2026-10-13).** The owner chose C3 at the Batch L decision gate (M-D1 to M-D9; report §15 is answered by them). Batch M implements it (owner commit `f24b1fa`): compact live model and v3 `manualEdits` (structure, `origin`/`castles`, `fieldOverrides`, `unset`), capture against a fresh generation at Apply, expansion at every regeneration, legacy snapshots converted at the first regeneration with a one-time notice, `generatorVersion` with a golden-hash determinism guard, default-row omission behind `contentDefaultsVersion`, and the per-frame cloning fix. Measured: the 6-player hub move fixture's manual section shrinks from 108,289 B to 8,133 B (7.5%); save + load 10.28 ms → 6.18 ms, 818 KB → 287 KB, 4,930 → 1,146 allocs; an idle frame with edits allocates as much as one without.
 
-**Progress (2026-10-12).** Batch L delivered the feasibility investigation: [the report](../investigations/batch-l-compact-state.md), with live and persisted measurements, determinism and identity evidence, four prototyped alternatives (all round-tripping export and preview on 40 fixtures), a lossless-omission table, §2.5/§2.6 coordination points and acceptance tests. It recommends structure plus derived-field overrides (option C3). It also found §1.16. **The decision gate is open**: no representation, seed, delta or migration work is authorized until the owner decides; the item stays open until then.
+**Progress (2026-10-12).** Batch L delivered the feasibility investigation: a report (removed after Batch M landed; last present in commit `36d5854`), with live and persisted measurements, determinism and identity evidence, four prototyped alternatives (all round-tripping export and preview on 40 fixtures), a lossless-omission table, §2.5/§2.6 coordination points and acceptance tests. It recommends structure plus derived-field overrides (option C3). It also found §1.16. **The decision gate is open**: no representation, seed, delta or migration work is authorized until the owner decides; the item stays open until then.
 
 **Evidence / owner request O11.** [ManualZoneSave](../../internal/models/editor_state_model/manualZoneSave.go) persists complete edited zones; [EditorState](../../internal/models/editor_state_model/editorState.go) retains manual zone/connection snapshots. A single manual edit can therefore persist substantially more than the changed data. Redundant candidates include generated pools, guard reaction distribution, content limits, inferable zone classification, and unchanged default content rows. These are candidates to verify, not fields approved for deletion.
 
@@ -551,7 +529,7 @@ K1–K16, F1–F6), owner commits `1ee746b` (Phase 1) and `27b2933` (Phases 2–
 
 ### 2.7 ✅ FIXED — Move zone-content accessors from LayoutPanel closures to the state driver
 
-**Progress (2026-12-20).** Batch N Phase 2 (awaiting owner review): `drivers.State` has `GetPlayerContentRows`, `SetPlayerContentRows`, `GetNeutralContentRows(quality)` and `SetNeutralContentRows(quality, rows)` in [stateZoneContent.go](../../app/gui/drivers/stateZoneContent.go). The selector is the existing `neutral_zone.Quality` with Highest addressing the Hub, plus the separate Player pair (owner decision). Getters return clones, setters clone their input and go through `UpdateState`; a quality that names no tier returns nil and changes nothing. The Layout panel keeps only the exclusive button switch and a private title table. Mirrored unit tests cover all six targets, unrelated lists, nil and empty input, isolation down to rule pointers, saved versus unsaved, and unknown qualities; 48 window flows cover open, add, remove, Manage Rules Cancel and Apply, close, Reset and the dialog title for every target. The dialog stays live-apply, as before.
+**Progress (2026-12-20).** Batch N Phase 2 (owner commit `4dbc7d7`, merged in #57): `drivers.State` has `GetPlayerContentRows`, `SetPlayerContentRows`, `GetNeutralContentRows(quality)` and `SetNeutralContentRows(quality, rows)` in [stateZoneContent.go](../../app/gui/drivers/stateZoneContent.go). The selector is the existing `neutral_zone.Quality` with Highest addressing the Hub, plus the separate Player pair (owner decision). Getters return clones, setters clone their input and go through `UpdateState`; a quality that names no tier returns nil and changes nothing. The Layout panel keeps only the exclusive button switch and a private title table. Mirrored unit tests cover all six targets, unrelated lists, nil and empty input, isolation down to rule pointers, saved versus unsaved, and unknown qualities; 48 window flows cover open, add, remove, Manage Rules Cancel and Apply, close, Reset and the dialog title for every target. The dialog stays live-apply, as before.
 
 **Evidence / owner request O14.** [layoutPanelZones.go](../../app/gui/panels/layout_panel/zonesSection.go) defined six inline getter/setter pairs for Player, Lowest, Low, Medium, High, and Hub rows, then passes them to `openZoneContentDialog`. Updates currently go through [drivers.State.UpdateState](../../app/gui/drivers/state.go), which owns validation/dirty tracking around the GUI state model.
 
@@ -559,9 +537,11 @@ K1–K16, F1–F6), owner commits `1ee746b` (Phase 1) and `27b2933` (Phases 2–
 
 **Verification.** Add mirrored unit tests for every new public driver accessor, covering all six targets, unrelated rows unchanged, empty/nil values, input/output mutation isolation, no-op versus changed updates, and invalid selectors if the API permits them. Use existing production update paths rather than test-only exports. Extend content-dialog GUI flows for open, edit, cancel, and Apply. Coordinate with §2.9 so the panel move reuses the driver API rather than recreating closure-based setters inside the new sections.
 
-### 2.8 🟡 Rename the zones service package and its nested interface package
+### 2.8 ✅ FIXED — Rename the zones service package and its nested interface package
 
-**Evidence / owner request O16.** [ZoneFactory](../../internal/services/zones/zoneFactory.go) lives under the zones service package, with [IZoneFactory](../../internal/services/zones/zone_interfaces/zoneFactoryInterface.go) in its interface subpackage.
+**Progress (2026-12-21).** Batch O Phase 1 (owner commit `36d5854` on `AD/service_renaming_work`): the package is `internal/services/zone_services` and its contracts nest at `internal/services/zone_services/zone_service_interfaces`; `utils` kept its name under the new path. 55 files moved (16 package files, 39 mirrored tests) and 61 were edited in place: 98 import paths, 23 redundant `zone_services` aliases dropped, 14 package clauses, 200 qualifiers, the seven regenerated lines of `wire_gen.go`, three mock doc comments, and one signature wrapped because the longer qualifier pushed it past 120 columns. A diff of the moved folders against a byte-exact export of the base commit holds nothing but those renames. No exported symbol, file name or behaviour changed; coverage stayed at exactly 6312 / 8628 statements, with the two renamed packages at their old 379 / 385 and 77 / 77.
+
+**Evidence / owner request O16.** [ZoneFactory](../../internal/services/zone_services/zoneFactory.go) lives under the zones service package, with [IZoneFactory](../../internal/services/zone_services/zone_service_interfaces/zoneFactoryInterface.go) in its interface subpackage.
 
 **Approved targets.** Rename the implementation package to internal/services/zone_services and its **nested** contract package to internal/services/zone_services/zone_service_interfaces. Update package declarations, imports, qualifiers, mirrored test directories, relevant documentation references, and Wire provider references together. Keep interfaces prefixed `I` in their separate `*Interface.go` files. This is a naming-only owner request: do not combine it with behavior changes, new abstractions, or unrelated renames.
 
@@ -569,7 +549,7 @@ K1–K16, F1–F6), owner commits `1ee746b` (Phase 1) and `27b2933` (Phases 2–
 
 ### 2.9 ✅ FIXED — Split General, Layout, and Bonuses panels into private cohesive sections
 
-**Progress (2026-12-20).** Batch N Phases 3–5 (awaiting owner review): the panels live in `app/gui/panels/general_panel`, `layout_panel` and `bonuses_panel`, each composed of private section structs, one per file (General: template, hero restrictions, rules, victory conditions; Layout: topology, connectivity, zone sizes, difficulty, manual zone edit, zones, one neutral tier struct used four times, hub tier; Bonuses: start bonuses, value overrides, one ban list struct used for items and spells with injected labels and picker). A panel still does one `GetStateData` and one `UpdateState` per call and hands the snapshot to its sections. [types.go](../../app/gui/panels/types.go) keeps `panels.GeneralPanel`, `panels.LayoutPanel`, `panels.BonusesPanel` and their constructors; the window and the existing integration test needed no edit. Preview is unchanged. No golden moved; two were added for the content and Manage Rules dialogs. Each panel has mirrored headless unit round trips, which links the panel packages into the unit coverage profile for the first time: the total percentage dropped once, by owner decision, from 74.4% to 73.0% while the comparable set rose to 74.7%. `BenchmarkEditorWindow_TabCycling`: no time change, +26 allocations per operation (+0.5%), traced to the compiler inlining small section methods that return closures; the owner accepted it.
+**Progress (2026-12-20).** Batch N Phases 3–5 (owner commit `4dbc7d7`, merged in #57): the panels live in `app/gui/panels/general_panel`, `layout_panel` and `bonuses_panel`, each composed of private section structs, one per file (General: template, hero restrictions, rules, victory conditions; Layout: topology, connectivity, zone sizes, difficulty, manual zone edit, zones, one neutral tier struct used four times, hub tier; Bonuses: start bonuses, value overrides, one ban list struct used for items and spells with injected labels and picker). A panel still does one `GetStateData` and one `UpdateState` per call and hands the snapshot to its sections. [types.go](../../app/gui/panels/types.go) keeps `panels.GeneralPanel`, `panels.LayoutPanel`, `panels.BonusesPanel` and their constructors; the window and the existing integration test needed no edit. Preview is unchanged. No golden moved; two were added for the content and Manage Rules dialogs. Each panel has mirrored headless unit round trips, which links the panel packages into the unit coverage profile for the first time: the total percentage dropped once, by owner decision, from 74.4% to 73.0% while the comparable set rose to 74.7%. `BenchmarkEditorWindow_TabCycling`: no time change, +26 allocations per operation (+0.5%), traced to the compiler inlining small section methods that return closures; the owner accepted it.
 
 **Evidence / owner request O18.** [GeneralPanel](../../app/gui/panels/general_panel/generalPanel.go), [LayoutPanel](../../app/gui/panels/layout_panel/layoutPanel.go), and [BonusesPanel](../../app/gui/panels/bonuses_panel/bonusesPanel.go) each own many controls and their load/save/click handling. [Window](../../app/gui/editor/window.go) constructs the panels and coordinates per-frame saving and load refresh. The Layout method-file split does not give its sections their own state ownership.
 
@@ -579,7 +559,9 @@ K1–K16, F1–F6), owner commits `1ee746b` (Phase 1) and `27b2933` (Phases 2–
 
 **Verification.** Keep one primary struct per file and mirrored test layout. Move the existing tagged General/Layout panel test-export methods with their owning structs: Go cannot define methods on aliases of non-local types. Preserve per-file tags and run both gated integration and GUI suites that consume those exports. Run build and architecture checks after package moves, existing window/tab save/load and content-dialog GUI suites, and snapshot comparisons without blindly updating goldens. Exercise each section's state round trip and event routing through integration tests; any extracted non-Gio logic requires its own unit coverage. Compare TabCycling performance before/after because Gio widget identity and retained state are load-bearing; do not introduce an automated global allocation threshold.
 
-### 2.10 🟡 Move neutral content-row selection to GeneratorConfig
+### 2.10 ✅ FIXED — Move neutral content-row selection to GeneratorConfig
+
+**Progress (2026-12-21).** Batch O Phase 2 (same commit as §2.8): the lookup is `(*GeneratorConfig).GetNeutralMandatoryContent(quality)` in [generatorConfig.go](../../internal/models/config/generatorConfig.go), with the same switch, case for case (Highest answers with the Hub rows, an unknown or out-of-range quality with nil), and a doc comment that states the borrowed-slice contract. The private `neutralRowsForQuality` is gone; both provider callers keep their inputs and still clone the result. A dedicated mirrored test covers each tier, unknown, out of range, nil, empty and shared storage. Evidence that nothing else moved: a content check with distinct populated rows for every tier produced byte-identical mandatory content before and after; escape analysis shows no new heap line (39 before, 39 after); `BenchmarkTemplateGenerator_Generate` allocations per operation are unchanged in all five cases. Eight covered statements moved from `providers` (247 / 249 to 239 / 241) to `config` (24 / 24 to 32 / 32). The driver's `getNeutralContentRows` was left alone by owner decision. Phase 3 of the same batch added the seven dedicated test files that `castleFactory.go` and `generatorConfig.go` lacked.
 
 **Evidence / owner request O19.** The package-level [neutralRowsForQuality](../../internal/services/template_generator/providers/mandatoryContentProvider.go) maps Lowest/Low/Medium/High to the corresponding configured neutral rows, Highest to Hub rows, and unknown quality to nil. [GeneratorConfig](../../internal/models/config/generatorConfig.go) already owns these configuration values.
 
@@ -793,10 +775,10 @@ The configured run includes existing exclusions (protected registry duplication,
 | I: docs | §7.1, §7.2 | Complete: owner commit `dd2b8bf` (plan `599ff23`); every audited README/QUICKSTART inaccuracy, test observations, AGENTS.md interface example. Independent plan/implementation reviews (GPT-6.1 Sol); docs-only checks (links, snippet compile, vet on comment-touched packages); no coverage run (owner decision). |
 | J: reopened service boundary | §2.2 | Complete: owner commit `3c0ad87`, whole zone-content exception removed (bonuses kept), Windows verification and independent plan/implementation reviews; finding marked fixed 2026-09-28. Coverage 74.5% (covered statements 6909 → 6915); native Linux unavailable. |
 | K: topology retirement | §2.3 | Complete: owner commits `1ee746b` and `27b2933` (plan `d50f34d`), owner-reviewed 2026-10-04. Retired IDs rejected at load, balanced tournaments, panic-free lookup contract; independent plan/implementation reviews (GPT-6.1 Sol). Owner accepted 73.2% coverage (74.5% before; the drop is deleted fully-covered code only); native Linux unavailable. |
-| L: compact-state investigation | §2.4 | Investigation delivered 2026-10-12 ([report](../investigations/batch-l-compact-state.md)); the owner's decision gate is open. Found §1.16. |
-| M: coordinated persistence format | §2.5, §2.6; approved outcome of §2.4 only | Complete: owner-reviewed and committed (`58948f9`, `a185dbe`, `f24b1fa`); plan [batch-m-persistence-format.md](../plans/batch-m-persistence-format.md). Schema 3 with sections and typed lists, C3 manual edits, generator version guard, default-row omission, cloning fix, linter v2.14.0. Independent plan and implementation reviews (GPT-6.1 Sol). Coverage 74.4% (floor 73.1%), lint zero; native Linux unavailable. |
-| N: panel/state organization | §2.7, §2.9 | Implemented 2026-12-20, awaiting owner review and commit (first phases in `7aa20ff`); plan [batch-n-panel-state-organization.md](../plans/batch-n-panel-state-organization.md). Driver accessors keyed by `neutral_zone.Quality` plus a Player pair; three panel subpackages with private sections behind aliases; no golden moved. Independent plan reviews (two rounds) and implementation review (GPT-6.3 Astra). Total coverage 73.0% (one-time drop by owner decision, panels now counted), comparable set 74.7%; lint zero; native Linux unavailable. |
-| O: focused naming and lookup | §2.8, §2.10 | Separate behavior-preserving changes; schedule rename outside overlapping service work, regenerate Wire, test the config lookup directly. |
+| L: compact-state investigation | §2.4 | Investigation delivered 2026-10-12 (the report was removed after Batch M landed); the owner chose option C3, implemented in Batch M. Found §1.16. |
+| M: coordinated persistence format | §2.5, §2.6; approved outcome of §2.4 only | Complete: owner-reviewed and committed (`58948f9`, `a185dbe`, `f24b1fa`). Schema 3 with sections and typed lists, C3 manual edits, generator version guard, default-row omission, cloning fix, linter v2.14.0. Independent plan and implementation reviews (GPT-6.1 Sol). Coverage 74.4% (floor 73.1%), lint zero; native Linux unavailable. |
+| N: panel/state organization | §2.7, §2.9 | Complete: owner commits `7aa20ff` and `4dbc7d7`, merged to `master` in #57 (`d188aa9`) on 2026-12-21. Driver accessors keyed by `neutral_zone.Quality` plus a Player pair; three panel subpackages with private sections behind aliases; no golden moved. Independent plan reviews (two rounds) and implementation review (GPT-6.3 Astra). Total coverage 73.0% (one-time drop by owner decision, panels now counted), comparable set 74.7%; lint zero; native Linux unavailable. |
+| O: focused naming and lookup | §2.8, §2.10 | Complete: owner-reviewed and committed (`36d5854` on `AD/service_renaming_work`) on 2026-12-21. Package renamed to `zone_services` with nested `zone_service_interfaces` (55 files moved, 61 edited, Wire regenerated); the lookup is `GeneratorConfig.GetNeutralMandatoryContent`; seven dedicated test files added for methods that had none. Independent plan and implementation reviews (GPT-6.3 Astra). Coverage unchanged at 73.16% (6312 / 8628), comparable set 74.90%; lint zero; no allocation growth; native Linux unavailable. |
 | P: vector arithmetic audit | §4.1 | Coordinate with F; equivalent permitted production edits only, dedicated numerical tests and hot-path checks. |
 | Q: snapshot-wins fix | §1.16 | Folded into M (M-D4): fixed by the C3 representation, with driver-level regressions per stale setting. |
 
@@ -956,7 +938,7 @@ All 36 app files below are Gio/rendering/view composition and should be consider
 | [geometryHelpers.go](../../internal/services/template_generator/providers/topology/geometryHelpers.go) | 94.4 |
 | [balancedClusterService.go](../../internal/services/template_generator/providers/topology/tournament_variant/balancedClusterService.go) | 99.5 |
 | [webTopology.go](../../internal/services/template_generator/providers/topology/webTopology.go) | 98.8 |
-| [zoneLabelProvider.go](../../internal/services/zones/zoneLabelProvider.go) | 90.4 |
+| [zoneLabelProvider.go](../../internal/services/zone_services/zoneLabelProvider.go) | 90.4 |
 
 Protected entity/registry rows above are informational only. Generated Wire code must be regenerated, never hand-edited. Dead plural converters are already dispositioned. Host/embedded-asset/disk-fault gaps retain the explicit observation limitations. Lower GUI percentages do not supersede the integration-only policy.
 

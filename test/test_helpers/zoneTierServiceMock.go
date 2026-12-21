@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/mock"
 )
 
-// ZoneTierServiceMock is a testify mock of zone_interfaces.IZoneTierService,
+// ZoneTierServiceMock is a testify mock of zone_service_interfaces.IZoneTierService,
 // used to unit-test collaborators without the real pool-based detection.
 type ZoneTierServiceMock struct {
 	mock.Mock

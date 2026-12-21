@@ -4,14 +4,14 @@ import (
 	"testing"
 
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/topology/base"
-	"github.com/Tariomka/hommoe_custom_templates/internal/services/zones"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services"
 	"github.com/stretchr/testify/assert"
 )
 
 func TestWhenTwoZonesAreRequested_OnePortalConnectionIsCreated(t *testing.T) {
 	t.Parallel()
 	// Arrange
-	connectionService := base.NewTopologyConnectionService(zones.NewZoneLabelProvider())
+	connectionService := base.NewTopologyConnectionService(zone_services.NewZoneLabelProvider())
 
 	// Act
 	connections := connectionService.CreateRandomPortalConnections(

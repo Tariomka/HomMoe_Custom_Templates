@@ -7,7 +7,7 @@ import (
 )
 
 // RoadPolicyServiceMock is a testify mock of
-// zone_interfaces.IRoadPolicyService, used to prove what its callers hand it
+// zone_service_interfaces.IRoadPolicyService, used to prove what its callers hand it
 // without running the real reconciliation.
 type RoadPolicyServiceMock struct {
 	mock.Mock
