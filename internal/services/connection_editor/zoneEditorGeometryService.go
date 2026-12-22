@@ -163,7 +163,7 @@ func otherZoneGuides(
 	positions map[string]models.Position,
 	draggedZone string,
 	radius float64,
-) (guidesX, guidesY []float64) { // This needs to return data.Positions, but for not I'm leaving as is to not allocate more arrays in snapAxis
+) (guidesX, guidesY []float64) { // This needs to return data.Positions, but for now I'm leaving as is to not allocate more arrays in snapAxis
 	for name, center := range positions {
 		if name == draggedZone {
 			continue
