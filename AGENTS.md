@@ -186,17 +186,15 @@ When orchestrating subagents, pick the model per task using these ratings
 
 | model             | cost | intelligence | taste |
 |-------------------|------|--------------|-------|
+| claude-fable-5.2  | 3    | 9.5          | 10    |
+| claude-fable-5.1  | 2    | 9            | 10    |
 | claude-opus-5.5   | 5    | 8            | 9     |
-| claude-fable-5.1  | 3    | 9.5          | 10    |
-| claude-fable-5    | 2    | 9            | 10    |
-| gpt-6-astra       | 5    | 8            | 6     |
-| gpt-6.1-sol       | 6    | 7.5          | 6     |
+| gpt-6.3-astra     | 5    | 8            | 6     |
+| gpt-6.2-sol       | 6    | 7            | 6     |
 | gpt-6-luna        | 9.5  | 6            | 4     |
 | kimi-k3           | 7    | 7            | 7     |
 | grok-4.7          | 8    | 6            | 5     |
-| claude-opus-5     | 4    | 6.5          | 7     |
-| claude-sonnet-5.5 | 6    | 5            | 5     |
-
+| claude-sonnet-5.6 | 6    | 5            | 5     |
 
 Application directives:
 
@@ -208,12 +206,12 @@ Application directives:
   things before moving the work to a more expensive option.
 - Anything user-facing (UI, API design, copy) or project-maintainability
   related requires taste > 7; independent review requires intelligence > 7.
-- Review of plans/implementations must be done by gpt-6.1-sol preferably
-  (use fable-5.1/fable-5 sparingly as it is much more costly).
+- Review of plans/implementations must be done by gpt-6.3-astra preferably
+  (use fable-5.2/fable-5.1 sparingly as it is much more costly).
 - **Never use Haiku models.**
 - Match model to task shape: use cheap, high-cost-rating models (gpt-6-luna, kimi-k3, grok-4.7)
   for read-only exploration, searching, summarizing, and mechanical/repetitive edits;
-  reserve opus-5.5/fable-5.1 for design decisions, tricky debugging, and final review.
+  reserve opus-5.5/fable-5.2 for design decisions, tricky debugging, and final review.
 - Parallelize independent exploration and/or action execution
   (like running tests) across cheap subagents rather than serializing
   everything through one expensive model.
