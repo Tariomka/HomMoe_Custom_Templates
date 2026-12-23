@@ -151,3 +151,28 @@ func TestWhenRandomPortalsEnabled_AddsPortalConnections(t *testing.T) {
 	// Assert
 	assert.NotZero(t, countPortalConnections(variant))
 }
+
+// Two of six neutrals move inside the square. Each must spoke to the perimeter zone
+// with the smallest squared distance, the first one winning a tie.
+func TestWhenInteriorNeutralsExist_EachSpokesToItsNearestPerimeterZone(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	configuration := config.NewGeneratorConfig()
+	configuration.Topology = config.TopologySquare
+	playerLabels := []string{"A", "B", "C"}
+	neutralZones := neutral_zone.Plans{}
+	neutralZones.AddPlan("N1", neutral_zone.QualityLow, 0)
+	neutralZones.AddPlan("N2", neutral_zone.QualityLow, 0)
+	neutralZones.AddPlan("N3", neutral_zone.QualityMedium, 1)
+	neutralZones.AddPlan("N4", neutral_zone.QualityMedium, 1)
+	neutralZones.AddPlan("N5", neutral_zone.QualityHigh, 1)
+	neutralZones.AddPlan("N6", neutral_zone.QualityHigh, 1)
+	tuning := test_helpers.NewGenerationTuning(configuration, 9)
+	service := topology.NewSquareTopologyService(test_helpers.NewZoneFactories())
+
+	// Act
+	variant := service.CreateTopologyVariant(*configuration, playerLabels, neutralZones, tuning, "")
+
+	// Assert
+	assert.Empty(t, interiorZonesWithoutNearestSpoke(variant, 7))
+}

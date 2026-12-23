@@ -89,29 +89,26 @@ func (this *BalancedClusterService) createPositions(rawPositions models.Position
 	}
 
 	minimumPosition, maximumPosition := geometry_helpers.GetPositionBounds(rawPositions)
-	spanX := math.Max(maximumPosition.X-minimumPosition.X, 0.001)
-	spanY := math.Max(maximumPosition.Y-minimumPosition.Y, 0.001)
+	span := maximumPosition.Subtract(minimumPosition).Max(data.NewVec2(0.001, 0.001))
+	boundsCenter := minimumPosition.Add(maximumPosition).DivideScalar(2.0)
 
 	// Player 0 fills the left half, player 1 the right half. Player 1 is laid
 	// out as a true mirror of player 0 - reflected on both the horizontal and
 	// vertical axes - so the generated tournament starts as a symmetric,
 	// mirrored layout for the two players.
 	xMin, xMax := 0.03, 0.43
-	xSign, ySign := 1.0, 1.0
+	mirror := data.NewVec2(1.0, 1.0)
 	if playerIndex != 0 {
 		xMin, xMax = 0.57, 0.97
-		xSign, ySign = -1.0, -1.0
+		mirror = data.NewVec2(-1.0, -1.0)
 	}
 
-	scale := math.Min((xMax-xMin)/spanX, 0.9/spanY)
-	xCenter := (xMin + xMax) / 2.0
-	yCenter := 0.5
+	scale := math.Min((xMax-xMin)/span.X, 0.9/span.Y)
+	center := data.NewVec2((xMin+xMax)/2.0, 0.5)
 
 	positions := models.Positions{}
 	for _, position := range rawPositions {
-		positions.Add(data.NewVec2(
-			xCenter+xSign*(position.X-(minimumPosition.X+maximumPosition.X)/2.0)*scale,
-			yCenter+ySign*(position.Y-(minimumPosition.Y+maximumPosition.Y)/2.0)*scale))
+		positions.Add(center.Add(position.Subtract(boundsCenter).MultiplyComponent(mirror).MultiplyScalar(scale)))
 	}
 
 	return positions
@@ -168,20 +165,21 @@ func bucketIndicesByTier(orderedLabels []string, allNeutralZonePlans neutral_zon
 // sortTiersByAngle orders every tier's indexes by their angle around the map
 // center and returns the sorted indexes alongside the matching angles.
 func sortTiersByAngle(tierIndices map[int][]int, rawPositions models.Positions) (map[int][]int, map[int][]float64) {
+	center := data.NewVec2(0.5, 0.5)
 	tierSorted := map[int][]int{}
 	tierAngles := map[int][]float64{}
 	for tier, indexes := range tierIndices {
 		sorted := make([]int, len(indexes))
 		copy(sorted, indexes)
 		sort.SliceStable(sorted, func(i, j int) bool {
-			return math.Atan2(rawPositions[sorted[i]].Y-0.5, rawPositions[sorted[i]].X-0.5) <
-				math.Atan2(rawPositions[sorted[j]].Y-0.5, rawPositions[sorted[j]].X-0.5)
+			return rawPositions[sorted[i]].Subtract(center).Angle() <
+				rawPositions[sorted[j]].Subtract(center).Angle()
 		})
 
 		tierSorted[tier] = sorted
 		angles := make([]float64, len(sorted))
 		for j, zoneIndex := range sorted {
-			angles[j] = math.Atan2(rawPositions[zoneIndex].Y-0.5, rawPositions[zoneIndex].X-0.5)
+			angles[j] = rawPositions[zoneIndex].Subtract(center).Angle()
 		}
 		tierAngles[tier] = angles
 	}

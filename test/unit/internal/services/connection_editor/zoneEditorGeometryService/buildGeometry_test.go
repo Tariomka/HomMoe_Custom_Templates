@@ -8,6 +8,7 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/config"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/preview"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
+	"github.com/Tariomka/hommoe_custom_templates/test/test_helpers"
 	"github.com/brianvoe/gofakeit/v7"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
@@ -203,4 +204,44 @@ func TestWhenBothEndpointsShareAPosition_TheCurveCollapsesOntoThatPoint(t *testi
 	// Assert
 	require.Len(t, geometry.Edges, 1)
 	assert.Equal(t, data.NewVec2(140.0, 350.0), geometry.Edges[0].ControlPoint)
+}
+
+// The label point is the curve at its middle parameter: a quarter of each end plus
+// half of the control point, added in that order.
+func TestWhenAnObstructedEdgeIsLaidOut_ItsLabelIsTheExactBlendOfItsThreePoints(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	positions := map[string]models.Position{
+		"A": data.NewVec2(131.3, 402.7),
+		"B": data.NewVec2(566.9, 287.1),
+		"D": data.NewVec2(352.4, 351.6),
+	}
+	service, _ := newGeometryFixture(positions)
+	connections := []template_model.Connection{newConnection("ab", "A", "B")}
+
+	// Act
+	geometry := service.BuildGeometry(nil, connections, "", fixtureCanvasSide)
+
+	// Assert
+	require.Len(t, geometry.Edges, 1)
+	edge := geometry.Edges[0]
+	expected := data.NewVec2(
+		edge.StartPoint.X*0.25+edge.ControlPoint.X*0.5+edge.EndPoint.X*0.25,
+		edge.StartPoint.Y*0.25+edge.ControlPoint.Y*0.5+edge.EndPoint.Y*0.25)
+	assert.Equal(t, test_helpers.PositionBits(expected), test_helpers.PositionBits(edge.MidPoint))
+}
+
+func TestWhenALoneEdgeIsStraight_ItsLabelSitsOnTheChordMidpoint(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	service, _ := newGeometryFixture(chordPositions())
+	connections := []template_model.Connection{newConnection("ab", "A", "B")}
+
+	// Act
+	geometry := service.BuildGeometry(nil, connections, "", fixtureCanvasSide)
+
+	// Assert
+	require.Len(t, geometry.Edges, 1)
+	assert.Equal(t,
+		test_helpers.PositionBits(data.NewVec2(350.0, 350.0)), test_helpers.PositionBits(geometry.Edges[0].MidPoint))
 }

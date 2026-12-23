@@ -117,7 +117,7 @@ func (this *PreviewLayoutService) placeRings(
 		}
 
 		if count == 1 && ringIndex == 0 {
-			this.layout.Positions[zones[group[0]].Name] = metrics.center()
+			this.layout.Positions[zones[group[0]].Name] = metrics.center
 			continue
 		}
 
@@ -126,9 +126,7 @@ func (this *PreviewLayoutService) placeRings(
 		canvasRadius := ringRadii[ringIndex]
 		for j, zoneIndex := range sorted {
 			angle := firstAngle + 2.0*math.Pi*float64(j)/float64(count)
-			x := metrics.cx + math.Cos(angle)*canvasRadius
-			y := metrics.cy + math.Sin(angle)*canvasRadius
-			this.layout.Positions[zones[zoneIndex].Name] = data.NewVec2(x, y)
+			this.layout.Positions[zones[zoneIndex].Name] = metrics.center.Add(data.Vec2FromPolar(angle, canvasRadius))
 		}
 	}
 }

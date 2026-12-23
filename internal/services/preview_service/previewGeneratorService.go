@@ -149,9 +149,7 @@ func (this *PreviewGeneratorService) drawDashedLine(
 	for index := range segmentsDashed {
 		progress := float64(index+1) / segmentsDashed
 		currentPoint := helpers.GetVectorOnQuadraticBezierCurve(start, control, end, progress)
-		segmentLength := math.Hypot(
-			currentPoint.X-previousPoint.X,
-			currentPoint.Y-previousPoint.Y)
+		segmentLength := currentPoint.Subtract(previousPoint).Distance()
 		if math.Mod(traveled+segmentLength/2, period) < dashLength {
 			painted = painted.Union(this.drawLine(canvas, source, previousPoint, currentPoint))
 		}
@@ -167,7 +165,7 @@ func (this *PreviewGeneratorService) drawLine(
 	start, end data.Vec2[float64]) image.Rectangle {
 	painted := image.Rectangle{}
 	delta := end.Subtract(start)
-	steps := max(math.Abs(delta.X), math.Abs(delta.Y))
+	steps := delta.ChebyshevLength()
 	if steps <= 0 {
 		return painted
 	}

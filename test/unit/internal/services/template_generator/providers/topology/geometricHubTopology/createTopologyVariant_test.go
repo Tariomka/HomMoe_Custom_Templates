@@ -2,6 +2,8 @@ package geometricHubTopology_test
 
 import (
 	"fmt"
+	"math"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -655,4 +657,141 @@ func TestWhenEightPlayersHaveManyInteriors_AllPositionsStayInsideUnitSquare(t *t
 		}
 	}
 	assert.Zero(t, outOfBounds, "every position must stay inside the normalized unit square")
+}
+
+// Every hexagon is full (two stables and a corner per gap) and the surplus fills the
+// interiors with polygons of two and three vertices. Three to five players use the
+// hexagon-cap geometry, two and six the legacy ratios, so the recorded fingerprints
+// pin every coordinate bit of both constructions.
+func TestWhenHexagonsAreFilledWithInteriors_KeepsItsRecordedPositions(t *testing.T) {
+	t.Parallel()
+	testCases := []struct {
+		playerLabels []string
+		fingerprint  string
+	}{
+		{playerLabels: []string{"A", "B"},
+			fingerprint: "952f8aa2c9f6a192b96903c45463292638fec3274c0d1e1a715e19fc238eaa99"},
+		{playerLabels: []string{"A", "B", "C"},
+			fingerprint: "6defa8557a1c0d09e75b2aa1e05e6f788a9b6be67194ce74465a20a7caa6a351"},
+		{playerLabels: []string{"A", "B", "C", "D"},
+			fingerprint: "eb389c0f721fc9d06384bbf4b00fe8f39688642aeeb45140da67bfb4ad2ffda4"},
+		{playerLabels: []string{"A", "B", "C", "D", "E"},
+			fingerprint: "fe678149064e697ab9a0d4d87b1b84e1ed2949641d950db10b9d61b91e3d9f35"},
+		{playerLabels: []string{"A", "B", "C", "D", "E", "F"},
+			fingerprint: "72db2989b93042a669ab7c946b5411ea41e055ed4115d6600fd73bb577cfab17"},
+	}
+	for _, testCase := range testCases {
+		playerCount := len(testCase.playerLabels)
+		t.Run(strconv.Itoa(playerCount)+"Players_KeepsItsRecordedPositions", func(t *testing.T) {
+			t.Parallel()
+			// Arrange
+			plans := neutral_zone.Plans{}
+			for index := range 5*playerCount + 1 {
+				plans.AddPlan("N"+strconv.Itoa(index+10), neutral_zone.GetQualityFromIndex(index%4), index%2)
+			}
+
+			// Act
+			variant := buildGeoHubVariant(testCase.playerLabels, plans)
+
+			// Assert
+			assert.Equal(t, testCase.fingerprint,
+				test_helpers.PositionFingerprint(test_helpers.GeneratorPositions(variant.Zones)))
+		})
+	}
+}
+
+// With eight neutrals per player every hexagon is full and holds a five-vertex interior
+// polygon, whose last vertex sits on the player axis.
+func TestWhenEveryHexagonHoldsFiveInteriors_KeepsItsRecordedPositions(t *testing.T) {
+	t.Parallel()
+	testCases := []struct {
+		playerLabels []string
+		fingerprint  string
+	}{
+		{playerLabels: []string{"A", "B", "C"},
+			fingerprint: "75edbf326c9ac75b17c8b3e4a0dad5dddd6acbc733889afb706039bbf8c3244f"},
+		{playerLabels: []string{"A", "B", "C", "D"},
+			fingerprint: "1abb53b37539926f338b915d31b18d9b7862b6ee47854356ad1263c30f409f1e"},
+		{playerLabels: []string{"A", "B", "C", "D", "E"},
+			fingerprint: "1a4ce27baafbd8ddce6ab3bfc6163ede9a67a1a4d507e04f8747c83a47b64f7d"},
+	}
+	for _, testCase := range testCases {
+		playerCount := len(testCase.playerLabels)
+		t.Run(strconv.Itoa(playerCount)+"Players_KeepsItsRecordedPositions", func(t *testing.T) {
+			t.Parallel()
+			// Arrange
+			plans := neutral_zone.Plans{}
+			for index := range 8 * playerCount {
+				plans.AddPlan("N"+strconv.Itoa(index+10), neutral_zone.GetQualityFromIndex(index%4), index%2)
+			}
+
+			// Act
+			variant := buildGeoHubVariant(testCase.playerLabels, plans)
+
+			// Assert
+			assert.Equal(t, testCase.fingerprint,
+				test_helpers.PositionFingerprint(test_helpers.GeneratorPositions(variant.Zones)))
+		})
+	}
+}
+
+// For three to five players the stables and corners sit on the vertices of regular
+// hexagons. The expected coordinates of the first gap's two stables and its corner restate
+// that construction with plain scalar math: the hexagon side and center from the player radius
+// (0.38 up to four players, 0.46 for five), the vertex radii as hypotenuses, the stable
+// offset as an arc tangent, and each zone at layout center + (cos, sin) * radius.
+func TestWhenThreeToFivePlayersFillTheFirstGap_PlacesItsStablesAndCornerOnTheExactHexagonVertices(t *testing.T) {
+	t.Parallel()
+	testCases := []struct {
+		playerLabels                      []string
+		playerRadius                      float64
+		firstStable, corner, secondStable string
+	}{
+		{playerLabels: []string{"A", "B", "C"}, playerRadius: 0.38,
+			firstStable: "Neutral-D", secondStable: "Neutral-G", corner: "Neutral-L"},
+		{playerLabels: []string{"A", "B", "C", "D"}, playerRadius: 0.38,
+			firstStable: "Neutral-E", secondStable: "Neutral-I", corner: "Neutral-P"},
+		{playerLabels: []string{"A", "B", "C", "D", "E"}, playerRadius: 0.46,
+			firstStable: "Neutral-F", secondStable: "Neutral-K", corner: "Neutral-T"},
+	}
+	for _, testCase := range testCases {
+		playerCount := len(testCase.playerLabels)
+		t.Run(strconv.Itoa(playerCount)+"Players_PlacesTheFirstGapOnTheExactHexagonVertices", func(t *testing.T) {
+			t.Parallel()
+			// Arrange
+			labels := strings.Split("ABCDEFGHIJKLMNOPQRST", "")
+			mediumLabels := labels[playerCount : 3*playerCount]
+			lowLabels := labels[3*playerCount : 4*playerCount]
+			sector := 2 * math.Pi / float64(playerCount)
+			spread := math.Sqrt(3) / 2 / math.Tan(sector/2)
+			hexagonSide := testCase.playerRadius / (1.5 + spread)
+			hexagonCenter := hexagonSide * (0.5 + spread)
+			cornerX := hexagonCenter - hexagonSide/2
+			stableX := hexagonCenter + hexagonSide/2
+			vertexY := hexagonSide * math.Sqrt(3) / 2
+			cornerRadius := math.Hypot(cornerX, vertexY)
+			stableRadius := math.Hypot(stableX, vertexY)
+			stableOffset := math.Atan2(vertexY, stableX)
+			firstPlayerAngle := -math.Pi/2 + float64(0)*sector
+			secondPlayerAngle := -math.Pi/2 + float64(1)*sector
+			pointAt := func(angle, radius float64) data.Vec2[float64] {
+				return data.NewVec2(0.5+math.Cos(angle)*radius, 0.5+math.Sin(angle)*radius)
+			}
+			expected := map[string]data.Vec2[float64]{
+				testCase.firstStable:  pointAt(firstPlayerAngle+stableOffset, stableRadius),
+				testCase.secondStable: pointAt(secondPlayerAngle-stableOffset, stableRadius),
+				testCase.corner:       pointAt(firstPlayerAngle+sector/2, cornerRadius),
+			}
+
+			// Act
+			variant := buildGeoHubVariant(testCase.playerLabels, mixedPlans(mediumLabels, lowLabels, nil))
+
+			// Assert
+			actual := map[string]data.Vec2[float64]{}
+			for name := range expected {
+				actual[name] = positionOf(variant, name)
+			}
+			assert.Equal(t, test_helpers.PositionBitsByName(expected), test_helpers.PositionBitsByName(actual))
+		})
+	}
 }

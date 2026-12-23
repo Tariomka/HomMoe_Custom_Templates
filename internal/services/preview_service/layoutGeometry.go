@@ -44,9 +44,7 @@ type canvasMetrics struct {
 	zoneRadiusMax float64
 	hubRadiusMin  float64
 	connectionGap float64
-	// cx and cy are useless, they need to be data.Vec2[float64] 'center', removing the need for center() method
-	cx float64
-	cy float64
+	center        data.Vec2[float64]
 }
 
 func newCanvasMetrics(side float64) canvasMetrics {
@@ -59,13 +57,8 @@ func newCanvasMetrics(side float64) canvasMetrics {
 		zoneRadiusMax: csZoneRadiusMax * scale,
 		hubRadiusMin:  csHubRadiusMin * scale,
 		connectionGap: csConnectionGap * scale,
-		cx:            side / 2.0,
-		cy:            side / 2.0,
+		center:        data.NewVec2(side/2.0, side/2.0),
 	}
-}
-
-func (this canvasMetrics) center() data.Vec2[float64] {
-	return data.NewVec2(this.cx, this.cy)
 }
 
 // placeTrivial handles the degenerate 0- and 1-zone cases shared by every
@@ -77,7 +70,7 @@ func (this *PreviewLayoutService) placeTrivial(zones []template_model.Zone, metr
 	}
 	this.layout.ZoneRadius = metrics.zoneRadiusMax
 	if len(zones) == 1 {
-		this.layout.Positions[zones[0].Name] = metrics.center()
+		this.layout.Positions[zones[0].Name] = metrics.center
 	}
 	return true
 }
@@ -133,14 +126,15 @@ func closestPairDistance(positions models.Positions) float64 {
 func fitToCanvas(positions models.Positions, metrics canvasMetrics, pad float64, fill bool) float64 {
 	minPos, maxPos := getMinMaxPositions(positions)
 	boxCenter := minPos.Add(maxPos).DivideScalar(2)
+	span := maxPos.Subtract(minPos)
 	allowedDimension := metrics.side - 2.0*pad
 
 	fitScale := math.MaxFloat64
-	if maxPos.X-minPos.X > 1e-6 {
-		fitScale = math.Min(fitScale, allowedDimension/(maxPos.X-minPos.X))
+	if span.X > 1e-6 {
+		fitScale = math.Min(fitScale, allowedDimension/span.X)
 	}
-	if maxPos.Y-minPos.Y > 1e-6 {
-		fitScale = math.Min(fitScale, allowedDimension/(maxPos.Y-minPos.Y))
+	if span.Y > 1e-6 {
+		fitScale = math.Min(fitScale, allowedDimension/span.Y)
 	}
 	if fitScale == math.MaxFloat64 || fitScale <= 0 {
 		fitScale = 1.0
@@ -149,7 +143,7 @@ func fitToCanvas(positions models.Positions, metrics canvasMetrics, pad float64,
 		fitScale = math.Min(fitScale, 1.0)
 	}
 	for i := range positions {
-		positions[i] = positions[i].Subtract(boxCenter).MultiplyScalar(fitScale).Add(metrics.center())
+		positions[i] = positions[i].Subtract(boxCenter).MultiplyScalar(fitScale).Add(metrics.center)
 	}
 	return fitScale
 }
@@ -161,18 +155,8 @@ func getMinMaxPositions(positions models.Positions) (minPos, maxPos models.Posit
 
 	minPos, maxPos = positions[0], positions[0]
 	for _, position := range positions[1:] {
-		if position.X < minPos.X {
-			minPos.X = position.X
-		}
-		if position.Y < minPos.Y {
-			minPos.Y = position.Y
-		}
-		if position.X > maxPos.X {
-			maxPos.X = position.X
-		}
-		if position.Y > maxPos.Y {
-			maxPos.Y = position.Y
-		}
+		minPos = minPos.Min(position)
+		maxPos = maxPos.Max(position)
 	}
 	return minPos, maxPos
 }
@@ -277,8 +261,7 @@ func positionCentroid(zones []template_model.Zone) data.Vec2[float64] {
 }
 
 func positionAngle(z template_model.Zone, rawCenter data.Vec2[float64]) float64 {
-	position := *z.GeneratorPosition
-	return math.Atan2(position.Y-rawCenter.Y, position.X-rawCenter.X)
+	return z.GeneratorPosition.Subtract(rawCenter).Angle()
 }
 
 // sortIndicesByAngle returns the given zone indices reordered by their raw

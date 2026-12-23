@@ -3,7 +3,6 @@ package dialogs
 import (
 	"fmt"
 	"image"
-	"math"
 
 	"gioui.org/font"
 	"gioui.org/layout"
@@ -473,9 +472,7 @@ func (this *ZoneEditorDialog) ensureManualPositions() {
 			continue
 		}
 		if pos, ok := this.geometry.Positions[this.zones[i].Name]; ok {
-			this.zones[i].ManualPosition = new(data.NewVec2(
-				pos.X/float64(this.side),
-				pos.Y/float64(this.side)))
+			this.zones[i].ManualPosition = new(pos.DivideScalar(float64(this.side)))
 		} else {
 			open := this.zoneHandler.FindOpenZonePosition(this.manualPositions())
 			this.zones[i].ManualPosition = &open
@@ -513,9 +510,7 @@ func (this *ZoneEditorDialog) addZoneAt(pos models.Position) {
 		GenerateRoads: this.generateRoads,
 		Tuning:        this.tuning,
 	})
-	x := math.Min(math.Max(pos.X/float64(this.side), 0.04), 0.96)
-	y := math.Min(math.Max(pos.Y/float64(this.side), 0.04), 0.96)
-	zone.ManualPosition = new(data.NewVec2(x, y))
+	zone.ManualPosition = new(pos.DivideScalar(float64(this.side)).Clamp(0.04, 0.96))
 	this.zones = append(this.zones, zone)
 	this.geometryDirty = true
 	this.markGraphDirty()

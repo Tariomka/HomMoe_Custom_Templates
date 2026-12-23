@@ -8,6 +8,7 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/helpers/data"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/editor_state_model"
+	"github.com/Tariomka/hommoe_custom_templates/test/test_helpers"
 	"github.com/Tariomka/hommoe_custom_templates/test/test_helpers/integration_common"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -29,6 +30,8 @@ var (
 	emptyCanvasSpot  = data.NewVec2(120.0, 120.0)
 	draggedZoneSpot  = data.NewVec2(200.0, 200.0)
 	nearZoneLineSpot = data.NewVec2(296.0, 250.0)
+	// canvasCornerSpot is closer to the canvas corner than a zone is allowed to sit.
+	canvasCornerSpot = data.NewVec2(5.0, 6.0)
 )
 
 // manualZoneSave finds the committed manual record of a zone, which is what
@@ -179,10 +182,95 @@ func TestWhenAZoneIsDraggedInsideTheDeadZone_ItDoesNotMove(t *testing.T) {
 	assert.Equal(t, start, zoneEditor.ZonePosition(hubZoneName))
 }
 
+// A zone may not be parked on the canvas border: both stored coordinates are held
+// inside the 0.04 to 0.96 band, here at its lower bound.
+//
+//nolint:paralleltest // Driving the window needs exclusive access to the single headless GPU window.
+func TestWhenAZoneIsDraggedIntoTheTopLeftCorner_ItsStoredPositionStopsAtTheLowerBound(t *testing.T) {
+	// Arrange
+	_, zoneEditor := openZoneEditor(t, geometricHubLayout, false)
+
+	// Act
+	zoneEditor.DragZone(hubZoneName, canvasCornerSpot)
+
+	// Assert
+	assert.Equal(t, new(data.NewVec2(0.04, 0.04)), editedManualPosition(zoneEditor, hubZoneName))
+}
+
+//nolint:paralleltest // Driving the window needs exclusive access to the single headless GPU window.
+func TestWhenAZoneIsPlacedInTheBottomRightCorner_ItsStoredPositionStopsAtTheUpperBound(t *testing.T) {
+	// Arrange
+	_, zoneEditor := openZoneEditor(t, geometricHubLayout, false)
+	zoneEditor.ClickAddZone()
+	side := float64(zoneEditor.Dialog().CanvasSquareSide())
+
+	// Act
+	zoneEditor.ClickCanvasAt(data.NewVec2(side-canvasCornerSpot.X, side-canvasCornerSpot.Y))
+
+	// Assert
+	assert.Equal(t, new(data.NewVec2(0.96, 0.96)), editedManualPosition(zoneEditor, placedZoneName))
+}
+
+// The first hand edit freezes the generated layout: every zone that is not being
+// moved keeps its canvas position, stored as that position divided by the canvas side.
+//
+//nolint:paralleltest // Driving the window needs exclusive access to the single headless GPU window.
+func TestWhenAZoneIsDragged_TheOtherZonesStoreTheirCanvasPositionDividedByTheSide(t *testing.T) {
+	// Arrange
+	_, zoneEditor := openZoneEditor(t, geometricHubLayout, false)
+	side := float64(zoneEditor.Dialog().CanvasSquareSide())
+	spawnA, spawnB := zoneEditor.ZonePosition(spawnAZoneName), zoneEditor.ZonePosition(spawnBZoneName)
+	expected := [][2]uint64{
+		test_helpers.PositionBits(data.NewVec2(spawnA.X/side, spawnA.Y/side)),
+		test_helpers.PositionBits(data.NewVec2(spawnB.X/side, spawnB.Y/side)),
+	}
+
+	// Act
+	zoneEditor.DragZone(hubZoneName, draggedZoneSpot)
+
+	// Assert
+	assert.Equal(t, expected, [][2]uint64{
+		test_helpers.PositionBits(*editedManualPosition(zoneEditor, spawnAZoneName)),
+		test_helpers.PositionBits(*editedManualPosition(zoneEditor, spawnBZoneName)),
+	})
+}
+
+// Each zone owns its stored position: two zones sharing one would move together.
+//
+//nolint:paralleltest // Driving the window needs exclusive access to the single headless GPU window.
+func TestWhenAZoneIsDragged_EveryZoneStoresItsOwnPosition(t *testing.T) {
+	// Arrange
+	_, zoneEditor := openZoneEditor(t, geometricHubLayout, false)
+
+	// Act
+	zoneEditor.DragZone(hubZoneName, draggedZoneSpot)
+
+	// Assert
+	stored := map[*models.Position]bool{}
+	for _, zone := range zoneEditor.Dialog().EditedZones() {
+		if zone.ManualPosition != nil {
+			stored[zone.ManualPosition] = true
+		}
+	}
+	assert.Len(t, stored, len(zoneEditor.Dialog().EditedZones()))
+}
+
 // shiftedBy offsets a canvas position diagonally, for the drags that are about
 // how far the pointer travelled rather than where it ended up.
 func shiftedBy(position models.Position, distance float64) models.Position {
 	return data.NewVec2(position.X+distance, position.Y+distance)
+}
+
+// editedManualPosition reports the normalized position the editor stores for a
+// zone, or nil when the zone is missing or was never positioned by hand.
+func editedManualPosition(zoneEditor *integration_common.ZoneEditorHandler, name string) *models.Position {
+	for _, zone := range zoneEditor.Dialog().EditedZones() {
+		if zone.Name == name {
+			return zone.ManualPosition
+		}
+	}
+
+	return nil
 }
 
 // The canvas drains every queued pointer event before it draws, so the tests

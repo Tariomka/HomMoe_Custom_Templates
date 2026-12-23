@@ -188,9 +188,7 @@ func (this *geometricHubLayout) computeInteriorPositions(
 			side = -1.0
 		}
 		vertexAngle := playerAxisAngle + math.Pi + side*step*math.Pi/float64(vertexCount)
-		this.positions[label] = data.NewVec2(
-			center.X+geometry.interiorCircumradius*math.Cos(vertexAngle),
-			center.Y+geometry.interiorCircumradius*math.Sin(vertexAngle))
+		this.positions[label] = center.Add(data.Vec2FromPolar(vertexAngle, geometry.interiorCircumradius))
 	}
 }
 

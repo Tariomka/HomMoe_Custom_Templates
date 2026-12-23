@@ -181,11 +181,11 @@ func nudgeOffEdgesPass(positions models.Positions, adj [][]int, edgeClear float6
 // their own neighbours. Reports whether anything moved.
 func nudgeZonesOffEdge(positions models.Positions, adj [][]int, a, b int, edgeClear float64) bool {
 	delta := positions[b].Subtract(positions[a])
-	elen2 := delta.SquaredLength()
-	if elen2 < 1e-3 {
+	deltaSquaredLength := delta.SquaredLength()
+	if deltaSquaredLength < 1e-3 {
 		return false
 	}
-	elenInv := 1.0 / math.Sqrt(elen2)
+	invertedLength := 1.0 / math.Sqrt(deltaSquaredLength)
 
 	moved := false
 	for c := range positions {
@@ -193,7 +193,7 @@ func nudgeZonesOffEdge(positions models.Positions, adj [][]int, a, b int, edgeCl
 			continue
 		}
 
-		tProj := positions[c].Subtract(positions[a]).DotProduct(delta) / elen2
+		tProj := positions[c].Subtract(positions[a]).DotProduct(delta) / deltaSquaredLength
 		if tProj < 0 || tProj > 1 {
 			continue
 		}
@@ -207,7 +207,7 @@ func nudgeZonesOffEdge(positions models.Positions, adj [][]int, a, b int, edgeCl
 
 		var perp data.Vec2[float64]
 		if distance < 1e-3 {
-			perp = data.NewVec2(delta.Y, -delta.X).MultiplyScalar(elenInv)
+			perp = delta.RotateClockwise().MultiplyScalar(invertedLength)
 		} else {
 			perp = projectedDelta.DivideScalar(distance)
 		}
@@ -227,10 +227,8 @@ func preferredNudge(
 	positionA, positionB data.Vec2[float64]) data.Vec2[float64] {
 	scoreA, scoreB := 0.0, 0.0
 	for _, nb := range neighbors {
-		deltaA := positionA.Subtract(positions[nb])
-		deltaB := positionB.Subtract(positions[nb])
-		scoreA += deltaA.SquaredLength()
-		scoreB += deltaB.SquaredLength()
+		scoreA += positionA.Subtract(positions[nb]).SquaredLength()
+		scoreB += positionB.Subtract(positions[nb]).SquaredLength()
 	}
 	if scoreB < scoreA {
 		return positionB

@@ -54,10 +54,9 @@ func (this *PositionLayoutService) CreatePositionsFromPlans(
 		for index, positionIndex := range indices {
 			angle := 2*math.Pi*float64(index)/positionCount + offset
 			jitter := float64(index%3-1) * 0.008
-			positions[positionIndex] = data.NewVec2(
-				max(0.05, min(0.95, 0.5+math.Cos(angle+jitter)*radius)),
-				max(0.05, min(0.95, 0.5+math.Sin(angle+jitter)*radius)),
-			)
+			positions[positionIndex] = data.NewVec2(0.5, 0.5).
+				Add(data.Vec2FromPolar(angle+jitter, radius)).
+				Clamp(0.05, 0.95)
 		}
 	}
 	return positions

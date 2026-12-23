@@ -143,15 +143,12 @@ func buildEdges(
 	curves := preview.ConnectionCurveLayout{Positions: positions, ZoneRadius: zoneRadius}.Build(connections)
 	edges := make([]models.ZoneEditorEdge, 0, len(curves))
 	for _, curve := range curves {
-		labelPoint := curve.Start.MultiplyScalar(0.25).
-			Add(curve.Control.MultiplyScalar(0.5)).
-			Add(curve.End.MultiplyScalar(0.25))
 		edges = append(edges, models.ZoneEditorEdge{
 			ConnectionIndex: curve.ConnectionIndex,
 			StartPoint:      curve.Start,
 			EndPoint:        curve.End,
 			ControlPoint:    curve.Control,
-			MidPoint:        labelPoint,
+			MidPoint:        helpers.GetVectorOnQuadraticBezierCurve(curve.Start, curve.Control, curve.End, 0.5),
 		})
 	}
 	return edges

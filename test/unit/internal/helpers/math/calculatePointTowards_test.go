@@ -1,10 +1,12 @@
 package math_test
 
 import (
+	"math"
 	"testing"
 
 	"github.com/Tariomka/hommoe_custom_templates/internal/helpers"
 	"github.com/Tariomka/hommoe_custom_templates/internal/helpers/data"
+	"github.com/Tariomka/hommoe_custom_templates/test/test_helpers"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -56,4 +58,38 @@ func TestWhenTheDistanceIsFractional_TheResultKeepsItsFractionalPart(t *testing.
 
 	// Assert
 	assert.InDelta(t, 0.25, moved.X, 1e-9)
+}
+
+func TestWhenTheTargetLiesDiagonallyBehind_ReturnsTheExactScalarResult(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	from := data.NewVec2(210.75, -40.5)
+	toward := data.NewVec2(-13.25, 96.125)
+	distance := 21.0
+	deltaX, deltaY := toward.X-from.X, toward.Y-from.Y
+	length := math.Hypot(deltaX, deltaY)
+	expected := data.NewVec2(from.X+deltaX/length*distance, from.Y+deltaY/length*distance)
+
+	// Act
+	moved, _ := helpers.CalculatePointTowards(from, toward, distance)
+
+	// Assert
+	assert.Equal(t, test_helpers.PositionBits(expected), test_helpers.PositionBits(moved))
+}
+
+func TestWhenTheTargetLiesStraightAbove_ReturnsTheExactScalarResult(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	from := data.NewVec2(350.0, 412.3)
+	toward := data.NewVec2(350.0, 17.9)
+	distance := 24.15
+	deltaX, deltaY := toward.X-from.X, toward.Y-from.Y
+	length := math.Hypot(deltaX, deltaY)
+	expected := data.NewVec2(from.X+deltaX/length*distance, from.Y+deltaY/length*distance)
+
+	// Act
+	moved, _ := helpers.CalculatePointTowards(from, toward, distance)
+
+	// Assert
+	assert.Equal(t, test_helpers.PositionBits(expected), test_helpers.PositionBits(moved))
 }

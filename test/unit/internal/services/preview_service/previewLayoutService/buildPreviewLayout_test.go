@@ -11,6 +11,7 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/preview_service"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services"
+	"github.com/Tariomka/hommoe_custom_templates/test/test_helpers"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -1508,4 +1509,219 @@ func TestWhenZeroAngleZoneIsSet_RotatesThatZoneToFirstRingSlot(t *testing.T) {
 		[]float64{300.0, 48.0},
 		[]float64{layout.Positions["Spawn-B"].X, layout.Positions["Spawn-B"].Y},
 		1e-9)
+}
+
+// On a 700 px canvas four ring zones keep the largest zone radius (38 px), which
+// leaves a ring radius of 350 - 38 - 18 = 294 px around the center (350, 350).
+func TestWhenFourZonesShareARing_PlacesThemOnTheExactRingPoints(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	service := preview_service.NewPreviewLayoutService(zone_services.NewZoneTierService())
+	names := []string{"Spawn-A", "Spawn-B", "Neutral-C", "Neutral-D"}
+	zones := make([]template_model.Zone, 0, len(names))
+	expected := map[string]data.Vec2[float64]{}
+	for index, name := range names {
+		zones = append(zones, namedZone(name))
+		angle := -math.Pi/2.0 + float64(index)*2.0*math.Pi/float64(len(names))
+		expected[name] = data.NewVec2(350.0+math.Cos(angle)*294.0, 350.0+math.Sin(angle)*294.0)
+	}
+
+	// Act
+	layout := service.BuildPreviewLayout(templateWith(zones, nil), config.TopologyCircles, layoutSide)
+
+	// Assert
+	assert.Equal(t, test_helpers.PositionBitsByName(expected), test_helpers.PositionBitsByName(layout.Positions))
+}
+
+func TestWhenAHubJoinsFourRingZones_PlacesThemOnTheExactRingPoints(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	service := preview_service.NewPreviewLayoutService(zone_services.NewZoneTierService())
+	names := []string{"Spawn-A", "Spawn-B", "Neutral-C", "Neutral-D"}
+	zones := []template_model.Zone{namedZone("Hub")}
+	expected := map[string]data.Vec2[float64]{"Hub": data.NewVec2(350.0, 350.0)}
+	for index, name := range names {
+		zones = append(zones, namedZone(name))
+		angle := -math.Pi/2.0 + float64(index)*2.0*math.Pi/float64(len(names))
+		expected[name] = data.NewVec2(350.0+math.Cos(angle)*294.0, 350.0+math.Sin(angle)*294.0)
+	}
+
+	// Act
+	layout := service.BuildPreviewLayout(templateWith(zones, nil), config.TopologyCircles, layoutSide)
+
+	// Assert
+	assert.Equal(t, test_helpers.PositionBitsByName(expected), test_helpers.PositionBitsByName(layout.Positions))
+}
+
+// Two hubs with two spokes each: the usable half canvas is 350 - 18 = 332 px, the hubs
+// sit on a ring of (332 + 3) / (1 + sin(pi/2)) px and the spokes 38 px inside what is left.
+func TestWhenTwoHubsCarryTwoSpokesEach_PlacesHubsAndSpokesOnTheExactPolarPoints(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	service := preview_service.NewPreviewLayoutService(zone_services.NewZoneTierService())
+	hubs := []string{"Hub-A", "Hub-B"}
+	spokes := [][]string{{"Spawn-A", "Neutral-C"}, {"Spawn-B", "Neutral-D"}}
+	var zones []template_model.Zone
+	var connections []template_model.Connection
+	for hubIndex, hub := range hubs {
+		zones = append(zones, namedZone(hub))
+		for _, spoke := range spokes[hubIndex] {
+			connections = append(connections, directConnection(hub, spoke))
+		}
+	}
+	for _, hubSpokes := range spokes {
+		for _, spoke := range hubSpokes {
+			zones = append(zones, namedZone(spoke))
+		}
+	}
+	hubRing := (332.0 + 3.0) / (1.0 + math.Sin(math.Pi/float64(len(hubs))))
+	spokeRing := 332.0 - hubRing - 38.0
+	expected := map[string]data.Vec2[float64]{}
+	for hubIndex, hub := range hubs {
+		hubAngle := -math.Pi/2.0 + float64(hubIndex)*2.0*math.Pi/float64(len(hubs))
+		hubX, hubY := 350.0+math.Cos(hubAngle)*hubRing, 350.0+math.Sin(hubAngle)*hubRing
+		expected[hub] = data.NewVec2(hubX, hubY)
+		for spokeIndex, spoke := range spokes[hubIndex] {
+			angle := hubAngle + float64(spokeIndex)*2.0*math.Pi/float64(len(spokes[hubIndex]))
+			expected[spoke] = data.NewVec2(hubX+math.Cos(angle)*spokeRing, hubY+math.Sin(angle)*spokeRing)
+		}
+	}
+
+	// Act
+	layout := service.BuildPreviewLayout(templateWith(zones, connections), config.TopologyCircles, layoutSide)
+
+	// Assert
+	assert.Equal(t, test_helpers.PositionBitsByName(expected), test_helpers.PositionBitsByName(layout.Positions))
+}
+
+// The recorded fingerprints below pin every coordinate bit of a layout whose math
+// (ring fitting, relaxation, canvas fitting) is too long to restate as a formula.
+func TestWhenCirclesZonesSpanTwoRings_KeepsItsRecordedPositions(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	service := preview_service.NewPreviewLayoutService(zone_services.NewZoneTierService())
+	zones := []template_model.Zone{
+		ringedZone("Spawn-A", 0, 0.12, 0.31),
+		ringedZone("Spawn-B", 0, 0.88, 0.27),
+		ringedZone("Spawn-C", 0, 0.47, 0.93),
+		ringedZone("Neutral-D", 1, 0.41, 0.44),
+		ringedZone("Neutral-E", 1, 0.63, 0.58),
+	}
+
+	// Act
+	layout := service.BuildPreviewLayout(templateWith(zones, nil), config.TopologyCircles, layoutSide)
+
+	// Assert
+	assert.Equal(t, "6e0e3a080233785ee8f983259696fb05ea6513d154e44e61676a9de4c289f1de",
+		test_helpers.PositionFingerprint(layout.Positions))
+}
+
+func TestWhenAScatterZoneLiesOnAConnectionLine_KeepsItsRecordedPositions(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	service := preview_service.NewPreviewLayoutService(zone_services.NewZoneTierService())
+	zones := []template_model.Zone{
+		positionedZone("Spawn-A", 0.1, 0.5),
+		positionedZone("Spawn-B", 0.9, 0.5),
+		positionedZone("Neutral-C", 0.5, 0.5),
+		positionedZone("Neutral-D", 0.37, 0.81),
+	}
+	connections := []template_model.Connection{
+		directConnection("Spawn-A", "Spawn-B"),
+		directConnection("Neutral-D", "Spawn-B"),
+	}
+
+	// Act
+	layout := service.BuildPreviewLayout(templateWith(zones, connections), config.TopologyRandom, layoutSide)
+
+	// Assert
+	assert.Equal(t, "b96ea2553076f706d25ba473f1705913058dbc3db88bca0f4c6c34ec7256d3ed",
+		test_helpers.PositionFingerprint(layout.Positions))
+}
+
+// Ten zones zigzag across the layout in one chain. Scaled to a readable edge length the
+// chain is wider than the canvas, so the final fit shrinks it and the zone radius with it.
+func TestWhenAScatterChainOverflowsTheCanvas_KeepsItsRecordedZoneRadius(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	service := preview_service.NewPreviewLayoutService(zone_services.NewZoneTierService())
+	names := []string{
+		"Spawn-A", "Neutral-B", "Neutral-C", "Neutral-D", "Neutral-E",
+		"Neutral-F", "Neutral-G", "Neutral-H", "Neutral-I", "Spawn-J",
+	}
+	var zones []template_model.Zone
+	var connections []template_model.Connection
+	for index, name := range names {
+		zones = append(zones, positionedZone(name, 0.05+0.1*float64(index), 0.42+0.17*float64(index%2)))
+		if index > 0 {
+			connections = append(connections, directConnection(names[index-1], name))
+		}
+	}
+
+	// Act
+	layout := service.BuildPreviewLayout(templateWith(zones, connections), config.TopologyRandom, layoutSide)
+
+	// Assert
+	assert.Equal(t, uint64(0x404168c2bf605bfe), math.Float64bits(layout.ZoneRadius))
+}
+
+func TestWhenFixedGeometryZonesAreSpreadUnevenly_KeepsItsRecordedPositions(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	service := preview_service.NewPreviewLayoutService(zone_services.NewZoneTierService())
+	zones := []template_model.Zone{
+		positionedZone("Spawn-A", 0.08, 0.21),
+		positionedZone("Spawn-B", 0.77, 0.13),
+		positionedZone("Neutral-C", 0.5, 0.5),
+		positionedZone("Neutral-D", 0.31, 0.92),
+		positionedZone("Neutral-E", 0.69, 0.64),
+	}
+
+	// Act
+	layout := service.BuildPreviewLayout(templateWith(zones, nil), config.TopologySquare, layoutSide)
+
+	// Assert
+	assert.Equal(t, "479beb3bfafcb799e1cbcc8fa24914b01667d373297a2d8a2d14ffb80184bd19",
+		test_helpers.PositionFingerprint(layout.Positions))
+}
+
+// Every zone shares one row, so the bounding box has no height and only its width
+// decides the scale.
+func TestWhenFixedGeometryZonesShareOneRow_KeepsItsRecordedPositions(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	service := preview_service.NewPreviewLayoutService(zone_services.NewZoneTierService())
+	zones := []template_model.Zone{
+		positionedZone("Spawn-A", 0.15, 0.4),
+		positionedZone("Spawn-B", 0.85, 0.4),
+		positionedZone("Neutral-C", 0.43, 0.4),
+	}
+
+	// Act
+	layout := service.BuildPreviewLayout(templateWith(zones, nil), config.TopologySquare, layoutSide)
+
+	// Assert
+	assert.Equal(t, "d2b9b18c0ffb57b0740db7c34dbcdf9e4028628eee33fba505295940f0b0ba34",
+		test_helpers.PositionFingerprint(layout.Positions))
+}
+
+// The third zone sits exactly on the only connection line and nothing pushes it away
+// first, so it is moved along the line's clockwise normal.
+func TestWhenAScatterZoneSitsExactlyOnTheOnlyConnectionLine_KeepsItsRecordedPositions(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	service := preview_service.NewPreviewLayoutService(zone_services.NewZoneTierService())
+	zones := []template_model.Zone{
+		positionedZone("Spawn-A", 0.1, 0.5),
+		positionedZone("Spawn-B", 0.9, 0.5),
+		positionedZone("Neutral-C", 0.5, 0.5),
+	}
+	connections := []template_model.Connection{directConnection("Spawn-A", "Spawn-B")}
+
+	// Act
+	layout := service.BuildPreviewLayout(templateWith(zones, connections), config.TopologyRandom, 600)
+
+	// Assert
+	assert.Equal(t, "d656ae0eeeb36bbd4ea1de974535e3b5ed581e4faa3986cfa4508f36269af666",
+		test_helpers.PositionFingerprint(layout.Positions))
 }

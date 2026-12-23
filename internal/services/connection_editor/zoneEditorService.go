@@ -193,13 +193,13 @@ func (this *ZoneEditorService) RemoveZone(
 // that maximizes the distance to the occupied positions.
 func (this *ZoneEditorService) FindOpenPosition(occupied []data.Vec2[float64]) data.Vec2[float64] {
 	const gridSteps = 7
+	gridOrigin := data.NewVec2(0.1, 0.1)
 	best := data.NewVec2(0.5, 0.5)
 	bestScore := -1.0
 	for row := range gridSteps {
 		for col := range gridSteps {
-			candidate := data.NewVec2(
-				0.1+0.8*float64(col)/float64(gridSteps-1),
-				0.1+0.8*float64(row)/float64(gridSteps-1))
+			candidate := gridOrigin.Add(
+				data.NewVec2(float64(col), float64(row)).MultiplyScalar(0.8).DivideScalar(float64(gridSteps - 1)))
 			score := math.MaxFloat64
 			for _, position := range occupied {
 				score = math.Min(score, candidate.Subtract(position).Distance())

@@ -59,11 +59,6 @@ After adding Template model:
 
 ---
 
-Check all of the places where `data.Vec2` is used and update the code to use Vec2 methods instead
-of making calculations manually, like `positionAngle` and `FindOpenPosition`.
-
----
-
 ## New Backlog items
 
 Need to check this repo [Olden Era Maps](https://github.com/embrisa/OldenEraMaps/tree/main) to

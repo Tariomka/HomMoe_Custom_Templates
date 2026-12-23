@@ -1,57 +1,96 @@
-# Carry-forward: Batches A–O are CLOSED; Batch P (review §4.1, Vec2 audit) is next
+# Carry-forward: Batches A–O are CLOSED; Batch P is implemented and awaits the owner's commit
 
-Date: 2026-12-21.
+Date: 2026-12-22.
 
-Nothing is in progress. Batch O is owner-reviewed and committed (`36d5854`, "Phases complete")
-on `AD/service_renaming_work`, which is in sync with its origin branch and two commits ahead of
-`master` (`d188aa9`). After that commit the owner asked for a documentation cleanup, which is
-the only uncommitted work (documents only, nothing staged).
+Batch P (review §4.1, owner request O20, the `data.Vec2` audit) is implemented, verified and
+independently reviewed. It sits **uncommitted** in the working tree of `AD/vector_arithmetics`
+(HEAD `c80b254d`), nothing staged. The owner reviews and commits. After that the review has no
+open item left.
 
 Durable records, in order of authority: [AGENTS.md](../AGENTS.md), the
 [review](backlog/review-gpt-6-astra-09-07.md) (one self-contained section per finding, one row
 per batch in §9, the owner validation queue in §10),
 [owner_findings.md](backlog/owner_findings.md) (the owner's open backlog) and
-[test_observations.md](backlog/test_observations.md). Finished plans and reports are deleted
-once their work lands; this file carries what a new session needs and nothing else.
+[test_observations.md](backlog/test_observations.md). The Batch P plan
+(`.agent/plans/batch-p-vec2-audit.md`, untracked) stays until the owner has committed; every
+decision it holds is repeated here and in review §4.1.
 
 ## 1. Session goal
 
-**This session (2026-12-21, complete):** Batch O (review §2.8 and §2.10) from the question
-round to the owner's commit, then the `.agent` cleanup the owner asked for.
+**This session (2026-12-22, complete):** Batch P from the inventory to the final gate: replace
+handwritten vector arithmetic in permitted production code with `data.Vec2` operations,
+behaviour and numbers preserved.
 
-**Next session:** Batch P (review §4.1, owner request O20): audit production `data.Vec2`
-usage and replace handwritten vector arithmetic with equivalent `Vec2` operations. Nothing is
-inventoried, asked or planned yet. Start at §9.
+**Next session:** whatever the owner's review of Batch P raises, then the owner's separate
+request for this branch: a readability rework of
+[zoneEditorGeometryService.go](../internal/services/connection_editor/zoneEditorGeometryService.go)
+(§9). **Remind the owner of that request first.**
 
 ## 2. Fixes applied
 
-Batch O fixed no bug; it was two behaviour-preserving changes. Two corrections came with it:
+Batch P fixed no bug; it is a behaviour-preserving refactor. Two things were corrected on the
+way:
 
-- [topologyConnectionService.go](../internal/services/template_generator/providers/topology/base/topologyConnectionService.go):
-  the longer package qualifier pushed `NewTopologyConnectionService` past 120 columns; the
-  signature is wrapped in the house shape.
-- [review](backlog/review-gpt-6-astra-09-07.md): the foothold-road link of §1.10 pointed at
-  stale lines; it now points at `roadFactory.go#L78-L85` in the renamed package.
-
-The cleanup turned every link that pointed at a deleted plan or report into plain text (nine
-in the review, one of them dead since Batch K).
+- The plan's first benchmark procedure reported regressions between identical binaries. It was
+  replaced by pinned, interleaved rounds with allocation and instruction-count gates (§3).
+- The first implementation review found one new test that could not fail and six that did not
+  reach the line they were meant to guard. All were rewritten and each was shown to fail under
+  a temporary mutation of that line.
 
 ## 3. Features added / changed
 
-### Batch O (committed in `36d5854`)
+### Batch P (uncommitted)
 
-- **§2.8.** The zone services live in
-  [internal/services/zone_services](../internal/services/zone_services); their contracts are
-  nested in `zone_services/zone_service_interfaces`; `utils` kept its name. Importers use no
-  alias. Mirrored tests: `test/unit/internal/services/zone_services/`.
-- **§2.10.** [GeneratorConfig.GetNeutralMandatoryContent](../internal/models/config/generatorConfig.go)
-  replaces the provider's private lookup. It lends the configured rows (Highest is the Hub
-  rows, an unknown or out-of-range quality is nil); callers clone before changing anything.
-- Seven dedicated test files for public methods of `castleFactory.go` and `generatorConfig.go`
-  that had none, plus one for the new lookup.
-- No behaviour, output, golden, hash or allow-list changed. Coverage stayed at exactly
-  6312 / 8628 statements.
-
+- **New in [vec2.go](../internal/helpers/data/vec2.go):** `Angle()` (`math.Atan2(Y, X)`),
+  `Vec2FromPolar(angle, radius)`, `Min(other)`, `Max(other)` (builtin `min` / `max` per
+  component), `Clamp(lowest, highest)` (scalar bounds), `ChebyshevLength()`.
+- **39 call sites in 22 production files** use vector operations now. Existing methods:
+  `CalculatePointTowards`, the zone-drag dead zone, the dashed-line segment length, the scatter
+  nudge normal (`RotateClockwise`), `nearestIndexInRange`, the asset fitter,
+  `ensureManualPositions`, the Delaunay orientation and span, `fitToCanvas`, the balanced
+  cluster `createPositions`, the per-pixel sampling in `drawAsset` and
+  `calculateBilinearInterpolation`, the background size ratio, the edge label point
+  (`GetVectorOnQuadraticBezierCurve` at 0.5), the `FindOpenPosition` grid candidate. New
+  methods: `positionAngle`, `sortTiersByAngle`, every polar placement (`circlePoint`,
+  `buildPetal`, hub interiors, ring / hub / spoke / balanced-ring points,
+  `CreatePositionsFromPlans`), `GetPositionBounds`, `getMinMaxPositions`, the drag and add-zone
+  clamp, `drawLine`, the hexagon-cap vertices. `canvasMetrics` holds one `center` vector; its
+  `center()` method and `cx` / `cy` are gone.
+- **Equivalence contract (owner-accepted):** bit-identical for every input that produces no
+  NaN in the old code, on `windows/amd64` and `linux/amd64` at the default `GOAMD64=v1`.
+  Outside it, measured and shown to the owner:
+  - a NaN input changes a value in `getMinMaxPositions` (the old comparisons skipped it) and
+    in the asset-fitter deviation (`math.Max(+Inf, NaN)` is `+Inf`, builtin `max` gives NaN);
+    elsewhere only the payload bits of the NaN differ;
+  - `+0` meeting `-0` in `getMinMaxPositions` now returns `-0` (same canvas coordinate for a
+    positive side);
+  - with `GOAMD64=v3` or on arm64 the compiler may fuse multiply-add differently once a product
+    sits behind `Vec2FromPolar`. Not built, not shipped, nothing claimed.
+- **Left as they are, with reasons:** the shared curve builder (already vectorised);
+  `Vec2[int]` as an index pair; `SnapPosition`, `snapAxis`, `otherZoneGuides` (the owner's
+  separate rework); `squarePerimeterPoint`, `evenChainCircumradius`, the Delaunay determinant;
+  the three super-triangle points (a vector form would turn `-0` into `+0`); width and height
+  in `drawAsset`; `elenInv` in `nudgeZonesOffEdge` (needs a tolerance, declined);
+  `image.Point`, `f32.Point` and layout-constraint math in `app/gui`.
+- **Proof that no number changed:**
+  - HEAD was exported with `git archive` and the current test tree laid over it: the whole unit
+    suite and the new GUI cases pass on the old production code and on the new;
+  - a snapshot of 189,817 lines of public output (preview layouts, generated positions, editor
+    geometry, canvas hashes) is byte-identical between the old export and the working tree;
+  - an old-against-new harness over 32 expressions (39 sites), 1 to 4 million inputs each,
+    found no difference inside the contract;
+  - no generator hash, golden or PNG expectation moved; `GeneratorOutputVersion` unchanged.
+- **Performance:** allocs/op identical on every benchmark case. The fitted raster cases carry
+  16 B/op more (the fitter closure captures the centre point; no extra allocation). Compiled
+  size: `drawLine`, `drawDashedLine`, `nudgeZonesOffEdge` unchanged, `drawAsset` 217 to 224
+  instructions, the bilinear sampler 173 to 177, `fitToCanvas` 206 to 214. Timing, eight
+  interleaved rounds: median ratio 1.003 over 18 raster cases, 0.999 over 12 fixed scatter
+  cases. **Limit:** this laptop cannot resolve less than a few percent (identical binaries
+  differed by 10 to 20% on the generation benchmark).
+- **Benchmark:** `BenchmarkPreviewGeneratorService_CreatePreviewImage` gained six cases with
+  zone artwork (`ArenaRoaded_32`, `ZonesInterior_24`, `ZonesFitted_24`, `ZonesFittedShrunk_24`,
+  `ZonesFittedEnlarged_24`, `ZonesFittedDirectRoaded_24_32`); before, it never reached
+  `drawAsset`.
 ### Settled behavior that must stay preserved
 
 Roads and connections:
@@ -81,7 +120,7 @@ Rendering and editor:
 - PNG roadless strokes apply 50% once per edge through one reusable local mask; the opaque
   raster path, dashes and clipping are unchanged.
 - The shared curve builder is the single source of curves for the editor, the Preview and the
-  PNG. No per-renderer curve math. **Batch P must respect this.**
+  PNG. No per-renderer curve math.
 - Hit tests resolve against the live connection list.
 - The graph cache keeps its own dirty flag: never fold it into `geometryDirty`, which hit
   tests clear mid-input. Any edit that replaces the zone or connection lists calls
@@ -133,80 +172,98 @@ Architecture:
   LF; the release tag reaches the shell only through `env` after validation.
 - New template fields of the 2026-12 game data are carried by the entity, the model and the
   mapper, but are neither generated nor editable. `ContentPool` stays a free-form map.
-
 ## 4. File modifications
 
-**Batch O (committed in `36d5854`):** 55 files moved (`internal/services/zones/**` and
-`test/unit/internal/services/zones/**` to their `zone_services` paths), 62 Go files edited in
-place (importers, the regenerated `wire_gen.go`, three mock comments, `generatorConfig.go`),
-8 test files created, and `AGENTS.md`, `README.md` and the three backlog documents updated.
+All uncommitted, nothing staged. `git diff --shortstat HEAD`: production 22 files (+117 / -135),
+tests 18 files (+964 / -4), plus 11 new files.
 
-**Cleanup (uncommitted):**
+**Production (22, edited):**
+`internal/helpers/data/vec2.go` (six operations), `internal/helpers/math.go`,
+`internal/helpers/geometry_helpers/{delaunayTriangulation,positionBounds}.go`,
+`internal/services/asset_provider/assetProvider.go`,
+`internal/services/connection_editor/{zoneEditorGeometryService,zoneEditorService}.go`,
+`internal/services/preview_service/{assetFitter,layoutBalancedRings,layoutGeometry,layoutRingHub,layoutScatter,previewGeneratorService}.go`,
+`internal/services/template_generator/providers/topology/{geoHubGeometry,geometricHubLayout,geometricTopology,geometryHelpers}.go`,
+`.../topology/position_layout/positionLayoutService.go`,
+`.../topology/tournament_variant/balancedClusterService.go`,
+`app/gui/dialogs/{zoneEditorCanvas,zoneEditorDialog,zoneEditorInteractionState}.go`.
 
-- Deleted: `.agent/plans/batch-m-persistence-format.md`,
-  `.agent/plans/batch-n-panel-state-organization.md`,
-  `.agent/plans/batch-o-naming-and-lookup.md`,
-  `.agent/investigations/batch-l-compact-state.md` (both folders are now gone; AGENTS.md §4.8
-  recreates `.agent/plans/` with the next plan). All four remain in Git up to `36d5854`.
-- Edited: [review](backlog/review-gpt-6-astra-09-07.md) (one current progress paragraph
-  instead of five, links to deleted documents turned into plain text, Batch O recorded as
-  committed), [owner_findings.md](backlog/owner_findings.md) (nine delivered entries removed),
-  this file (rewritten, about 2,100 lines down to under 400).
-- Gitignored `.agent/memories/`: 747 MB of per-batch scratch deleted. What stays is the
-  eight note files, `tools/` (`coverage-summary.ps1`, `gate.ps1`, `manifest/`) and
-  `template-schema/` (`new-template-fields.md` with its two checker programs).
+**Test helpers (2, new):** `test/test_helpers/positionBits.go` (`PositionBits`,
+`PositionBitsByName`, `PositionFingerprint`), `test/test_helpers/generatorPositions.go`.
+
+**Tests (8 new, 18 edited):** see §5.
+
+**Documents:** [review](backlog/review-gpt-6-astra-09-07.md) (§4.1 marked fixed with a
+self-contained resolution, the Batch P row of §9, the progress paragraph),
+[owner_findings.md](backlog/owner_findings.md) (the Vec2 entry removed), this file
+(rewritten), `.agent/plans/batch-p-vec2-audit.md` (new, untracked).
+
+**Gitignored `.agent/memories/`:** `tooling-and-shell.md` (coverage figures, benchmark method,
+the old-tree technique), `settled-decisions.md` (Batch P), and the scratch folder `batch-p/`
+(about 460 MB: old-tree export, snapshot and harness programs, benchmark binaries and
+outputs). **Delete `batch-p/` once the owner has committed.**
 
 ## 5. Tests added or updated
 
-**Batch O:** `getNeutralMandatoryContent_test.go`, `isTournamentMode_test.go`,
-`isCityHoldMode_test.go`, `isSingleHeroMode_test.go`, `getHeroSettings_test.go`,
-`getGameEndConditions_test.go` (under `test/unit/internal/models/config/generatorConfig/`),
-`createPlayerSpawnCastle_test.go` and `createAbandonedOutposts_test.go` (under
-`test/unit/internal/services/zone_services/castleFactory/`). The 39 mirrored zone tests moved
-with the package.
+**New files** under `test/unit/internal/helpers/data/vec2/`: `angle_test.go`,
+`vec2FromPolar_test.go`, `min_test.go`, `max_test.go`, `clamp_test.go`,
+`chebyshevLength_test.go`, and `distance_test.go`, `rotateClockwise_test.go` for the two
+existing methods that had none.
 
-**Last full run (2026-12-21, Windows/amd64, Go 1.27.5, golangci-lint 2.14.0, on the tree that
-became `36d5854`), all green:**
+**Extended** (exact assertions; a scalar formula as the oracle where one can be written out, a
+recorded fingerprint of every coordinate bit or a canvas hash where it cannot):
+`calculatePointTowards_test.go`, `getPositionBounds_test.go`,
+`createDelaunayTriangulation_test.go`, `findOpenPosition_test.go`, `buildGeometry_test.go`,
+`buildPreviewLayout_test.go` (ring, hub, multi-hub, balanced rings, scatter, fixed),
+`createPreviewImage_test.go`, `drawPlayerZone_test.go`, `drawBackground_test.go`,
+`assetProvider/common_test.go`, `createPositionsFromPlans_test.go`,
+`createClusterVariant_test.go`, `squareTopology` (test and common), `geometricTopology`,
+`geometricHubTopology`. GUI: four serial data assertions in
+`test/integration/gui/zoneEditorPointer_integration_test.go`. Benchmark:
+`test/performance/preview_raster_test.go`.
+
+Float vectors are compared by bit pattern (`test_helpers.PositionBits`): plain equality treats
+`+0` and `-0` as the same value.
+
+**Last full run (2026-12-22, Windows/amd64, Go 1.27.5, `GOAMD64=v1`, golangci-lint 2.14.0, on
+the final tree), all green:**
 
 - `go build ./...`, `go vet ./...`: exit 0.
-- `go test ./test/unit/... -count=1` with coverage: exit 0, **6312 / 8628 statements in 72
-  packages (73.1572%)**. Without the three panel packages: 6084 / 8123 (74.8984%).
-- `go test ./test/... -count=1`: exit 0.
-- `go test -tags=integration_test ./test/integration/... -count=1`: exit 0.
-- `go test -tags='integration_test,gui' ./test/integration/gui/... -count=1`: exit 0, no
-  `.failure` file.
-- `go run ./cmd/testlayoutcheck .`: passed. `golangci-lint run ./...`: 0 issues.
-  `wire diff ./internal/composition/...`: clean. `gofmt -l`: empty. `go mod tidy -diff`:
-  exit 0 in both modules.
+- `go test ./test/unit/... -count=1` with coverage: exit 0, **6309 / 8619 statements in 72
+  packages (73.1987%)**, 2310 uncovered. Baseline before the batch: 6312 / 8628 (73.1572%),
+  2316 uncovered.
+- `go test ./test/... -count=1`, `go test -tags=integration_test ./test/integration/...
+  -count=1`, `go test -tags='integration_test,gui' ./test/integration/gui/... -count=1`: exit
+  0, no `.failure` file.
+- `go run ./cmd/testlayoutcheck .`: passed. `golangci-lint run ./...`: 0 issues, exit 0.
+  `wire diff ./internal/composition/...`: clean. `gofmt -l`: empty. `go mod tidy -diff`: exit
+  0 in both modules.
 
-The cleanup touched no Go file, so nothing was rerun. Native Linux, Steam Deck and the race
-detector are unavailable on this machine; no in-game result is claimed.
+Native Linux, Steam Deck and the race detector are unavailable on this machine; no in-game
+result is claimed.
 
 ## 6. Git status snapshot
 
-Branch **`AD/service_renaming_work`**, HEAD **`36d5854`** ("Phases complete"), then `c4f41cd`
-("docs"), then `d188aa9` ("Panel state organization (#57)") which is `master` and
-`origin/master`. The branch equals `origin/AD/service_renaming_work` and is two commits ahead
-of `master`; whether a pull request exists was not checked.
+Branch **`AD/vector_arithmetics`**, HEAD **`c80b254d`** ("added dictionary word"), then
+`6cc3352c` ("fixing my own comment"), `2f10f647` ("Docs"), then `84cf91e6` ("Renamed zones to
+zone_services (#58)"), which is `master` and `origin/master`. The two newest commits are the
+owner's own, made while the session ran; neither touches Batch P.
 
-`git status --short --untracked-files=all` at the end of the session, all from the cleanup:
-
-```
- M .agent/backlog/owner_findings.md
- M .agent/backlog/review-gpt-6-astra-09-07.md
- M .agent/session-carry-forward.md
- D .agent/investigations/batch-l-compact-state.md
- D .agent/plans/batch-m-persistence-format.md
- D .agent/plans/batch-n-panel-state-organization.md
- D .agent/plans/batch-o-naming-and-lookup.md
-```
-
-Nothing staged. The assistant performed no Git mutation.
+`git status --short --untracked-files=all`: 43 modified files (22 production, 18 test, 2
+backlog documents, this file) and 11 untracked files (the plan, 2 test helpers, 8 `vec2` test
+files). **Nothing staged.** The assistant performed no Git
+mutation; `git archive` was used once to export HEAD into gitignored scratch.
 
 ## 7. Rejections / things the user declined
 
 Do not re-propose any of these.
 
+- **Batch P:** a numerical tolerance anywhere (so `elenInv` in `nudgeZonesOffEdge` stays);
+  keeping the scalar code at the four NaN-sensitive sites (the owner took the vector form with
+  the stated contract); a scratch-only benchmark for the asset loop (the owner had the zone
+  cases committed); gating on the `Random*` layout benchmark cases (they are informational).
+  The owner approved the plan as a whole, the extra sites A14 (`FindOpenPosition`), A15
+  (`DrawBackground` ratio) and B14 (hexagon-cap vertices) included.
 - **Batch O:** a sibling `internal/services/zone_service_interfaces` package (the owner chose
   nested); renaming `utils`; keeping the import alias; a gopls rename or file-by-file manual
   edits; a value receiver; touching the driver's `getNeutralContentRows`; a commit per phase;
@@ -241,7 +298,7 @@ Do not re-propose any of these.
 
 ## 8. Open questions and confirmed later scope
 
-**Review items still open:** §4.1 only (Batch P).
+**Review items still open:** none once Batch P is committed.
 
 **Owner validation queue (review §10, needs the game):** bonuses and bans taking effect
 in-game; hero-hire ban policy for FinalBattle and Lost Start Hero (source emits it only for
@@ -262,8 +319,7 @@ and GUI (notes for that work, local only: `.agent/memories/template-schema/new-t
 - `getTournamentRules_test.go` and `getGladiatorArenaRules_test.go` point the configuration
   at the `expected` value itself, so an implementation that overwrote it would still pass.
 - Files other than `castleFactory.go` and `generatorConfig.go` were not audited for public
-  methods without a dedicated test file. Seen while preparing Batch P: `Vec2.Distance` and
-  `Vec2.RotateClockwise` have none.
+  methods without a dedicated test file.
 - This checkout holds some LF-committed files with CRLF endings (the generator hash fixture,
   files under `data/`). Git reports no change; byte-level tools do.
 - `SaveState` and `UpdateTemplate` do not validate (programmatic bypass, no GUI path).
@@ -285,69 +341,60 @@ and GUI (notes for that work, local only: `.agent/memories/template-schema/new-t
 - The review still holds four links to source files that later batches removed
   (`manualZoneSave.go` twice, `getManualZones_test.go`, `webTopology.go`). They are evidence
   of the reviewed revision inside fixed findings and were left as they are.
+**Recorded during Batch P, not assigned:**
+
+- **Fractal with 8 players and 1 neutral zone is not reproducible.** Its components are
+  bridged through a distance tie and the chosen pair changes between runs (`Bridge-B-C` in one
+  run, `Bridge-G-H` in another). The generator hash guard pins 4 players and 6 neutrals and
+  does not see it. Manual edits stored as deltas against a fresh generation rely on that
+  generation being reproducible.
+- The timing gate of this machine cannot resolve less than a few percent. If the owner wants
+  certainty about the per-pixel loop, rerun the raster benchmark on a quiet desktop.
+- `Vec2FromPolar` is a plain function and does not inline (two trigonometric calls). All its
+  callers run once per zone.
 
 ## 9. Next recommended actions
 
-1. **Owner:** review and commit the cleanup; merge `AD/service_renaming_work`; create the
-   Batch P branch. The assistant never stages, commits, creates or switches branches.
-2. **Batch P, in AGENTS.md §3.1 order:** inventory, ask every open question, read the scope
-   back, write the plan to `.agent/plans/batch-p-<name>.md` (AGENTS.md §4.8), independent plan
-   review, owner approval, baseline, implement, final gate, implementation review, documents,
-   handoff. **No Go edit before the owner approves the plan.**
-3. Afterwards: the owner's backlog (§8).
-
-**Batch P starting point** (read [review §4.1](backlog/review-gpt-6-astra-09-07.md) first; it
-holds the approved scope and the verification list):
-
-- Scope: audit non-protected production `data.Vec2` usage; replace arithmetic only where an
-  existing operation is equivalent and clearer; record justified exclusions; add a method
-  only for concrete callers, with its own tests. The owner's own examples are `positionAngle`
-  and `FindOpenPosition`. No bulk rewrite, no protected tree, no generated code.
-- Quick count on `36d5854`, **not** a plan inventory: 28 production files outside
-  `internal/registry` and `internal/entities` name `data.Vec2` (68 occurrences), most in
-  `internal/helpers/geometry_helpers` (15), `internal/services/preview_service` (14),
-  `internal/models/preview` (9) and `internal/services/asset_provider` (7). About 16
-  production files do scalar `.X` / `.Y` arithmetic.
-- [vec2.go](../internal/helpers/data/vec2.go) is generic (`Vec2[T INumeric]`) and offers
-  `Add`, `Subtract`, `MultiplyComponent`, `MultiplyScalar`, `DivideComponent`,
-  `DivideScalar`, `SquaredLength`, `DotProduct`, `CrossProduct`, `Distance`,
-  `RotateClockwise`, `Transform`, `ToPoint`, `ToPointRounded`, `NewVec2`, `Vec2FromPoint`.
-- Questions to open with (add what the inventory raises): which packages are in scope (is
-  `app/gui` included); is the bar bit-identical results, or is a stated tolerance acceptable
-  anywhere; which new methods, if any, and their names; whether the shared curve builder and
-  the PNG rasterizer are in or out; which benchmarks decide "no slower" (generation,
-  `BenchmarkEditorWindow_TabCycling`, preview); plan shape and commit points; review model
-  (Batch N and O used GPT-6.3 Astra, AGENTS.md §3.4 names GPT-6.1 Sol).
-- Guards: no generator hash and no GUI golden may move (that is the proof of numerical
-  equivalence); the layering allow-lists; floating-point operation order where rounding
-  matters; zero-length and degenerate inputs; no new allocation on hot paths.
-- Baseline to beat: every suite green, lint 0, coverage **6312 / 8628**. Rerun it on the new
-  branch before the first edit.
+1. **Owner:** review the Batch P working tree and commit it. Nothing else is needed: no
+   generator version bump, no hash re-record, no golden update, no Wire regeneration. The
+   assistant never stages, commits, creates or switches branches.
+2. **After the commit:** delete `.agent/memories/batch-p/` and the plan
+   `.agent/plans/batch-p-vec2-audit.md`; in the review, add the commit hash to §4.1, the §9 row
+   and the progress paragraph.
+3. **Owner request for this same branch (remind him first):** a separate rework of
+   [zoneEditorGeometryService.go](../internal/services/connection_editor/zoneEditorGeometryService.go).
+   His words, in substance: `otherZoneGuides` should return `models.Positions`; `offsets`
+   should be a `Vec3` aliased the way `models.Position` aliases `Vec2`, or handled
+   equivalently, not a list of floats; and the arithmetic of the service should become more
+   readable in general. Nothing is inventoried or planned. Follow AGENTS.md §3.1: inventory,
+   questions, scope read back, plan in `.agent/plans/`, independent review (GPT-6.3 Astra),
+   owner approval, baseline, implement. Things to ask: whether the snap result must stay
+   bit-identical; whether an extra slice allocation in `snapAxis` is acceptable (the owner's
+   own comment in the code worries about it, and the snap runs per pointer event); the name
+   and home of the `Vec3` alias; whether `Vec3` gets methods. Reuse the Batch P method: exact
+   tests first, an export of HEAD as the old-code reference, mutation checks.
+4. Afterwards: the owner's backlog (§8).
 
 ## 10. Carry-forward prompt
 
 > Read [AGENTS.md](../AGENTS.md) first, then [this handoff](session-carry-forward.md). It is
 > self-contained.
 >
-> **Batches A–O are CLOSED.** Batch O (zone services renamed to
-> `internal/services/zone_services` with nested `zone_service_interfaces`, and the neutral
-> content lookup moved to `GeneratorConfig.GetNeutralMandatoryContent`) is committed as
-> `36d5854`. Never revisit or "improve" a closed batch.
+> **Batches A–O are CLOSED. Batch P (review §4.1, the `data.Vec2` audit) is implemented,
+> verified and reviewed, and was left uncommitted on `AD/vector_arithmetics` for the owner.**
+> Check `git status` and `git log` first: if the owner has committed it, never revisit or
+> "improve" it; if he has review comments, handle exactly those.
 >
-> **Start Batch P:** review §4.1 (owner request O20), the `data.Vec2` audit: replace
-> handwritten vector arithmetic with equivalent `Vec2` operations in permitted production
-> code, behaviour and numbers preserved. Nothing is planned yet. Follow AGENTS.md §3.1:
-> inventory, ask every open question, summarize, plan in `.agent/plans/`, independent review,
-> owner approval, baseline, and only then edit Go. §9 of the handoff holds the starting point,
-> the opening questions and the guards.
+> **First thing to say to the owner:** remind him of his separate request for this branch, the
+> readability rework of `internal/services/connection_editor/zoneEditorGeometryService.go`
+> (`otherZoneGuides` returning `models.Positions`, `offsets` as an aliased `Vec3`, clearer
+> arithmetic). Nothing is planned for it. Follow AGENTS.md §3.1: inventory, ask every open
+> question, summarize, plan in `.agent/plans/`, independent review, owner approval, baseline,
+> and only then edit Go. §9 of the handoff holds the starting questions.
 >
-> **Baseline:** every suite green, lint 0, `wire diff` clean, coverage **6312 / 8628
-> statements (73.1572%)**, which is the floor. Compare exact fractions.
->
-> **State:** check `git status` first. At the end of the last session the branch was
-> `AD/service_renaming_work` at `36d5854` with an uncommitted documentation cleanup (three
-> modified and four deleted files under `.agent`), nothing staged. The owner creates the
-> Batch P branch. Preserve the owner's state exactly.
+> **Baseline:** every suite green, lint 0, `wire diff` clean, coverage **6309 / 8619
+> statements (73.1987%)** with Batch P in the tree (6312 / 8628 without it). Compare exact
+> fractions and the uncovered count.
 >
 > **Hard rules (AGENTS.md §2), one line each:** never modify `data/`, the template schema or
 > the registry without the owner's explicit approval for that request; keep Windows and Linux
@@ -362,29 +409,32 @@ holds the approved scope and the verification list):
 >
 > **Traps:**
 >
-> - PowerShell 5.1 drops embedded double quotes passed to native commands, so a quoted
->   `git grep` pattern silently searches for something else: use the search tool or
->   `Select-String`. Quote flags such as `'-bench=.'` and `'-tags=integration_test,gui'`.
+> - PowerShell 5.1 drops embedded double quotes passed to native commands: use the search tool
+>   or `Select-String`. Quote flags such as `'-bench=.'` and `'-tags=integration_test,gui'`.
+>   `R` is an alias of `Invoke-History`: never name a helper function `R`.
 > - Never round-trip a `.go` or UTF-8 file through `Get-Content` / `Set-Content`; use the edit
->   tools or `[System.IO.File]` with UTF-8 without BOM. Run `gofmt -l` on new files.
-> - "0 issues." next to a typecheck error is not clean: check `$LASTEXITCODE`, and clear the
->   linter cache before believing an unexpected finding. A Go toolchain bump shifts the
->   coverage denominator.
-> - The formatter wraps long signatures in a shape this codebase does not use: format
->   explicit files (`golangci-lint fmt <file>`) and restore the house shape by hand.
->   `funcorder` wants private test helpers below the tests.
-> - Ignore the exit code of `wire gen`; trust `wire diff` and the diff of `wire_gen.go`.
+>   tools or `[System.IO.File]` with UTF-8 without BOM. A here-string drops its final newline:
+>   run `gofmt -l` on new and appended files.
+> - Tool calls issued in one batch do not see each other's results: an edit and a build in the
+>   same batch means the build ran on the old file.
+> - "0 issues." next to a typecheck error is not clean: check `$LASTEXITCODE`. Lint every new
+>   file before calling a phase done (`godoclint` wants `[math.Atan2]` in doc comments,
+>   `golines` rejects long recorded-hash lines; wrap by hand in the house shape).
+> - Ignore the exit code of `wire gen`; trust `wire diff`.
 > - Coverage profiles repeat blocks per test binary: dedupe by file and range keeping the
->   maximum count.
-> - Unstaged moves are invisible to plain `git diff`: use
->   `git status --short --untracked-files=all`, content-hash manifests per checkpoint and
->   `git diff --no-index` against an export of HEAD. `git mv` stages, so move with
+>   maximum count. A refactor that folds statements shrinks both numbers of the fraction.
+> - Unstaged moves are invisible to plain `git diff`; `git mv` stages, so move with
 >   `Move-Item`.
+> - Timing benchmarks on this laptop cannot resolve a few percent. Compile each state once,
+>   pin to the performance cores, interleave rounds, and gate on allocs/op, B/op and
+>   instruction counts.
+> - For an old-against-new proof without touching Git state: `git archive` HEAD into gitignored
+>   scratch, lay the current tests over it, run them there.
 > - Never keep a blanket GUI `-update`. Go 1.27 promoted-field literals stay flat.
 > - No Python on this machine (Node 22 is available). The owner's `air` watcher can wipe
->   `tmp/`: keep scratch under the gitignored `.agent/memories/<topic>/` and delete it when
->   the batch is committed. If `.agent/memories/` exists on this machine, read its notes and
->   reuse `tools/` (coverage summary, gate, manifest); if it does not, nothing in this handoff
+>   `tmp/`: keep scratch under the gitignored `.agent/memories/<topic>/` and delete it when the
+>   batch is committed. If `.agent/memories/` exists on this machine, read its notes and reuse
+>   `tools/` (coverage summary, gate, manifest); if it does not, nothing in this handoff
 >   depends on it.
 > - Native Linux, Steam Deck and the race detector are unavailable here. Claim no in-game
 >   result.
