@@ -106,8 +106,8 @@ func (this *ZoneEditorDialog) SnapDraggedPosition(pos models.Position) models.Po
 
 // SnapGuides reports the alignment guides the last snap produced.
 // ONLY FOR INTEGRATION TEST USE
-func (this *ZoneEditorDialog) SnapGuides() (x float64, xActive bool, y float64, yActive bool) {
-	return this.snapGuideX, this.snapGuideXActive, this.snapGuideY, this.snapGuideYActive
+func (this *ZoneEditorDialog) SnapGuides() (guide models.Position, xActive bool, yActive bool) {
+	return this.lastSnap.Guide, this.lastSnap.HasGuideX, this.lastSnap.HasGuideY
 }
 
 // SelectZone ONLY FOR INTEGRATION TEST USE

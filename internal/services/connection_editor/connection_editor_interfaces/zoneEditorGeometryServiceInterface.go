@@ -31,8 +31,7 @@ type IZoneEditorGeometryService interface {
 	GridStep(zoneRadius float64) float64
 
 	// SnapPosition nudges a dragged zone's center so its edges or center hold
-	// onto nearby alignment guides and grid lines. It never pulls from afar:
-	// only a position already within the hold distance sticks.
+	// onto nearby alignment guides and grid lines.
 	SnapPosition(
 		position models.Position,
 		positions map[string]models.Position,

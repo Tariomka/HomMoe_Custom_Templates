@@ -3,6 +3,7 @@ package performance_test
 import (
 	"image"
 	"math"
+	"strconv"
 	"testing"
 	"time"
 
@@ -17,11 +18,18 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/dtos"
 	"github.com/Tariomka/hommoe_custom_templates/internal/dtos/editor_state_dto"
 	"github.com/Tariomka/hommoe_custom_templates/internal/helpers/data"
+	"github.com/Tariomka/hommoe_custom_templates/internal/models"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/editor_state_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/connection_editor"
+	"github.com/Tariomka/hommoe_custom_templates/internal/services/preview_service"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/zone_services"
 	"github.com/stretchr/testify/require"
+)
+
+const (
+	snapBenchmarkZoneRadius  = 38.0
+	snapBenchmarkDraggedZone = "Dragged"
 )
 
 // BenchmarkZoneEditorHandler_DescribeZoneEditorGraph measures the graph
@@ -114,6 +122,29 @@ func BenchmarkZoneEditorDialog_IdleFrame(b *testing.B) {
 	}
 }
 
+// BenchmarkZoneEditorGeometryService_SnapPosition measures one snap of a dragged
+// zone, which the editor pays for on every pointer event of a drag.
+func BenchmarkZoneEditorGeometryService_SnapPosition(b *testing.B) {
+	service := connection_editor.NewZoneEditorGeometryService(
+		preview_service.NewPreviewLayoutService(zone_services.NewZoneTierService()))
+	dragged := data.NewVec2(63.0, 300.0)
+
+	for _, otherZoneCount := range []int{2, 8, 32} {
+		b.Run("OtherZones"+strconv.Itoa(otherZoneCount), func(b *testing.B) {
+			positions := newSnapPositions(otherZoneCount)
+
+			var result models.ZoneEditorSnapResult
+
+			b.ReportAllocs()
+			for b.Loop() {
+				result = service.SnapPosition(dragged, positions, snapBenchmarkZoneRadius, snapBenchmarkDraggedZone)
+			}
+
+			require.True(b, result.HasGuideX)
+		})
+	}
+}
+
 // zoneEditorGraphCase sizes one fixed zone-editor graph.
 type zoneEditorGraphCase struct {
 	name                string
@@ -177,4 +208,17 @@ func newZoneEditorGraphConnection(from, to template_model.Zone) template_model.C
 		To:             to.Name,
 		ConnectionType: "Direct",
 	}
+}
+
+// newSnapPositions spreads the other zones over fixed spots and lists the
+// dragged zone among them, as the editor does. The first zone sits 2.5 px off
+// the dragged one horizontally, so every case holds a guide.
+func newSnapPositions(otherZoneCount int) map[string]models.Position {
+	positions := make(map[string]models.Position, otherZoneCount+1)
+	positions[snapBenchmarkDraggedZone] = data.NewVec2(63.0, 300.0)
+	for index := range otherZoneCount {
+		positions["Zone"+strconv.Itoa(index)] = data.NewVec2(60.5+19.25*float64(index), 80.25+17.5*float64(index))
+	}
+
+	return positions
 }

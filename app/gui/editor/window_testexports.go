@@ -122,7 +122,7 @@ type IZoneEditorDialog interface {
 	DraggingZone() string
 	PendingConnectionSource() string
 	SnapEnabled() bool
-	SnapGuides() (x float64, xActive bool, y float64, yActive bool)
+	SnapGuides() (guide models.Position, xActive bool, yActive bool)
 	StatusHint() string
 	GuardPresetLabels() []string
 	SelectedGuardPresetLabel() string

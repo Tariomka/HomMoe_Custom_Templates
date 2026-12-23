@@ -77,6 +77,17 @@ func (this Vec2[T]) Clamp(lowest, highest T) Vec2[T] {
 	return this
 }
 
+// Round rounds both components to the nearest integer.
+func (this Vec2[T]) Round() Vec2[T] {
+	if IsIntegerType[T]() {
+		return this
+	}
+
+	this.X = T(math.Round(float64(this.X)))
+	this.Y = T(math.Round(float64(this.Y)))
+	return this
+}
+
 func (this Vec2[T]) SquaredLength() T { return this.X*this.X + this.Y*this.Y }
 
 func (this Vec2[T]) DotProduct(other Vec2[T]) T { return this.X*other.X + this.Y*other.Y }
