@@ -1,45 +1,106 @@
-# Carry-forward: Batches A–O are CLOSED; Batch P is implemented and awaits the owner's commit
+# Carry-forward: Batches A–P are CLOSED; the Gio mouse-drag pin awaits the owner's commit; the snap rework is scoped but not planned
 
-Date: 2026-12-22.
+Date: 2026-12-23.
 
-Batch P (review §4.1, owner request O20, the `data.Vec2` audit) is implemented, verified and
-independently reviewed. It sits **uncommitted** in the working tree of `AD/vector_arithmetics`
-(HEAD `c80b254d`), nothing staged. The owner reviews and commits. After that the review has no
-open item left.
+Batch P is committed by the owner (`10e5f0a7`). Two things happened after it on
+`AD/vector_arithmetics`:
+
+1. **Mouse-drag bug, fixed and uncommitted.** Mouse drags on a scaled Windows display were
+   broken by Gio `v0.10.3`. The repository now pins the upstream fix commit: one line in
+   `go.mod`, two in `go.sum`, nothing staged. The owner reviews and commits.
+2. **Snap rework of `zoneEditorGeometryService.go`, scoped, not planned.** The owner answered
+   the first question round (§3); no plan exists and no Go file was edited for it.
 
 Durable records, in order of authority: [AGENTS.md](../AGENTS.md), the
 [review](backlog/review-gpt-6-astra-09-07.md) (one self-contained section per finding, one row
 per batch in §9, the owner validation queue in §10),
 [owner_findings.md](backlog/owner_findings.md) (the owner's open backlog) and
-[test_observations.md](backlog/test_observations.md). The Batch P plan
-(`.agent/plans/batch-p-vec2-audit.md`, untracked) stays until the owner has committed; every
-decision it holds is repeated here and in review §4.1.
+[test_observations.md](backlog/test_observations.md). The plan of the mouse-drag fix
+([gio-mouse-drag-fix.md](plans/gio-mouse-drag-fix.md), untracked, all phases complete) stays
+until the owner has committed; everything it holds that matters later is repeated here.
 
 ## 1. Session goal
 
-**This session (2026-12-22, complete):** Batch P from the inventory to the final gate: replace
-handwritten vector arithmetic in permitted production code with `data.Vec2` operations,
-behaviour and numbers preserved.
+**This session (2026-12-23):** Batch P housekeeping after the owner's commit; the first
+question round of the snap rework; then, at the owner's request, finding and fixing the bug
+that made zones dragged with the mouse jump to the top-left of the editor canvas.
 
-**Next session:** whatever the owner's review of Batch P raises, then the owner's separate
-request for this branch: a readability rework of
-[zoneEditorGeometryService.go](../internal/services/connection_editor/zoneEditorGeometryService.go)
-(§9). **Remind the owner of that request first.**
+**Next session:** whatever the owner's review of the Gio pin raises, then the snap rework of
+[zoneEditorGeometryService.go](../internal/services/connection_editor/zoneEditorGeometryService.go):
+ask the remaining questions (§8), read the scope back, write the plan, have it reviewed, get
+the owner's approval, and only then edit Go.
 
 ## 2. Fixes applied
 
-Batch P fixed no bug; it is a behaviour-preserving refactor. Two things were corrected on the
-way:
+- **Mouse drags on a scaled Windows display** ([go.mod](../go.mod), [go.sum](../go.sum)).
+  Symptom: a zone pressed with the mouse jumps to the top-left of the canvas and follows the
+  cursor only far down-right; touch works; present on `master`, absent in `v0.3.9-alpha.3`.
+  Cause: Gio `v0.10.3` (brought in by #54) made only the window thread per-monitor DPI aware
+  and kept its `SetCapture` call on press, after which Windows delivers the positions between
+  press and release divided by the display scale. Fix: pin
+  `gioui.org v0.10.4-0.20261015042732-c170b581d523`, the upstream commit `c170b581`
+  ("rely on implicit pointer capture", Gio issue 710), which no tag contains yet.
+  - Measured with real mouse input at 175% scaling, in a window with no project code:
+    `v0.10.2` and the fix commit report every drag sample on the exact pixel; `v0.10.3` reports
+    a 20 px cursor step as 11 to 12 px and ends 458 px off. Press and release are exact in all
+    three.
+  - Taken from upstream, not measured: that the scaling is DPI virtualization switched on by
+    `SetCapture`. Touch was not probed; the owner reports it unaffected.
+  - By that mechanism every mouse drag in the application was affected, not only zones.
 
-- The plan's first benchmark procedure reported regressions between identical binaries. It was
-  replaced by pinned, interleaved rounds with allocation and instruction-count gates (§3).
-- The first implementation review found one new test that could not fail and six that did not
-  reach the line they were meant to guard. All were rewritten and each was shown to fail under
-  a temporary mutation of that line.
+Batch P fixed no bug; it is a behaviour-preserving refactor.
 
 ## 3. Features added / changed
 
-### Batch P (uncommitted)
+### Gio pin (uncommitted)
+
+- `gioui.org` moves from `v0.10.3` to `v0.10.4-0.20261015042732-c170b581d523`. Gio's own
+  requirements are identical at both versions, so no other module moves; `tools/go.mod` does
+  not depend on Gio.
+- Six upstream commits come with it: the capture fix, text segmentation by script, recovery
+  from a lost GPU device, an XKB compose fix (Linux), an Android fix, one test-only change.
+- **No golden moved** and no test changed. The gate is identical before and after (§5).
+- **Why no test caught it, and why none was added:** the GUI harness injects synthetic events
+  into an auxiliary `input.Router` and never enters Gio's Windows backend, headed mode
+  included; its drags are also all touch-sourced. Only real OS input reaches the code that
+  broke. The owner declined a regression test (§7).
+- **Dependabot:** the pseudo-version sorts above `v0.10.3` and below `v0.10.4`. Before
+  accepting a Gio update, confirm it contains `c170b581` and check a mouse drag on a scaled
+  display. A local probe exists for that on the owner's machine
+  (`go run ./.agent/memories/tools/dragprobe 3`, gitignored; it takes the real mouse for about
+  two seconds and must print `worstDragErrorPx=0.0` with `windowDpi` above 96).
+
+### Snap rework: decisions so far (owner, 2026-12-23; nothing planned or edited)
+
+Subject: `SnapPosition`, `otherZoneGuides` and `snapAxis` in
+[zoneEditorGeometryService.go](../internal/services/connection_editor/zoneEditorGeometryService.go).
+`HitTestNode`, `HitTestEdge` and `buildEdges` already use `Vec2` and stay.
+
+| Topic | Decision |
+| --- | --- |
+| Scope | The three snap functions **and** [ZoneEditorSnapResult](../internal/models/zoneEditorSnapResult.go) reshaped to one `Guide` position instead of `GuideX` / `GuideY`. The dialog, its test exports, the mocks and the tests follow. |
+| Equivalence | Last-bit differences are acceptable (unlike Batch P). |
+| Map-order tie | Fixed in this rework: on equal distance the lower coordinate wins. No sorting, no allocation. |
+| Pass shape | One pass over both axes. Guides as one preallocated `models.Positions`; each candidate compared as a vector, the best kept per axis. `snapAxis` is replaced. |
+| Offsets | **No `Vec3`.** One helper builds the three snap points of any zone (centre minus radius, centre, centre plus radius), used for the dragged zone and for the guides alike. |
+| New `Vec2` methods | Allowed where they pay off; names and uses are proposed in the plan and approved there. |
+| Benchmark | A GPU-free benchmark committed under `test/performance` (production API, no tag). Gate: allocs/op and B/op do not rise; timing is informational. |
+| Process | As Batch P: one plan, exact tests first with mutation checks, old against new on an export of HEAD, reviews on `gpt-6.3-astra`, one owner review at the end, the two inline "Probably can just be a Vec3" comments removed. |
+
+Measured on the current code (scratch test `.agent/memories/snap-rework/probe_test.go`,
+gitignored):
+
+- Allocations per `SnapPosition` call: 0 with 1 other zone, 2 with 2, 4 with 4, 6 with 8
+  (896 B/op, about 700 ns), 8 with 16, 10 with 32 (3970 B/op, about 2560 ns). They come from
+  the two guide slices growing by `append`.
+- The tie: zones at x = 300 and x = 308, radius 38, dragged centre at x = 304. Same input,
+  2000 calls: 1784 snapped to 300 and 216 to 308, because the guides are collected in map
+  order and the first of two equal distances wins.
+- Existing coverage of the snap: nine unit tests with `InDelta 1e-9`
+  (`test/unit/.../zoneEditorGeometryService/snapPosition_test.go`), three GUI tests, no
+  benchmark.
+
+### Batch P (committed by the owner as `10e5f0a7`)
 
 - **New in [vec2.go](../internal/helpers/data/vec2.go):** `Angle()` (`math.Atan2(Y, X)`),
   `Vec2FromPolar(angle, radius)`, `Min(other)`, `Max(other)` (builtin `min` / `max` per
@@ -174,8 +235,28 @@ Architecture:
   mapper, but are neither generated nor editable. `ContentPool` stays a free-form map.
 ## 4. File modifications
 
-All uncommitted, nothing staged. `git diff --shortstat HEAD`: production 22 files (+117 / -135),
-tests 18 files (+964 / -4), plus 11 new files.
+**This session, uncommitted, nothing staged:**
+
+- [go.mod](../go.mod): the `gioui.org` requirement (1 line).
+- [go.sum](../go.sum): its two checksum lines.
+- [plans/gio-mouse-drag-fix.md](plans/gio-mouse-drag-fix.md): new, untracked; findings,
+  decisions, review, all four phases complete, deployment steps.
+- [review](backlog/review-gpt-6-astra-09-07.md): the Batch P commit hash `10e5f0a7` in the
+  progress paragraph, in §4.1 and in the §9 row.
+- `.agent/plans/batch-p-vec2-audit.md`: deleted (it was tracked by `10e5f0a7`, so it shows as
+  an unstaged deletion).
+- This file: rewritten.
+
+No Go file, test, golden or data file was touched.
+
+**Gitignored `.agent/memories/` (this machine only):** `gui-and-tests.md` (the Gio defect, the
+check for future Gio bumps, the harness bypassing the OS backend), `tooling-and-shell.md`
+(coverage figure), `settled-decisions.md` (the decisions of this session),
+`tools/dragprobe/main.go` (the real-input probe, kept), `mouse-drag/` (probe results and three
+gate logs, 192 KB: **delete once the owner has committed the pin**), `snap-rework/` (one
+scratch test with the measurements of §3: keep until the snap rework is committed).
+
+**Batch P, committed in `10e5f0a7`, for reference:**
 
 **Production (22, edited):**
 `internal/helpers/data/vec2.go` (six operations), `internal/helpers/math.go`,
@@ -193,17 +274,10 @@ tests 18 files (+964 / -4), plus 11 new files.
 
 **Tests (8 new, 18 edited):** see §5.
 
-**Documents:** [review](backlog/review-gpt-6-astra-09-07.md) (§4.1 marked fixed with a
-self-contained resolution, the Batch P row of §9, the progress paragraph),
-[owner_findings.md](backlog/owner_findings.md) (the Vec2 entry removed), this file
-(rewritten), `.agent/plans/batch-p-vec2-audit.md` (new, untracked).
-
-**Gitignored `.agent/memories/`:** `tooling-and-shell.md` (coverage figures, benchmark method,
-the old-tree technique), `settled-decisions.md` (Batch P), and the scratch folder `batch-p/`
-(about 460 MB: old-tree export, snapshot and harness programs, benchmark binaries and
-outputs). **Delete `batch-p/` once the owner has committed.**
-
 ## 5. Tests added or updated
+
+**This session: none.** The Gio pin changes no project code, and the owner declined a
+regression test for it (§7). The lists below are Batch P's, committed in `10e5f0a7`.
 
 **New files** under `test/unit/internal/helpers/data/vec2/`: `angle_test.go`,
 `vec2FromPolar_test.go`, `min_test.go`, `max_test.go`, `clamp_test.go`,
@@ -225,13 +299,15 @@ recorded fingerprint of every coordinate bit or a canvas hash where it cannot):
 Float vectors are compared by bit pattern (`test_helpers.PositionBits`): plain equality treats
 `+0` and `-0` as the same value.
 
-**Last full run (2026-12-22, Windows/amd64, Go 1.27.5, `GOAMD64=v1`, golangci-lint 2.14.0, on
-the final tree), all green:**
+**Last full run (2026-12-23, Windows/amd64, Go 1.27.5, `GOAMD64=v1`, golangci-lint 2.14.0, on
+the tree with the Gio pin), all green and identical to the baseline taken at `10e5f0a7` the
+same hour:**
 
 - `go build ./...`, `go vet ./...`: exit 0.
-- `go test ./test/unit/... -count=1` with coverage: exit 0, **6309 / 8619 statements in 72
-  packages (73.1987%)**, 2310 uncovered. Baseline before the batch: 6312 / 8628 (73.1572%),
-  2316 uncovered.
+- `go test ./test/unit/... -count=1` with coverage: exit 0, **6309 / 8617 statements in 72
+  packages (73.2157%)**, 2308 uncovered, before and after the pin. The handoff of 2026-12-22
+  said 6309 / 8619: the owner's commit differs slightly from the tree measured then. 8617 is
+  the figure to compare against.
 - `go test ./test/... -count=1`, `go test -tags=integration_test ./test/integration/...
   -count=1`, `go test -tags='integration_test,gui' ./test/integration/gui/... -count=1`: exit
   0, no `.failure` file.
@@ -240,24 +316,43 @@ the final tree), all green:**
   0 in both modules.
 
 Native Linux, Steam Deck and the race detector are unavailable on this machine; no in-game
-result is claimed.
+result is claimed. The application itself was not driven with a real mouse after the pin: the
+owner declined a second probe run and checks the drag by hand. The pin changes XKB compose
+handling on Linux, so the Ubuntu job on the pull request is the Linux check.
 
 ## 6. Git status snapshot
 
-Branch **`AD/vector_arithmetics`**, HEAD **`c80b254d`** ("added dictionary word"), then
-`6cc3352c` ("fixing my own comment"), `2f10f647` ("Docs"), then `84cf91e6` ("Renamed zones to
-zone_services (#58)"), which is `master` and `origin/master`. The two newest commits are the
-owner's own, made while the session ran; neither touches Batch P.
+Branch **`AD/vector_arithmetics`**, HEAD **`10e5f0a7`** ("updates for vector logic", Batch P,
+the owner's commit, level with `origin/AD/vector_arithmetics`), then `c80b254d`, `6cc3352c`,
+`2f10f647`, then `84cf91e6` ("Renamed zones to zone_services (#58)"), which is `master`.
 
-`git status --short --untracked-files=all`: 43 modified files (22 production, 18 test, 2
-backlog documents, this file) and 11 untracked files (the plan, 2 test helpers, 8 `vec2` test
-files). **Nothing staged.** The assistant performed no Git
-mutation; `git archive` was used once to export HEAD into gitignored scratch.
+`git status --short --untracked-files=all`:
+
+```
+ M .agent/backlog/review-gpt-6-astra-09-07.md
+ D .agent/plans/batch-p-vec2-audit.md
+ M .agent/session-carry-forward.md
+ M go.mod
+ M go.sum
+?? .agent/plans/gio-mouse-drag-fix.md
+```
+
+**Nothing staged.** The assistant performed no Git mutation; `git archive` was used once to
+export HEAD into gitignored scratch, since deleted.
 
 ## 7. Rejections / things the user declined
 
 Do not re-propose any of these.
 
+- **Gio mouse-drag fix (2026-12-23):** a regression test of any kind, the real-input one
+  included (the owner: "it was not caused by this project logic - it was purely a library bug
+  on a very specific environment"); staying on `v0.10.3` with a process-wide DPI override in a
+  Windows-only file; going back to `v0.10.2`; pinning Gio `main`; a second probe run after the
+  pin (the owner checks the drag himself).
+- **Snap rework (2026-12-23):** a `Vec3` for the offsets, with or without an alias or a new
+  method; keeping `snapAxis` per axis (with extracted arrays or with an axis selector); a
+  bit-identical contract; leaving the map-order tie alone or deferring it; keeping
+  `ZoneEditorSnapResult` as it is; a scratch-only benchmark.
 - **Batch P:** a numerical tolerance anywhere (so `elenInv` in `nudgeZonesOffEdge` stays);
   keeping the scalar code at the four NaN-sensitive sites (the owner took the vector form with
   the stated contract); a scratch-only benchmark for the asset loop (the owner had the zone
@@ -298,7 +393,17 @@ Do not re-propose any of these.
 
 ## 8. Open questions and confirmed later scope
 
-**Review items still open:** none once Batch P is committed.
+**Review items still open:** none.
+
+**Snap rework, still to ask before the plan** (the decisions already taken are in §3):
+
+- The new shape of `ZoneEditorSnapResult`: one `Guide` position is decided; how "no guide on
+  this axis" is expressed is not (two flags next to it is the obvious form).
+- Whether the dialog's snap state and the `SnapGuides()` test export take the same shape.
+- The tie rule's reach: it is decided for zone guides. The grid has no map-order problem (it
+  keeps the first of the dragged zone's three points); confirm it stays as it is.
+- The return type of the shared three-points helper, the names of any new `Vec2` method, and
+  the file name of the benchmark: propose them in the plan.
 
 **Owner validation queue (review §10, needs the game):** bonuses and bans taking effect
 in-game; hero-hire ban policy for FinalBattle and Lost Start Hero (source emits it only for
@@ -353,26 +458,34 @@ and GUI (notes for that work, local only: `.agent/memories/template-schema/new-t
 - `Vec2FromPolar` is a plain function and does not inline (two trigonometric calls). All its
   callers run once per zone.
 
+**Recorded during the Gio pin, not assigned:**
+
+- The GUI suite cannot see a platform input defect: it never enters Gio's OS backend, and its
+  drags are touch-sourced. This is a property of the harness, not a gap to close without the
+  owner asking.
+- The pin is to an untagged upstream commit. Dependabot will offer the next Gio tag; it is
+  expected to contain the fix, which has to be checked rather than assumed.
+- Linux was not built or run with the pinned Gio on this machine.
+
 ## 9. Next recommended actions
 
-1. **Owner:** review the Batch P working tree and commit it. Nothing else is needed: no
-   generator version bump, no hash re-record, no golden update, no Wire regeneration. The
-   assistant never stages, commits, creates or switches branches.
-2. **After the commit:** delete `.agent/memories/batch-p/` and the plan
-   `.agent/plans/batch-p-vec2-audit.md`; in the review, add the commit hash to §4.1, the §9 row
-   and the progress paragraph.
-3. **Owner request for this same branch (remind him first):** a separate rework of
-   [zoneEditorGeometryService.go](../internal/services/connection_editor/zoneEditorGeometryService.go).
-   His words, in substance: `otherZoneGuides` should return `models.Positions`; `offsets`
-   should be a `Vec3` aliased the way `models.Position` aliases `Vec2`, or handled
-   equivalently, not a list of floats; and the arithmetic of the service should become more
-   readable in general. Nothing is inventoried or planned. Follow AGENTS.md §3.1: inventory,
-   questions, scope read back, plan in `.agent/plans/`, independent review (GPT-6.3 Astra),
-   owner approval, baseline, implement. Things to ask: whether the snap result must stay
-   bit-identical; whether an extra slice allocation in `snapAxis` is acceptable (the owner's
-   own comment in the code worries about it, and the snap runs per pointer event); the name
-   and home of the `Vec3` alias; whether `Vec3` gets methods. Reuse the Batch P method: exact
-   tests first, an export of HEAD as the old-code reference, mutation checks.
+1. **Owner:** check the fix by hand (`go run .`, open the zone editor, drag a zone and a
+   scrollbar thumb with the mouse), then review and commit `go.mod` and `go.sum`. Nothing else
+   is needed: no test, no golden, no generator version bump, no Wire regeneration. On the pull
+   request the Ubuntu jobs must be green. The assistant never stages, commits, creates or
+   switches branches.
+2. **After that commit:** delete `.agent/memories/mouse-drag/` and the plan
+   `.agent/plans/gio-mouse-drag-fix.md`.
+3. **Snap rework of
+   [zoneEditorGeometryService.go](../internal/services/connection_editor/zoneEditorGeometryService.go)**
+   (same branch, its own plan). The first question round is answered (§3). Next: ask what is
+   left (§8), read the whole scope back, write the plan in `.agent/plans/`, have it reviewed on
+   `gpt-6.3-astra`, get the owner's approval, take the baseline, and only then edit Go. Reuse
+   the Batch P method: exact tests first, an export of HEAD as the old-code reference, mutation
+   checks. The reshaped `ZoneEditorSnapResult` reaches
+   [zoneEditorSnap.go](../app/gui/dialogs/zoneEditorSnap.go), `zoneEditorSnapState.go`, the
+   dialog's test exports, the handler and geometry-service mocks under `test/test_helpers`, and
+   the unit and GUI tests that read `GuideX` / `GuideY`.
 4. Afterwards: the owner's backlog (§8).
 
 ## 10. Carry-forward prompt
@@ -380,21 +493,24 @@ and GUI (notes for that work, local only: `.agent/memories/template-schema/new-t
 > Read [AGENTS.md](../AGENTS.md) first, then [this handoff](session-carry-forward.md). It is
 > self-contained.
 >
-> **Batches A–O are CLOSED. Batch P (review §4.1, the `data.Vec2` audit) is implemented,
-> verified and reviewed, and was left uncommitted on `AD/vector_arithmetics` for the owner.**
-> Check `git status` and `git log` first: if the owner has committed it, never revisit or
-> "improve" it; if he has review comments, handle exactly those.
+> **Batches A–P are CLOSED (Batch P is the owner's commit `10e5f0a7`). On
+> `AD/vector_arithmetics` one change waits uncommitted for the owner: the Gio pin that fixes
+> mouse drags on scaled Windows displays (`go.mod` one line, `go.sum` two).** Check
+> `git status` and `git log` first: if the owner has committed it, never revisit or "improve"
+> it, delete `.agent/memories/mouse-drag/` and `.agent/plans/gio-mouse-drag-fix.md`; if he has
+> review comments, handle exactly those. Never add a regression test for it: declined.
 >
-> **First thing to say to the owner:** remind him of his separate request for this branch, the
-> readability rework of `internal/services/connection_editor/zoneEditorGeometryService.go`
-> (`otherZoneGuides` returning `models.Positions`, `offsets` as an aliased `Vec3`, clearer
-> arithmetic). Nothing is planned for it. Follow AGENTS.md §3.1: inventory, ask every open
-> question, summarize, plan in `.agent/plans/`, independent review, owner approval, baseline,
-> and only then edit Go. §9 of the handoff holds the starting questions.
+> **Then the snap rework** of
+> `internal/services/connection_editor/zoneEditorGeometryService.go`. Its first question round
+> is answered (§3 of the handoff: one two-axis pass, guides as `models.Positions`, no `Vec3`,
+> `ZoneEditorSnapResult` reshaped to one `Guide` position, the map-order tie fixed, last-bit
+> differences accepted, a committed benchmark). No plan exists. Follow AGENTS.md §3.1: ask
+> what §8 lists as still open, read the whole scope back, plan in `.agent/plans/`, independent
+> review, owner approval, baseline, and only then edit Go.
 >
-> **Baseline:** every suite green, lint 0, `wire diff` clean, coverage **6309 / 8619
-> statements (73.1987%)** with Batch P in the tree (6312 / 8628 without it). Compare exact
-> fractions and the uncovered count.
+> **Baseline:** every suite green, lint 0, `wire diff` clean, coverage **6309 / 8617
+> statements (73.2157%)**, 2308 uncovered, at `10e5f0a7` and with the Gio pin alike. Compare
+> exact fractions and the uncovered count.
 >
 > **Hard rules (AGENTS.md §2), one line each:** never modify `data/`, the template schema or
 > the registry without the owner's explicit approval for that request; keep Windows and Linux
@@ -438,3 +554,6 @@ and GUI (notes for that work, local only: `.agent/memories/template-schema/new-t
 >   depends on it.
 > - Native Linux, Steam Deck and the race detector are unavailable here. Claim no in-game
 >   result.
+> - The GUI suite injects events into an auxiliary router and never enters Gio's OS backend: a
+>   green GUI run says nothing about real mouse or touch input. Anything that moves the real
+>   mouse (the local drag probe) needs the owner's consent each time.
