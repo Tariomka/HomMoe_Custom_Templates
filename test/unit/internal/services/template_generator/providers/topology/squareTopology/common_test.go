@@ -70,3 +70,31 @@ func directSpawnToSpawnNames(variant template_model.Variant, prefix string) []st
 	}
 	return names
 }
+
+// interiorZonesWithoutNearestSpoke treats the first perimeterCount zones as the
+// square's outline and returns every later zone that is not connected to the
+// outline zone nearest to it (smallest squared distance, first one on a tie).
+func interiorZonesWithoutNearestSpoke(variant template_model.Variant, perimeterCount int) []string {
+	connected := map[[2]string]bool{}
+	for _, connection := range variant.Connections {
+		connected[[2]string{connection.From, connection.To}] = true
+		connected[[2]string{connection.To, connection.From}] = true
+	}
+
+	var missing []string
+	for _, interior := range variant.Zones[perimeterCount:] {
+		nearest, nearestDistance := "", 0.0
+		for _, outline := range variant.Zones[:perimeterCount] {
+			deltaX := interior.GeneratorPosition.X - outline.GeneratorPosition.X
+			deltaY := interior.GeneratorPosition.Y - outline.GeneratorPosition.Y
+			distance := deltaX*deltaX + deltaY*deltaY
+			if nearest == "" || distance < nearestDistance {
+				nearest, nearestDistance = outline.Name, distance
+			}
+		}
+		if !connected[[2]string{interior.Name, nearest}] {
+			missing = append(missing, interior.Name+" -> "+nearest)
+		}
+	}
+	return missing
+}

@@ -134,14 +134,9 @@ func buildPetal(
 		*allLabels = append(*allLabels, neutralZones[planIndex].Label)
 		positions.Add(point)
 	}
-	createPosition := func(angle, radius float64) models.Position {
-		return data.NewVec2(
-			layoutCenter+math.Cos(angle)*radius,
-			layoutCenter+math.Sin(angle)*radius)
-	}
 
 	startPosition := data.NewVec2(layoutCenter, layoutCenter)
-	endPosition := createPosition(axis, tipRadius)
+	endPosition := circlePoint(axis, tipRadius)
 	leftCtrl := axis + bowAngle
 	rightCtrl := axis - bowAngle
 	leftCount := (len(plan) + 1) / 2
@@ -151,7 +146,7 @@ func buildPetal(
 	for index := 1; index <= leftCount; index++ {
 		t := float64(index) / float64(leftCount+1)
 		addNode(plan[index-1], helpers.GetVectorOnQuadraticBezierCurve(
-			startPosition, createPosition(leftCtrl, ctrlDist), endPosition, t))
+			startPosition, circlePoint(leftCtrl, ctrlDist), endPosition, t))
 	}
 	// Tip: the player zone, almost at the canvas edge.
 	playerIndex := len(*allLabels)
@@ -163,7 +158,7 @@ func buildPetal(
 		t := float64(index) / float64(rightCount+1)
 		addNode(plan[leftCount+rightCount-index],
 			helpers.GetVectorOnQuadraticBezierCurve(
-				startPosition, createPosition(rightCtrl, ctrlDist), endPosition, t))
+				startPosition, circlePoint(rightCtrl, ctrlDist), endPosition, t))
 	}
 
 	return petal{ring: ring, player: playerIndex}

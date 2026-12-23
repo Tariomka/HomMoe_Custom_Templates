@@ -18,6 +18,15 @@ const (
 	fixtureZoneRadius = 38.0
 )
 
+// Radii for the snap tests: the first two put the grid lines on whole pixels
+// (10 and 20 apart), the third is small enough for one guide to sit within
+// reach of two snap points of the dragged zone at once.
+const (
+	wholeStepRadius = 35.0
+	wideStepRadius  = 70.0
+	smallZoneRadius = 16.0
+)
+
 // newGeometryFixture builds the service over a preview layout stub that always
 // reports the given node positions, so the tests pin the curve math rather than
 // the node placement (which the preview layout service owns and tests).

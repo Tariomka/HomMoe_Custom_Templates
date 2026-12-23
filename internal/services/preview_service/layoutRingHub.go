@@ -59,13 +59,11 @@ func (this *PreviewLayoutService) layoutRingOrHub(
 		math.Min(ringRadius0, side/2.0-zoneRadius-metrics.margin))
 
 	if hubIdx >= 0 {
-		this.layout.Positions[zones[hubIdx].Name] = metrics.center()
+		this.layout.Positions[zones[hubIdx].Name] = metrics.center
 	}
 	for i, zoneIndex := range outer {
 		angle := -math.Pi/2.0 + float64(i)*2.0*math.Pi/float64(len(outer))
-		x := metrics.cx + math.Cos(angle)*ringRadius
-		y := metrics.cy + math.Sin(angle)*ringRadius
-		this.layout.Positions[zones[zoneIndex].Name] = data.NewVec2(x, y)
+		this.layout.Positions[zones[zoneIndex].Name] = metrics.center.Add(data.Vec2FromPolar(angle, ringRadius))
 	}
 }
 
@@ -124,12 +122,11 @@ func (this *PreviewLayoutService) layoutMultiHub(
 
 	for h, hubIndex := range hubIndices {
 		hubAngle := -math.Pi/2.0 + float64(h)*2.0*math.Pi/float64(numHubs)
-		hx, hy := metrics.cx, metrics.cy
+		hubCenter := metrics.center
 		if numHubs > 1 {
-			hx = metrics.cx + math.Cos(hubAngle)*hubRing
-			hy = metrics.cy + math.Sin(hubAngle)*hubRing
+			hubCenter = metrics.center.Add(data.Vec2FromPolar(hubAngle, hubRing))
 		}
-		this.layout.Positions[zones[hubIndex].Name] = data.NewVec2(hx, hy)
+		this.layout.Positions[zones[hubIndex].Name] = hubCenter
 
 		spokes := hubSpokes[zones[hubIndex].Name]
 		if len(spokes) == 0 {
@@ -141,15 +138,13 @@ func (this *PreviewLayoutService) layoutMultiHub(
 		}
 		for i, spokeIndex := range spokes {
 			angle := spokeBase + float64(i)*2.0*math.Pi/float64(len(spokes))
-			x := hx + math.Cos(angle)*spokeRing
-			y := hy + math.Sin(angle)*spokeRing
-			this.layout.Positions[zones[spokeIndex].Name] = data.NewVec2(x, y)
+			this.layout.Positions[zones[spokeIndex].Name] = hubCenter.Add(data.Vec2FromPolar(angle, spokeRing))
 		}
 	}
 	// Stragglers (e.g. cross-cluster zones) collapse to canvas center.
 	for _, zone := range zones {
 		if _, ok := this.layout.Positions[zone.Name]; !ok {
-			this.layout.Positions[zone.Name] = metrics.center()
+			this.layout.Positions[zone.Name] = metrics.center
 		}
 	}
 }

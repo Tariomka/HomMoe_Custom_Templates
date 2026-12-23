@@ -131,3 +131,28 @@ func TestWhenPositionsContainDuplicate_ReturnsNoInvalidIndexes(t *testing.T) {
 	}
 	assert.Zero(t, invalidCount)
 }
+
+// The fifth point sits inside the circumcircle of some candidate triangles and outside
+// others, in both winding orders, so a wrong circumcircle or orientation sign changes
+// the recorded edge set.
+func TestWhenFivePositionsIncludeNegativeCoordinates_ReturnsItsRecordedEdges(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	positions := []data.Vec2[float64]{
+		data.NewVec2(-0.6, -0.4),
+		data.NewVec2(0.7, -0.5),
+		data.NewVec2(0.9, 0.6),
+		data.NewVec2(-0.5, 0.8),
+		data.NewVec2(0.15, -0.05),
+	}
+	expected := []data.Vec2[int]{
+		data.NewVec2(0, 1), data.NewVec2(0, 3), data.NewVec2(0, 4), data.NewVec2(1, 2),
+		data.NewVec2(1, 4), data.NewVec2(2, 3), data.NewVec2(2, 4), data.NewVec2(3, 4),
+	}
+
+	// Act
+	edges := geometry_helpers.CreateDelaunayTriangulation(positions)
+
+	// Assert
+	assert.Equal(t, expected, edges)
+}

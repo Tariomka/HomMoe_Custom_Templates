@@ -37,3 +37,46 @@ func TestWhenCornerIsCrowded_PicksPositionAwayFromIt(t *testing.T) {
 	assert.Greater(t, position.X+position.Y, 1.0,
 		"the best spot should be far from the cluttered top-left corner")
 }
+
+func TestWhenBoardIsEmpty_ReturnsTheExactLastGridCorner(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	gridIndex, lastGridIndex := 6.0, 6.0
+	coordinate := 0.1 + 0.8*gridIndex/lastGridIndex
+	expected := data.NewVec2(coordinate, coordinate)
+
+	// Act
+	position := test_helpers.NewZoneEditorService().FindOpenPosition(nil)
+
+	// Assert
+	assert.Equal(t, test_helpers.PositionBits(expected), test_helpers.PositionBits(position))
+}
+
+func TestWhenEveryCornerIsOccupied_ReturnsTheExactCentralGridPoint(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	occupied := []data.Vec2[float64]{{X: 0.1, Y: 0.1}, {X: 0.9, Y: 0.1}, {X: 0.1, Y: 0.9}, {X: 0.9, Y: 0.9}}
+	gridIndex, lastGridIndex := 3.0, 6.0
+	coordinate := 0.1 + 0.8*gridIndex/lastGridIndex
+	expected := data.NewVec2(coordinate, coordinate)
+
+	// Act
+	position := test_helpers.NewZoneEditorService().FindOpenPosition(occupied)
+
+	// Assert
+	assert.Equal(t, test_helpers.PositionBits(expected), test_helpers.PositionBits(position))
+}
+
+func TestWhenOneColumnIsOccupied_ReturnsTheExactGridPointOnTheFarSide(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	occupied := []data.Vec2[float64]{{X: 0.1, Y: 0.2}, {X: 0.1, Y: 0.5}, {X: 0.1, Y: 0.8}}
+	column, row, lastGridIndex := 6.0, 2.0, 6.0
+	expected := data.NewVec2(0.1+0.8*column/lastGridIndex, 0.1+0.8*row/lastGridIndex)
+
+	// Act
+	position := test_helpers.NewZoneEditorService().FindOpenPosition(occupied)
+
+	// Assert
+	assert.Equal(t, test_helpers.PositionBits(expected), test_helpers.PositionBits(position))
+}

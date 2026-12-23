@@ -17,7 +17,8 @@ func CreateDelaunayTriangulation(positions []data.Vec2[float64]) []data.Vec2[int
 		return []data.Vec2[int]{data.NewVec2(0, 1)}
 	}
 	minimumPosition, maximumPosition := GetPositionBounds(positions)
-	delta := max(maximumPosition.X-minimumPosition.X, maximumPosition.Y-minimumPosition.Y) * 10
+	span := maximumPosition.Subtract(minimumPosition)
+	delta := max(span.X, span.Y) * 10
 
 	superPoints := make([]data.Vec2[float64], count+3)
 	copy(superPoints, positions)
@@ -143,6 +144,6 @@ func inCircumscribedCircle(triangle [3]data.Vec2[float64], point data.Vec2[float
 
 	// The determinant's sign flips with the triangle's winding order;
 	// multiply by the orientation so the test is winding-independent.
-	orientation := (deltaB.X-deltaA.X)*(deltaC.Y-deltaA.Y) - (deltaB.Y-deltaA.Y)*(deltaC.X-deltaA.X)
+	orientation := deltaB.Subtract(deltaA).CrossProduct(deltaC.Subtract(deltaA))
 	return determinant*orientation > 0
 }

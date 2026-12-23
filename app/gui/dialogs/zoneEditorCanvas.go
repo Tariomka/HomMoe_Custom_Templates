@@ -320,9 +320,7 @@ func (this *ZoneEditorDialog) moveDraggedZone(pos models.Position) {
 		return
 	}
 	pos = this.snapDraggedPosition(pos)
-	x := math.Min(math.Max(pos.X/float64(this.side), 0.04), 0.96)
-	y := math.Min(math.Max(pos.Y/float64(this.side), 0.04), 0.96)
-	zone.ManualPosition = new(data.NewVec2(x, y))
+	zone.ManualPosition = new(pos.DivideScalar(float64(this.side)).Clamp(0.04, 0.96))
 	this.geometryDirty = true
 }
 

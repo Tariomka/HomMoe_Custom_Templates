@@ -1,8 +1,6 @@
 package preview_service
 
 import (
-	"math"
-
 	"github.com/Tariomka/hommoe_custom_templates/internal/helpers/data"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/preview"
 )
@@ -16,6 +14,7 @@ type assetFitter func(data.Vec2[float64]) data.Vec2[float64]
 func newAssetFitter(zones []preview.Zone, scale float64) assetFitter {
 	const borderInset = 19.0
 	const center = canvasSize / 2
+	centerPoint := data.NewVec2(center, center)
 
 	fit := 1.0
 	for _, zone := range zones {
@@ -29,7 +28,7 @@ func newAssetFitter(zones []preview.Zone, scale float64) assetFitter {
 		}
 
 		// Chebyshev actualDeviation: the worse of the two axes.
-		actualDeviation := math.Max(math.Abs(zone.Center.X-center), math.Abs(zone.Center.Y-center))
+		actualDeviation := zone.Center.Subtract(centerPoint).ChebyshevLength()
 		if actualDeviation > allowedDeviation {
 			fit = min(fit, allowedDeviation/actualDeviation)
 		}
@@ -40,6 +39,6 @@ func newAssetFitter(zones []preview.Zone, scale float64) assetFitter {
 	}
 
 	return func(point data.Vec2[float64]) data.Vec2[float64] {
-		return data.NewVec2(center+(point.X-center)*fit, center+(point.Y-center)*fit)
+		return centerPoint.Add(point.Subtract(centerPoint).MultiplyScalar(fit))
 	}
 }

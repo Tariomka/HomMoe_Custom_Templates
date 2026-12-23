@@ -1,6 +1,8 @@
 package assetProvider_test
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"image"
 	"testing"
 
@@ -51,4 +53,10 @@ func renderArenaMarker(t *testing.T) *image.RGBA {
 	canvas := newCanvas()
 	mustNewProvider(t).DrawArenaMarker(canvas, data.NewVec2(canvasCenter, canvasCenter), spriteScale)
 	return canvas
+}
+
+// canvasHash fingerprints every pixel of the canvas.
+func canvasHash(canvas *image.RGBA) string {
+	sum := sha256.Sum256(canvas.Pix)
+	return hex.EncodeToString(sum[:])
 }

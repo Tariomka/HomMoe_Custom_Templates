@@ -53,13 +53,13 @@ func (this *ZoneEditorDialog) drawSnapGuides(gtx layout.Context) {
 	if this.zoneDragName == "" || !this.zoneDragMoved {
 		return
 	}
-	if this.snapGuideXActive {
-		guide := int(math.Round(this.snapGuideX))
+	if this.lastSnap.HasGuideX {
+		guide := int(math.Round(this.lastSnap.Guide.X))
 		line := clip.Rect{Min: image.Pt(guide, 0), Max: image.Pt(guide+1, this.side)}
 		paint.FillShape(gtx.Ops, themes.ColorsZoneEditor.SnapGuide, line.Op())
 	}
-	if this.snapGuideYActive {
-		guide := int(math.Round(this.snapGuideY))
+	if this.lastSnap.HasGuideY {
+		guide := int(math.Round(this.lastSnap.Guide.Y))
 		line := clip.Rect{Min: image.Pt(0, guide), Max: image.Pt(this.side, guide+1)}
 		paint.FillShape(gtx.Ops, themes.ColorsZoneEditor.SnapGuide, line.Op())
 	}
@@ -69,23 +69,16 @@ func (this *ZoneEditorDialog) drawSnapGuides(gtx layout.Context) {
 // center "hold on" to nearby guides, and records the alignment lines it caught
 // so the overlay can draw them.
 func (this *ZoneEditorDialog) snapDraggedPosition(pos models.Position) models.Position {
-	this.snapGuideXActive = false
-	this.snapGuideYActive = false
+	this.lastSnap = models.ZoneEditorSnapResult{}
 	if !this.snapBool.Value {
 		return pos
 	}
 
-	result := this.zoneHandler.SnapZoneEditorPosition(dtos.ZoneEditorSnapRequestDto{
+	this.lastSnap = this.zoneHandler.SnapZoneEditorPosition(dtos.ZoneEditorSnapRequestDto{
 		Position:    pos,
 		Positions:   this.geometry.Positions,
 		ZoneRadius:  this.geometry.ZoneRadius,
 		DraggedZone: this.zoneDragName,
 	})
-	if result.HasGuideX {
-		this.snapGuideX, this.snapGuideXActive = result.GuideX, true
-	}
-	if result.HasGuideY {
-		this.snapGuideY, this.snapGuideYActive = result.GuideY, true
-	}
-	return result.Position
+	return this.lastSnap.Position
 }

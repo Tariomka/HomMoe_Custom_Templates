@@ -1,8 +1,6 @@
 package dialogs
 
 import (
-	"math"
-
 	"github.com/Tariomka/hommoe_custom_templates/internal/models"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/template_model"
 )
@@ -113,9 +111,7 @@ func (this *zoneEditorInteractionState) endZoneDrag() {
 // zoneDragLeftDeadZone reports whether the pointer travelled far enough from
 // the press point to turn the press into a move.
 func (this *zoneEditorInteractionState) zoneDragLeftDeadZone(pos models.Position) bool {
-	delta := pos.Subtract(this.pressPos)
-
-	return math.Hypot(delta.X, delta.Y) >= zoneDragDeadZonePx
+	return pos.Subtract(this.pressPos).Distance() >= zoneDragDeadZonePx
 }
 
 // reset returns the canvas to a neutral state: nothing selected, no mode

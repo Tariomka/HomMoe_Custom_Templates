@@ -357,6 +357,9 @@ func TestWhenRoadedFixtureIsRendered_KeepsItsRecordedCanvas(t *testing.T) {
 			"2ffa0f7f52729c071827ad4ab38aed914ec62d8eaf2063200cea7cf0502511ff"},
 		{test_helpers.PreviewFixturePortalCurvedShort,
 			"9cf81d268821fd61afbdf505f23a7b850549b754729e1c037f965a41bda375f0"},
+		// The fitter pulls both zones inward here, so their artwork lands on fractional centers.
+		{test_helpers.PreviewFixtureDirectNearBorder,
+			"5adc3bbce09ec38725b346ed06c9f304a724da1358ed8fc4e8935b91856efe49"},
 	}
 	for _, testCase := range testCases {
 		t.Run(testCase.fixture+"_KeepsItsRecordedCanvas", func(t *testing.T) {

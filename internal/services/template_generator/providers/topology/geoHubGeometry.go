@@ -1,6 +1,10 @@
 package topology
 
-import "math"
+import (
+	"math"
+
+	"github.com/Tariomka/hommoe_custom_templates/internal/helpers/data"
+)
 
 // Geometric Hub geometry tuning. Players sit closer to the hub for 2-4
 // players (larger hexagons read better) and further out for 5+ (narrow
@@ -85,11 +89,13 @@ func newHexagonCapGeometry(sector, playerRadius float64) geoHubGeometry {
 	cornerX := hexagonCenter - hexagonSide/2
 	stableX := hexagonCenter + hexagonSide/2
 	vertexY := hexagonSide * math.Sqrt(3) / 2
+	cornerVertex := data.NewVec2(cornerX, vertexY)
+	stableVertex := data.NewVec2(stableX, vertexY)
 	return geoHubGeometry{
 		playerRadius:         playerRadius,
-		cornerRadius:         math.Hypot(cornerX, vertexY),
-		stableRadius:         math.Hypot(stableX, vertexY),
-		stableOffset:         math.Atan2(vertexY, stableX),
+		cornerRadius:         cornerVertex.Distance(),
+		stableRadius:         stableVertex.Distance(),
+		stableOffset:         stableVertex.Angle(),
 		interiorCenter:       hexagonCenter,
 		interiorCircumradius: evenChainCircumradius(stableX, vertexY, hexagonCenter),
 	}

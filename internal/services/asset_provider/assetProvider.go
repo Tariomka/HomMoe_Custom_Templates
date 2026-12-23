@@ -56,9 +56,8 @@ func NewAssetProvider() (*AssetProvider, error) {
 func (this *AssetProvider) DrawBackground(canvas *image.RGBA) {
 	canvasBounds := canvas.Bounds()
 	backgroundBounds := this.background.Bounds()
-	scaledPosition := data.NewVec2(
-		float64(backgroundBounds.Dx())/float64(canvasBounds.Dx()),
-		float64(backgroundBounds.Dy())/float64(canvasBounds.Dy()))
+	scaledPosition := data.Vec2FromPoint[float64](backgroundBounds.Size()).
+		DivideComponent(data.Vec2FromPoint[float64](canvasBounds.Size()))
 
 	for y := canvasBounds.Min.Y; y < canvasBounds.Max.Y; y++ {
 		for x := canvasBounds.Min.X; x < canvasBounds.Max.X; x++ {
@@ -96,19 +95,18 @@ func (this *AssetProvider) drawAsset(
 	canvas *image.RGBA, asset image.Image, center data.Vec2[float64], scale float64) {
 	assetBounds := asset.Bounds()
 	const roundness = 2
+	assetOrigin := data.NewVec2[float64](assetCenter, assetCenter)
 
 	// Destination rectangle covered by the scaled asset, clipped to canvas.
-	left := int(center.X - assetCenter*scale)
-	top := int(center.Y - assetCenter*scale)
+	topLeft := center.Subtract(assetOrigin.MultiplyScalar(scale)).ToPoint()
 	width := int(float64(assetBounds.Dx())*scale) + roundness
 	height := int(float64(assetBounds.Dy())*scale) + roundness
-	intersection := image.Rect(left, top, left+width, top+height).Intersect(canvas.Bounds())
+	intersection := image.Rect(topLeft.X, topLeft.Y, topLeft.X+width, topLeft.Y+height).Intersect(canvas.Bounds())
 
 	for y := intersection.Min.Y; y < intersection.Max.Y; y++ {
 		for x := intersection.Min.X; x < intersection.Max.X; x++ {
-			normalizedPosition := data.NewVec2(
-				(float64(x)-center.X)/scale+assetCenter,
-				(float64(y)-center.Y)/scale+assetCenter)
+			normalizedPosition := data.NewVec2(float64(x), float64(y)).
+				Subtract(center).DivideScalar(scale).Add(assetOrigin)
 			interpolatedColor := this.calculateBilinearInterpolation(asset, normalizedPosition)
 			if interpolatedColor.A == 0 {
 				continue
@@ -131,7 +129,7 @@ func (this *AssetProvider) drawAsset(
 // calculateBilinearInterpolation reads the asset at a fractional position and returns interpolated color value.
 func (this *AssetProvider) calculateBilinearInterpolation(asset image.Image, position data.Vec2[float64]) color.NRGBA {
 	calculateTextureElement := func(pixel data.Vec2[int]) data.Vec4[float64] {
-		if !image.Pt(pixel.X, pixel.Y).In(asset.Bounds()) {
+		if !pixel.ToPoint().In(asset.Bounds()) {
 			return data.Vec4[float64]{}
 		}
 
@@ -140,16 +138,16 @@ func (this *AssetProvider) calculateBilinearInterpolation(asset image.Image, pos
 	}
 
 	cornerPixel := position.Transform[int]()
-	pixelOffset := data.NewVec2(position.X-float64(cornerPixel.X), position.Y-float64(cornerPixel.Y))
+	pixelOffset := position.Subtract(cornerPixel.Transform[float64]())
 	premultipliedColor := data.Vec4[float64]{}
 	pixelNeighbors := [4]struct {
 		pixel  data.Vec2[int]
 		weight float64
 	}{
 		{cornerPixel, (1 - pixelOffset.X) * (1 - pixelOffset.Y)},
-		{data.NewVec2(cornerPixel.X+1, cornerPixel.Y), pixelOffset.X * (1 - pixelOffset.Y)},
-		{data.NewVec2(cornerPixel.X, cornerPixel.Y+1), (1 - pixelOffset.X) * pixelOffset.Y},
-		{data.NewVec2(cornerPixel.X+1, cornerPixel.Y+1), pixelOffset.X * pixelOffset.Y},
+		{cornerPixel.Add(data.NewVec2(1, 0)), pixelOffset.X * (1 - pixelOffset.Y)},
+		{cornerPixel.Add(data.NewVec2(0, 1)), (1 - pixelOffset.X) * pixelOffset.Y},
+		{cornerPixel.Add(data.NewVec2(1, 1)), pixelOffset.X * pixelOffset.Y},
 	}
 
 	for _, tap := range pixelNeighbors {

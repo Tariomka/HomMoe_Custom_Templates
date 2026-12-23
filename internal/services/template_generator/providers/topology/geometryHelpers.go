@@ -14,9 +14,7 @@ const layoutCenter = 0.5
 // circlePoint returns the point at the given angle (radians) on a circle of the
 // given radius centered on the layout center, in normalized [0,1] layout space.
 func circlePoint(angle, radius float64) models.Position {
-	return data.NewVec2(
-		layoutCenter+math.Cos(angle)*radius,
-		layoutCenter+math.Sin(angle)*radius)
+	return data.NewVec2(layoutCenter, layoutCenter).Add(data.Vec2FromPolar(angle, radius))
 }
 
 // squarePerimeterPoint maps a parameter t in [0,1) to a point traveling
@@ -52,9 +50,7 @@ func nearestIndexInRange(positions models.Positions, fromIndex, lo, hi int) int 
 		if i == fromIndex {
 			continue
 		}
-		deltaX := positions[fromIndex].X - positions[i].X
-		deltaY := positions[fromIndex].Y - positions[i].Y
-		distance := deltaX*deltaX + deltaY*deltaY
+		distance := positions[fromIndex].Subtract(positions[i]).SquaredLength()
 		if distance < bestDistance {
 			bestDistance = distance
 			best = i

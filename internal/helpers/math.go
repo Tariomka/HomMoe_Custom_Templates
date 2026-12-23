@@ -43,7 +43,7 @@ func BoolToInt(boolean bool) int {
 // ok is false when the two points are coincident.
 func CalculatePointTowards(from, toward data.Vec2[float64], distance float64) (movedPoint data.Vec2[float64], ok bool) {
 	delta := toward.Subtract(from)
-	deltaDistance := math.Hypot(delta.X, delta.Y)
+	deltaDistance := delta.Distance()
 	if deltaDistance < 1 {
 		return movedPoint, false
 	}

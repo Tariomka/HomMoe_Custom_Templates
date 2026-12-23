@@ -8,6 +8,7 @@ import (
 	"github.com/Tariomka/hommoe_custom_templates/internal/models"
 	"github.com/Tariomka/hommoe_custom_templates/internal/models/neutral_zone"
 	"github.com/Tariomka/hommoe_custom_templates/internal/services/template_generator/providers/topology/position_layout"
+	"github.com/Tariomka/hommoe_custom_templates/test/test_helpers"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -87,4 +88,43 @@ func TestWhenManyLabelsArePlaced_ClampsEveryPositionInsideCanvasMargins(t *testi
 		}
 	}
 	assert.Zero(t, outOfBoundsCount)
+}
+
+// Medium plans form tier 2 (radius 0.16): three of them sit a third of a turn apart,
+// rotated by tier * pi / count, each nudged by its 0.008 rad jitter.
+func TestWhenATierHoldsThreeLabels_PlacesThemOnTheExactJitteredRingPoints(t *testing.T) {
+	t.Parallel()
+	// Arrange
+	service := position_layout.NewPositionLayoutService()
+	orderedLabels := []string{"M1", "M2", "M3"}
+	plans := neutral_zone.Plans{
+		{Label: "M1", Quality: neutral_zone.QualityMedium},
+		{Label: "M2", Quality: neutral_zone.QualityMedium},
+		{Label: "M3", Quality: neutral_zone.QualityMedium},
+	}
+	tier, radius, positionCount := 2.0, 0.16, 3.0
+	offset := tier * math.Pi / positionCount
+	expected := make(models.Positions, 0, len(orderedLabels))
+	for index := range orderedLabels {
+		angle := 2*math.Pi*float64(index)/positionCount + offset
+		jitter := float64(index%3-1) * 0.008
+		expected = append(expected, data.NewVec2(
+			0.5+math.Cos(angle+jitter)*radius,
+			0.5+math.Sin(angle+jitter)*radius))
+	}
+
+	// Act
+	positions := service.CreatePositionsFromPlans(orderedLabels, nil, plans)
+
+	// Assert
+	assert.Equal(t, positionBits(expected), positionBits(positions))
+}
+
+func positionBits(positions models.Positions) [][2]uint64 {
+	patterns := make([][2]uint64, 0, len(positions))
+	for _, position := range positions {
+		patterns = append(patterns, test_helpers.PositionBits(position))
+	}
+
+	return patterns
 }
