@@ -1,179 +1,180 @@
-# Carry-forward: Batches A–P and the Gio pin are committed; the snap rework is implemented and awaits the owner's commit
+# Carry-forward: the next job is the AuroraRMG investigation; Batches A–P, the Gio pin and the snap rework are done
 
-Date: 2026-12-23 (evening).
+Date: 2026-12-23 (night).
 
-On `AD/vector_arithmetics` the owner has committed Batch P (`10e5f0a7`) and the Gio pin that
-fixes mouse drags on scaled Windows displays (`3135ea49`); he confirmed the fix in the
-application and the pull-request pipeline is green.
+Everything the previous review asked for is finished and committed by the owner on
+`AD/vector_arithmetics`, which he is about to merge to `master`: Batch P (`10e5f0a7`), the Gio
+pin that fixes mouse drags on scaled Windows displays (`3135ea49`), the zone editor snap
+rework (`6e4ef417`). The pipeline is green and the owner confirmed both fixes in the
+application.
 
-**The snap rework of `zoneEditorGeometryService.go` is implemented, verified and independently
-reviewed. It sits uncommitted in the working tree, nothing staged.** The owner reviews and
-commits. The review has no open item.
+**The next session starts a new job: investigate the fan project AuroraRMG, document it, and
+turn what the owner picks from it into a new backlog for this project (§3).** No code is
+planned or touched for it.
 
-Durable records, in order of authority: [AGENTS.md](../AGENTS.md), the
-[review](backlog/review-gpt-6-astra-09-07.md) (one self-contained section per finding, one row
-per batch in §9, the owner validation queue in §10),
+Durable records, in order of authority: [AGENTS.md](../AGENTS.md),
 [owner_findings.md](backlog/owner_findings.md) (the owner's open backlog) and
-[test_observations.md](backlog/test_observations.md). The plan of the snap rework
-([zone-editor-snap-rework.md](plans/zone-editor-snap-rework.md), untracked, all phases
-complete) stays until the owner has committed; what matters later is repeated here.
+[test_observations.md](backlog/test_observations.md). **The GPT-6 Astra review document is
+deleted** (owner, 2026-12-23): all 33 of its findings are fixed. Its last version stays in
+Git: `git show 6e4ef417:.agent/backlog/review-gpt-6-astra-09-07.md`. What it held that still
+binds (settled behaviour, rejections, the in-game validation queue) is repeated in this file,
+which makes this file the only tracked record of those decisions besides AGENTS.md.
 
 ## 1. Session goal
 
-**This session (2026-12-23, second half):** the owner's readability rework of the zone
-editor's drag snap, from the last open questions to the final gate.
+**This session (2026-12-23):** the snap rework of the zone editor (committed by the owner);
+a check that nothing is left in the review backlog (nothing is); two corrections in the
+owner's backlog; this handoff for the new job.
 
-**Earlier the same day:** Batch P housekeeping, and finding and fixing the mouse-drag bug
-(a Gio regression), both committed by the owner since.
-
-**Next session:** whatever the owner's review of the snap rework raises. After his commit the
-branch holds nothing open from the assistant's side; the owner's backlog is next (§8).
+**Next session:** the AuroraRMG investigation. In the owner's words, in substance: more ideas
+and implementations keep appearing in the fan community for what the in-game template
+generator lacks. He wants the **entire** AuroraRMG project investigated to find all the
+functionality, game template values, generation features and implementation differences that
+are missing from this project or differ from it, and that could be added or updated here.
 
 ## 2. Fixes applied
 
-- **The snap no longer depends on map order**
-  ([zoneEditorGeometryService.go](../internal/services/connection_editor/zoneEditorGeometryService.go)).
-  When two zones offered equally near guides, the old code held whichever the map handed out
-  first, so one drag could land in two places (measured: 1784 against 216 of 2000 calls). The
-  lower guide is now always held. Rule in full: the smaller move wins; of equal moves the
-  lower guide line; on one line reached from two snap points of the dragged zone, the order
-  leading edge, centre, trailing edge. The grid rule is unchanged.
-- **Mouse drags on a scaled Windows display** (committed in `3135ea49`). Gio `v0.10.3` kept a
-  `SetCapture` call on press while only the window thread was DPI aware, and Windows then
-  delivered the positions between press and release divided by the display scale. Fixed by
-  pinning `gioui.org v0.10.4-0.20261015042732-c170b581d523` (upstream `c170b581`, in no tag
-  yet). Measured with real mouse input at 175% scaling: `v0.10.2` and the fix exact,
-  `v0.10.3` a 20 px step as 11 to 12 px. The DPI explanation is upstream's, not measured.
+Nothing in code since the snap rework. For the record, the fixes of this branch:
+
+- **The snap no longer depends on map order** (`6e4ef417`): of two equally near guides the
+  lower one is always held.
+- **Mouse drags on a scaled Windows display** (`3135ea49`): Gio `v0.10.3` regression, fixed by
+  pinning the upstream commit `c170b581`.
+
+One record was corrected:
+
+- **The Fractal note was wrong in the earlier handoffs.** With 8 players and 1 neutral zone
+  the generator does not pick different pairs: zones and connections are identical every
+  time, and only the order of `Bridge-B-C` and `Bridge-G-H` in the connection list swaps, in
+  about one generation out of eight (76 of 600, measured by hashing the whole template;
+  comparing sorted names hides it). Manual edit deltas index connections by name, so they
+  should not be affected (not tested). The cause is not traced. It is now an entry in
+  [owner_findings.md](backlog/owner_findings.md).
 
 ## 3. Features added / changed
 
-### Snap rework (uncommitted)
+### The next job: AuroraRMG (owner request, 2026-12-23; nothing started)
 
-**The pass.** `SnapPosition` reads as four steps: the dragged zone's three snap points
-(`zoneSnapPoints`: its centre and the two opposite corners of its bounding square, so on each
-axis leading edge, centre, trailing edge), the nearest guide of another zone for both axes
-(`nearestZoneGuide`, compared by `isNearerGuide`), the nearest grid line for both axes
-(`nearestGridLine`), and one decision per axis (`resolveAxis`: a guide within 9 px wins, else
-a grid line within 4 px, else the axis stays). `otherZoneGuides`, `snapAxis`, the float offset
-array, both guide slices, the `gridStep > 0` guard and the three inline comments are gone.
+**What it is.** [AuroraRMG](https://github.com/sany86russ/AuroraRMG) is a fan fork of
+[Olden-Era---Template-Generator](https://github.com/KhanDevelopsGames/Olden-Era---Template-Generator/)
+by KhanDevelopsGames, the project that inspired this one. The owner has it checked out next to
+this repository: **`..\AuroraRMG`** (here `D:\Git\some_personal_shit\AuroraRMG`).
 
-**Around it.**
+**What the owner wants, in order:**
 
-- [ZoneEditorSnapResult](../internal/models/zoneEditorSnapResult.go): `Position`, `Guide` (one
-  position: `Guide.X` a vertical line, `Guide.Y` a horizontal one), `HasGuideX`, `HasGuideY`.
-  A component of `Guide` is zero when its flag is false.
-- The dialog keeps the last result in one field, `lastSnap`
-  ([zoneEditorSnapState.go](../app/gui/dialogs/zoneEditorSnapState.go)); the copy into four
-  fields is gone. Test export: `SnapGuides() (guide models.Position, xActive, yActive bool)`.
-- [vec2.go](../internal/helpers/data/vec2.go): `Round()` (`math.Round` per component; an
-  integer vector is returned unchanged, because `float64` cannot hold every `int64`).
-- [numericInterface.go](../internal/helpers/data/numericInterface.go):
-  `IsIntegerType[T INumeric]() bool`. **This is the owner's own edit, made while the
-  implementation ran:** he moved the integer check out of `Round` into this function. It
-  stands as he wrote it; the assistant added its test file.
-- The handler, its interface, the DTO and the mocks pass the result through by type and are
-  untouched. No Wire, generator, golden, hash or schema change.
+1. **An investigation of the whole project and a full summary document of it:** every piece
+   of functionality, the game template values it knows, its generation features, and how its
+   implementation differs from this project.
+2. **His selection.** He picks what to add or improve here. Nothing is chosen for him.
+3. **A backlog markdown file for this project,** written in detail and in batches, the way
+   the deleted review document was: what has to be done here for each selected item.
 
-**Owner decisions (2026-12-23).** One pass over both axes; no guide slice (0 allocations);
-no `Vec3` in any form; the reshaped result with two flags; the dialog storing the result; the
-tie rule above; last-bit differences acceptable (none occurred); `Vec2.Round()`; the guard
-dropped and the grid correction computed always; the benchmark appended to
-`zoneEditorGraph_test.go`; a rendered-pixel test for the guide overlay, no golden image.
+Implementation comes after that, batch by batch, under the usual protocol (ask, plan, owner
+approves, implement, verify, owner commits). The next session is investigation, information
+gathering and the backlog document only.
 
-**Proof that nothing else changed.** The reworked service against a verbatim copy of the old
-code that takes the zones in a given order (the copy was first shown equal to the old service
-on 2,000,000 inputs):
+**First look at the checkout (2026-12-23, read-only; facts, not findings):**
 
-- 2,000,000 continuous inputs (1 to 6 other zones, radius 8 to 120) and 2,000,000 half-pixel
-  lattice inputs with one other zone: identical in every bit of position, guides and flags.
-- 300,000 lattice inputs with 2 to 4 other zones: the 287,999 where the old code has one
-  answer give that answer. In the 12,001 where it depended on the order, each axis gives an
-  answer the old code could give for that axis, on the lowest guide, the same on every repeat.
-- 600 degenerate inputs (radius zero, negative, denormal, huge, infinite, NaN; nil map, empty
-  map, map with only the dragged zone): identical in every bit.
-- One bit is not fixed: guides at `-0` and `+0` compare equal, so with zones on both the sign
-  of a reported zero guide follows the visiting order. It draws the same line.
+| | |
+| --- | --- |
+| Revision | `5a38ae8` (2026-12-15), branch `main`, 57 commits, clean tree, `origin` is the GitHub URL above |
+| Version | `1.13.0`, "Aurora 3 and template repair"; `v1.12.1` added support for Olden Era 0.82.10, `v1.12.0` for 0.81.04 |
+| Stack | C#, WPF, `net10.0-windows`; `global.json` asks for SDK 10.0.100. SDK 10.0.116 is installed on this machine, so building and running its tests is possible |
+| License | MIT, copyright sany86russ. This project is MIT too |
+| Size | 363 tracked files: 203 `.cs`, 21 `.xaml`, 61 `.png`, 54 `.json`, 11 `.md` |
+| Main project `Olden Era - Template Editor/` | about 44,700 lines: `Services/` 76 files, 18,400 lines; 55 window and code-behind files in the project root, 18,800 lines; `Models/` 30 files, 4,050 lines; `Localization/` 9 files, 2,400 lines (Russian and English); `Themes/` |
+| Largest files | `Services/TemplateGenerator.cs` 3,728 lines; `MainWindow.xaml.cs` 3,692; `TemplateEditorWindow.xaml.cs` 3,416; `MainWindow.xaml` 3,395; `Services/TemplatePreviewPngWriter.cs` 2,441; `Services/Analysis/TemplateCompatibilityValidator.cs` 786 |
+| Tests `Olden Era - Template Editor.Tests/` | 53 files, 10,900 lines |
+| `ReadyMaps/` | 53 ready `.rmg.json` templates |
+| Documentation | `README.en.md` (about 1,150 lines; `README.md` is the Russian original), `docs/release-notes-v1.11.0.md` to `v1.13.0`, `docs/plans/` (`engine-capabilities-08104.md`, a game patch plan, an implementation status, a patch user guide), about 60 UI screenshots in `docs/` |
+| Other | `CONTRIBUTORS.md` names a second fork, comm9896/AuroraRMG-main; `scripts/` holds two PowerShell check scripts; `.github/workflows` has tests and release |
 
-**Cost.** Allocations per call: 0 (before: 2 with 2 other zones, 6 with 8, 10 with 32, up to
-3968 B). Time, informational only (binaries compiled once, pinned, four interleaved rounds,
-fastest sample): 158, 436 and 1460 ns against 257, 967 and 3585 ns. `Round` is inlinable but
-the compiler does not inline it at its one call site (three calls per snap).
+**Leads, read off file names and README headings only.** None is verified in source; each is
+a place to look, not a finding.
 
-**Things learned on the way.**
+- `Services/Generation/`: `AlliancePlan`, `BattleCalendar`, `Biomes`, `ChampionSpirePlacement`,
+  `GenerationProfileApplier`, `GuardReaction`, `RandomTemplateBuilder`, `RoutePlan`,
+  `TeamLayoutBuilder`, `TemplateCardBuilder`; plus `TemplateGenerator.cs` and
+  `TemplateGenerator.Routes.cs`.
+- `Services/Analysis/`: `TemplateBalanceReport` (the README calls it starting fairness, 0 to
+  100), `TemplateCompatibilityValidator`, `TemplateRepair` with a graph part,
+  `TemplateRoundTripAudit`, `QuickSeedComparison`, `TemplateContentSummary`,
+  `PatchAcceptanceSuite`; also `ZoneGraphValidator`.
+- `Services/GameData/`: reading the installed game (`GameInstallationService`, `GameCatalog`,
+  `GameContentCatalog`, `GamePoolCatalog`, `GameReferenceSnapshot`, `IconResolver`).
+- `Services/NativeSchema/`: importing and evaluating native configuration.
+- `Services/ContentPools/` and `ContentManagement/`: pool composer and inspector, content,
+  distance and rule presets, `SidMapping`.
+- `Services/Export/`: ZIP packages, batches, a diagnostic bundle, batch repair.
+- Importers: `H3TImporter`, `MapSketchImporter` (image import), `TemplateJsonReader`.
+- Models to compare with this project's template schema: `RmgTemplate`, `Variant`, `Zone`,
+  `Connection`, `Road`, `MainObject`, `MandatoryContent`, `GameRules`, `KnownValues`,
+  `GamePoolData`, `PatchMetadata`, `PatchPresets`, `Presets`,
+  `GenerationProfileOptions.Patch08210`, `MapTopology`, `ZoneLayout`.
+- Editor tools: connection manager, orientation and border editor, mirror settings, JSON
+  preview and edit, bulk edit, template properties, hotkeys, zone copy and paste, seed
+  comparison, template repair window, pool creator and viewer, pickers for artifacts, spells,
+  bonuses and value overrides.
+- README topics: Simple and Advanced modes, alliances and cooperative play, rules and
+  calendar, environment, troop growth and AI, 53 built-in presets and 43 legacy ones, victory
+  conditions and special modes (City Hold, Tournament, experimental single player), auto-update.
 
-- With snap on, an axis is practically never left free: the dragged zone's snap points are 3.5
-  grid steps apart, so one is always within a quarter step (radius / 14) of a grid line, and
-  the grid holds within 4 px. "Nothing in reach" needs a radius above 56 px. That branch had
-  no test; it has one now. The behaviour is unchanged.
-- The GPU does not rasterize one state twice alike: two frames of an unchanged dialog differ
-  in about 5,000 pixels by up to 7 levels per channel. A pixel comparison needs a tolerance
-  (20 here; a guide line moves a pixel by at least 52).
+**How it meets this project's open backlog.** Two entries of
+[owner_findings.md](backlog/owner_findings.md) already point at it: a Validation tab, to be
+modelled on [OldenEraMaps](https://github.com/embrisa/OldenEraMaps/tree/main) and checked
+against AuroraRMG, and exposing the newest game template fields. For the second, local notes
+exist on the owner's machine: `.agent/memories/template-schema/new-template-fields.md`.
 
-### Gio pin (committed in `3135ea49`)
+**Proposed method (to be confirmed in the plan, not decided).**
 
-- `gioui.org v0.10.4-0.20261015042732-c170b581d523`: six upstream commits past `v0.10.3` (the
-  capture fix, text segmentation by script, recovery from a lost GPU device, an XKB compose
-  fix on Linux, an Android fix, one test-only change). No other module moved, no golden moved.
-- **Why no test caught it, and why none was added:** the GUI harness injects synthetic events
-  into an auxiliary `input.Router` and never enters Gio's OS backend, headed mode included;
-  its drags are touch-sourced. The owner declined a regression test (§7).
-- **Dependabot:** before accepting a Gio update, confirm it contains `c170b581` and check a
-  mouse drag on a scaled display. A local probe exists on the owner's machine
-  (`go run ./.agent/memories/tools/dragprobe 3`, gitignored; it takes the real mouse for about
-  two seconds and must print `worstDragErrorPx=0.0` with `windowDpi` above 96).
-### Batch P (committed by the owner as `10e5f0a7`)
+1. Question round with the owner (§8), then a plan file under `.agent/plans/` per AGENTS.md
+   §2.4. This job will not fit one session comfortably: about 45,000 lines of C# plus tests
+   and documents. The plan file is what makes it resumable.
+2. Inventory AuroraRMG by area, read-only, from source: the documentation first (the English
+   README, release notes, `docs/plans/engine-capabilities-08104.md`), then models, generation,
+   analysis and validation, game data, content, export, editor tools. Cheap models in
+   parallel, one self-contained brief per area (AGENTS.md §3.4); synthesis and anything about
+   taste on a strong model.
+3. Inventory this project at the same granularity, so the comparison has two sides. The local
+   notes under `.agent/memories` describe most of it.
+4. A comparison per area: in AuroraRMG only, in this project only, in both but different.
+5. The summary document. Every claim about AuroraRMG carries a file and line in its checkout
+   and the revision; anything taken from its README or release notes and not checked in
+   source is marked as such.
+6. The owner selects. Then the backlog document: stable item numbers, evidence, what to do
+   here, owner decisions needed, verification, and a batch table with dependencies. The
+   deleted review is the model for the shape; the prompt it was written from is
+   [review-prompt.md](promt_templates/review-prompt.md).
 
-- **New in [vec2.go](../internal/helpers/data/vec2.go):** `Angle()` (`math.Atan2(Y, X)`),
-  `Vec2FromPolar(angle, radius)`, `Min(other)`, `Max(other)` (builtin `min` / `max` per
-  component), `Clamp(lowest, highest)` (scalar bounds), `ChebyshevLength()`.
-- **39 call sites in 22 production files** use vector operations now. Existing methods:
-  `CalculatePointTowards`, the zone-drag dead zone, the dashed-line segment length, the scatter
-  nudge normal (`RotateClockwise`), `nearestIndexInRange`, the asset fitter,
-  `ensureManualPositions`, the Delaunay orientation and span, `fitToCanvas`, the balanced
-  cluster `createPositions`, the per-pixel sampling in `drawAsset` and
-  `calculateBilinearInterpolation`, the background size ratio, the edge label point
-  (`GetVectorOnQuadraticBezierCurve` at 0.5), the `FindOpenPosition` grid candidate. New
-  methods: `positionAngle`, `sortTiersByAngle`, every polar placement (`circlePoint`,
-  `buildPetal`, hub interiors, ring / hub / spoke / balanced-ring points,
-  `CreatePositionsFromPlans`), `GetPositionBounds`, `getMinMaxPositions`, the drag and add-zone
-  clamp, `drawLine`, the hexagon-cap vertices. `canvasMetrics` holds one `center` vector; its
-  `center()` method and `cx` / `cy` are gone.
-- **Equivalence contract (owner-accepted):** bit-identical for every input that produces no
-  NaN in the old code, on `windows/amd64` and `linux/amd64` at the default `GOAMD64=v1`.
-  Outside it, measured and shown to the owner:
-  - a NaN input changes a value in `getMinMaxPositions` (the old comparisons skipped it) and
-    in the asset-fitter deviation (`math.Max(+Inf, NaN)` is `+Inf`, builtin `max` gives NaN);
-    elsewhere only the payload bits of the NaN differ;
-  - `+0` meeting `-0` in `getMinMaxPositions` now returns `-0` (same canvas coordinate for a
-    positive side);
-  - with `GOAMD64=v3` or on arm64 the compiler may fuse multiply-add differently once a product
-    sits behind `Vec2FromPolar`. Not built, not shipped, nothing claimed.
-- **Left as they are, with reasons:** the shared curve builder (already vectorised);
-  `Vec2[int]` as an index pair; `SnapPosition`, `snapAxis`, `otherZoneGuides` (left to the
-  owner's separate rework, the first section above); `squarePerimeterPoint`,
-  `evenChainCircumradius`, the Delaunay determinant;
-  the three super-triangle points (a vector form would turn `-0` into `+0`); width and height
-  in `drawAsset`; `elenInv` in `nudgeZonesOffEdge` (needs a tolerance, declined);
-  `image.Point`, `f32.Point` and layout-constraint math in `app/gui`.
-- **Proof that no number changed:**
-  - HEAD was exported with `git archive` and the current test tree laid over it: the whole unit
-    suite and the new GUI cases pass on the old production code and on the new;
-  - a snapshot of 189,817 lines of public output (preview layouts, generated positions, editor
-    geometry, canvas hashes) is byte-identical between the old export and the working tree;
-  - an old-against-new harness over 32 expressions (39 sites), 1 to 4 million inputs each,
-    found no difference inside the contract;
-  - no generator hash, golden or PNG expectation moved; `GeneratorOutputVersion` unchanged.
-- **Performance:** allocs/op identical on every benchmark case. The fitted raster cases carry
-  16 B/op more (the fitter closure captures the centre point; no extra allocation). Compiled
-  size: `drawLine`, `drawDashedLine`, `nudgeZonesOffEdge` unchanged, `drawAsset` 217 to 224
-  instructions, the bilinear sampler 173 to 177, `fitToCanvas` 206 to 214. Timing, eight
-  interleaved rounds: median ratio 1.003 over 18 raster cases, 0.999 over 12 fixed scatter
-  cases. **Limit:** this laptop cannot resolve less than a few percent (identical binaries
-  differed by 10 to 20% on the generation benchmark).
-- **Benchmark:** `BenchmarkPreviewGeneratorService_CreatePreviewImage` gained six cases with
-  zone artwork (`ArenaRoaded_32`, `ZonesInterior_24`, `ZonesFitted_24`, `ZonesFittedShrunk_24`,
-  `ZonesFittedEnlarged_24`, `ZonesFittedDirectRoaded_24_32`); before, it never reached
-  `drawAsset`.
+**Constraints specific to this job.**
+
+- `..\AuroraRMG` is someone else's repository: read it, never edit it, never commit in it.
+- Nothing in the game can be verified here. A value or feature AuroraRMG ships is evidence
+  that its authors use it, not proof the engine honours it. Say which it is.
+- AGENTS.md §2.1 holds: `data/`, `internal/entities/template_entity/` and `internal/registry/`
+  are read-only. New template values and fields can be proposed in the documents, never
+  applied. `ReadyMaps/` files are not copied into `data/` without the owner asking.
+- Both projects are MIT. Ideas and values can be taken; copied code or data files need the
+  AuroraRMG copyright notice kept. This project is Go, so anything adopted is rewritten.
+- AuroraRMG's own comments and its main README are partly Russian.
+- The output directory rule (AGENTS.md §2.7) is not open for comparison: whatever AuroraRMG
+  does about where templates are saved, this project keeps machine detection and persists
+  nothing.
+
+### State of this project
+
+- `AD/vector_arithmetics` holds, ahead of `master`: documentation, Batch P (`data.Vec2`
+  operations at 39 call sites), the Gio pin, the snap rework, a cleanup commit.
+- **Snap:** `SnapPosition` is one pass over both axes with no slice and no allocation;
+  `ZoneEditorSnapResult` is `Position`, `Guide`, `HasGuideX`, `HasGuideY`; `Vec2.Round()` and
+  `data.IsIntegerType` exist; the guide overlay is checked by a rendered-pixel test.
+- **Gio:** pinned to `gioui.org v0.10.4-0.20261015042732-c170b581d523`, an untagged upstream
+  commit. `v0.10.3` breaks every mouse drag on a scaled Windows display. **Before accepting a
+  Gio update, confirm it contains upstream `c170b581` and check a mouse drag on a scaled
+  display.** A local probe exists on the owner's machine
+  (`go run ./.agent/memories/tools/dragprobe 3`; it takes the real mouse for two seconds).
+- **Coverage:** 6316 / 8618 statements (73.2885%), 2302 uncovered, measured on the working
+  tree the owner then committed as `6e4ef417`. Measure again before relying on it.
 ### Settled behavior that must stay preserved
 
 Roads and connections:
@@ -255,162 +256,71 @@ Architecture:
   LF; the release tag reaches the shell only through `env` after validation.
 - New template fields of the 2026-12 game data are carried by the entity, the model and the
   mapper, but are neither generated nor editable. `ContentPool` stays a free-form map.
+
+Snap and input (2026-12-23):
+
+- Snap tie rule: the smaller move wins; of equal moves the lower guide line; on one line
+  reached from two snap points of the dragged zone, the order leading edge, centre, trailing
+  edge. A zone guide within 9 px wins over a grid line within 4 px. The result must not depend
+  on map iteration order.
+- No `Vec3` in the snap, no guide slice, no per-axis `snapAxis`. The dialog stores the last
+  `ZoneEditorSnapResult` in one field.
+- The Gio pin stays until a tagged Gio release contains upstream `c170b581`. No regression
+  test for that bug: the owner declined one.
+
 ## 4. File modifications
 
-**This session, uncommitted, nothing staged** (`git diff --shortstat`: 14 tracked files, plus 3
-new files):
+**Since the snap rework was committed, uncommitted, nothing staged:**
 
-Production (8):
+- [owner_findings.md](backlog/owner_findings.md): the tournament entry trimmed to what is left
+  (new tournament topologies and the provider rework; the two-player lock and the removal of
+  the old variants are done), and a new entry for the Fractal connection order (§2).
+- `.agent/backlog/review-gpt-6-astra-09-07.md`: deleted by the owner.
+- This file: rewritten for the new job.
 
-- [zoneEditorGeometryService.go](../internal/services/connection_editor/zoneEditorGeometryService.go):
-  the snap pass and its five private helpers.
-- [zoneEditorGeometryServiceInterface.go](../internal/services/connection_editor/connection_editor_interfaces/zoneEditorGeometryServiceInterface.go):
-  one doc sentence (the outcome does not depend on the order of `positions`).
-- [zoneEditorSnapResult.go](../internal/models/zoneEditorSnapResult.go): `Guide`.
-- [vec2.go](../internal/helpers/data/vec2.go): `Round()`.
-- [numericInterface.go](../internal/helpers/data/numericInterface.go): `IsIntegerType` (the
-  owner's edit).
-- [zoneEditorSnapState.go](../app/gui/dialogs/zoneEditorSnapState.go),
-  [zoneEditorSnap.go](../app/gui/dialogs/zoneEditorSnap.go): `lastSnap`.
-- [zoneEditorDialog_testexports.go](../app/gui/dialogs/zoneEditorDialog_testexports.go),
-  [window_testexports.go](../app/gui/editor/window_testexports.go): `SnapGuides()` (test-only
-  files, counted with the production tree because they live there).
+No Go file, test, golden or data file was touched.
 
-Tests (6): see §5.
-
-Documents: [review](backlog/review-gpt-6-astra-09-07.md) (two sentences: the disposition of the
-`Vec3` comments is resolved, and the Batch P note that called the snap functions deferred),
-[plans/zone-editor-snap-rework.md](plans/zone-editor-snap-rework.md) (new, untracked), this
-file (rewritten).
-
-**Gitignored `.agent/memories/` (this machine only):** `settled-decisions.md`,
-`tooling-and-shell.md`, `gui-and-tests.md` (updated); `tools/dragprobe/` (kept);
-`snap-rework/` (the scratch comparison tests, the mutation script and two gate logs, 152 KB:
-**delete once the owner has committed**).
-**Batch P, committed in `10e5f0a7`, for reference:**
-
-**Production (22, edited):**
-`internal/helpers/data/vec2.go` (six operations), `internal/helpers/math.go`,
-`internal/helpers/geometry_helpers/{delaunayTriangulation,positionBounds}.go`,
-`internal/services/asset_provider/assetProvider.go`,
-`internal/services/connection_editor/{zoneEditorGeometryService,zoneEditorService}.go`,
-`internal/services/preview_service/{assetFitter,layoutBalancedRings,layoutGeometry,layoutRingHub,layoutScatter,previewGeneratorService}.go`,
-`internal/services/template_generator/providers/topology/{geoHubGeometry,geometricHubLayout,geometricTopology,geometryHelpers}.go`,
-`.../topology/position_layout/positionLayoutService.go`,
-`.../topology/tournament_variant/balancedClusterService.go`,
-`app/gui/dialogs/{zoneEditorCanvas,zoneEditorDialog,zoneEditorInteractionState}.go`.
-
-**Test helpers (2, new):** `test/test_helpers/positionBits.go` (`PositionBits`,
-`PositionBitsByName`, `PositionFingerprint`), `test/test_helpers/generatorPositions.go`.
-
-**Tests (8 new, 18 edited):** see §5.
+**Gitignored `.agent/memories/` (the owner's machine only):** notes updated for the snap
+rework, the Gio defect and the Fractal correction; `tools/` gained `mutate.ps1` (one textual
+mutation, run the tests, restore the file) next to `gate.ps1`, `coverage-summary.ps1`,
+`manifest/` and `dragprobe/`. No scratch folder is left.
 
 ## 5. Tests added or updated
 
-**This session (snap rework), new or extended:**
-
-- `test/unit/internal/services/connection_editor/zoneEditorGeometryService/snapPosition_test.go`:
-  three tests with 25 exact cases, each asserting the whole result. The five ways two zones
-  line up, per axis; the hold rules (thresholds, grid tie, guide over grid, both axes, the
-  dragged zone's own entry, no other zone, the two same-line ties, no guide leaking into an
-  axis that holds none); and an every-call test that runs each case 500 times over two maps
-  filled in opposite orders. Radii 35 and 70 put the grid on whole pixels, so every
-  expectation is a literal. `common_test.go`: three radius constants.
-- `test/unit/internal/helpers/data/vec2/round_test.go` (new, 8 tests) and
-  `test/unit/internal/helpers/data/numericInterface/isIntegerType_test.go` (new, 4 tests).
-- `test/integration/gui/zoneEditorDialog_integration_test.go`: the dialog reports the held
-  line; a snap after snapping is switched off reports no guide; and
-  `TestWhenGuidesAreHeld_TheOverlayDrawsALineAtEachOfThem` (both guides, vertical only,
-  horizontal only), which rasterizes the dialog with and without the guides and requires the
-  changed pixels to be exactly the expected column and row. The canvas origin is measured
-  without the overlay, by a click in Add zone mode. Not parallel (headless GPU).
-- `test/performance/zoneEditorGraph_test.go`:
-  `BenchmarkZoneEditorGeometryService_SnapPosition` (2, 8, 32 other zones; no build tag).
-
-**How they were checked.** Written first and run on the old code: every case passes there
-except the two tie cases, which fail with two distinct results. 26 mutations of the snap
-pass, 8 of the dialog's snap code and 6 of `Round` / `IsIntegerType` are all killed. Three
-mutations survived on the way and each produced a better test.
-
-**Batch P's tests, committed in `10e5f0a7`, for reference:**
-
-**New files** under `test/unit/internal/helpers/data/vec2/`: `angle_test.go`,
-`vec2FromPolar_test.go`, `min_test.go`, `max_test.go`, `clamp_test.go`,
-`chebyshevLength_test.go`, and `distance_test.go`, `rotateClockwise_test.go` for the two
-existing methods that had none.
-
-**Extended** (exact assertions; a scalar formula as the oracle where one can be written out, a
-recorded fingerprint of every coordinate bit or a canvas hash where it cannot):
-`calculatePointTowards_test.go`, `getPositionBounds_test.go`,
-`createDelaunayTriangulation_test.go`, `findOpenPosition_test.go`, `buildGeometry_test.go`,
-`buildPreviewLayout_test.go` (ring, hub, multi-hub, balanced rings, scatter, fixed),
-`createPreviewImage_test.go`, `drawPlayerZone_test.go`, `drawBackground_test.go`,
-`assetProvider/common_test.go`, `createPositionsFromPlans_test.go`,
-`createClusterVariant_test.go`, `squareTopology` (test and common), `geometricTopology`,
-`geometricHubTopology`. GUI: four serial data assertions in
-`test/integration/gui/zoneEditorPointer_integration_test.go`. Benchmark:
-`test/performance/preview_raster_test.go`.
-
-Float vectors are compared by bit pattern (`test_helpers.PositionBits`): plain equality treats
-`+0` and `-0` as the same value.
+**Since the snap rework: none.** The snap rework itself added 25 exact unit cases for
+`SnapPosition`, tests for `Vec2.Round` and `IsIntegerType`, two dialog state tests, a
+rendered-pixel test of the guide overlay and a benchmark; all committed in `6e4ef417`.
 
 **Last full run (2026-12-23, Windows/amd64, Go 1.27.5, `GOAMD64=v1`, golangci-lint 2.14.0, on
-the final tree), all green:**
-
-- `go build ./...`, `go vet ./...`: exit 0.
-- `go test ./test/unit/... -count=1` with coverage: exit 0, **6316 / 8618 statements in 72
-  packages (73.2885%), 2302 uncovered.** Baseline at `3135ea49`: 6309 / 8617 (73.2157%), 2308
-  uncovered. `zoneEditorGeometryService.go` 68 / 68 (67 / 68 before), `vec2.go` 45 / 45.
-- `go test ./test/... -count=1`, `go test -tags=integration_test ./test/integration/...
-  -count=1`, `go test -tags='integration_test,gui' ./test/integration/gui/... -count=1`: exit
-  0, no `.failure` file, no golden touched.
-- `go run ./cmd/testlayoutcheck .`: passed. `golangci-lint run ./...`: 0 issues, exit 0.
-  `wire diff ./internal/composition/...`: clean. `gofmt -l`: empty. `go mod tidy -diff`: exit
-  0 in both modules.
-- The integration, GUI, Wire and tidy steps ran on the tree just before the `IsIntegerType`
-  test file was added; build, vet, the unit suite with coverage, the untagged suite, the
-  layout check, lint and `gofmt` were repeated after it.
-- CI lints without build tags and does not see the tagged files. Linted here with the tags on,
-  the touched tagged files carry exactly the findings they carry at HEAD (`funcorder` and
-  `godot` patterns that predate this work).
+the tree later committed as `6e4ef417`), all green:** `go build ./...`, `go vet ./...`; the
+unit suite with coverage, **6316 / 8618 statements in 72 packages (73.2885%)**;
+`go test ./test/... -count=1`; the integration suite; the GUI suite with no `.failure` file;
+the test-layout check; `golangci-lint run ./...` with 0 issues; `wire diff` clean; `gofmt -l`
+empty; `go mod tidy -diff` exit 0 in both modules. The owner reports the pull-request
+pipeline green after his commits.
 
 Native Linux, Steam Deck and the race detector are unavailable on this machine; no in-game
-result is claimed. The snap change is plain Go arithmetic with no platform code.
+result is claimed.
 
 ## 6. Git status snapshot
 
-Branch **`AD/vector_arithmetics`**, HEAD **`3135ea49`** ("Quick fix for the mouse dragging zone
-bug", the Gio pin, the owner's commit, level with `origin/AD/vector_arithmetics`), then
-`10e5f0a7` (Batch P), `c80b254d`, `6cc3352c`, `2f10f647`, then `84cf91e6` ("Renamed zones to
-zone_services (#58)"), which is `master`.
+Branch **`AD/vector_arithmetics`**, HEAD **`38a081fc`** ("cleanup"), level with
+`origin/AD/vector_arithmetics`, then `6e4ef417` ("zone editor snapping"), `3135ea49` (the Gio
+pin), `10e5f0a7` (Batch P), `c80b254d`, `6cc3352c`, `2f10f647`, then `84cf91e6`, which is
+`master`. The owner is about to merge the branch to `master`.
 
 `git status --short --untracked-files=all`:
 
 ```
- M .agent/backlog/review-gpt-6-astra-09-07.md
+ M .agent/backlog/owner_findings.md
+ D .agent/backlog/review-gpt-6-astra-09-07.md
  M .agent/session-carry-forward.md
- M app/gui/dialogs/zoneEditorDialog_testexports.go
- M app/gui/dialogs/zoneEditorSnap.go
- M app/gui/dialogs/zoneEditorSnapState.go
- M app/gui/editor/window_testexports.go
- M internal/helpers/data/numericInterface.go
- M internal/helpers/data/vec2.go
- M internal/models/zoneEditorSnapResult.go
- M internal/services/connection_editor/connection_editor_interfaces/zoneEditorGeometryServiceInterface.go
- M internal/services/connection_editor/zoneEditorGeometryService.go
- M test/integration/gui/zoneEditorDialog_integration_test.go
- M test/performance/zoneEditorGraph_test.go
- M test/unit/internal/services/connection_editor/zoneEditorGeometryService/common_test.go
- M test/unit/internal/services/connection_editor/zoneEditorGeometryService/snapPosition_test.go
-?? .agent/plans/zone-editor-snap-rework.md
-?? test/unit/internal/helpers/data/numericInterface/isIntegerType_test.go
-?? test/unit/internal/helpers/data/vec2/round_test.go
 ```
 
-**Nothing staged.** The assistant performed no Git mutation; `git archive` was used to export
-HEAD into gitignored scratch, since deleted. **The owner edits the tree while the assistant
-works** (he did so in `vec2.go` and `numericInterface.go` this session): check `git status`
-and file times before assuming a file is as the assistant left it.
+**Nothing staged.** The assistant performed no Git mutation. **The owner edits the tree while
+the assistant works:** check `git status` and the file before assuming a file is as the
+assistant left it, and never revert a change the assistant did not make.
+
 ## 7. Rejections / things the user declined
 
 Do not re-propose any of these.
@@ -467,19 +377,54 @@ Do not re-propose any of these.
 
 ## 8. Open questions and confirmed later scope
 
-**Review items still open:** none.
+**To ask the owner before the investigation plan is written (AGENTS.md §3.1).** None of these
+is decided.
 
-**Owner validation queue (review §10, needs the game):** bonuses and bans taking effect
-in-game; hero-hire ban policy for FinalBattle and Lost Start Hero (source emits it only for
-Single Hero); a current reproducer for a missing solid parallel edge in the PNG; the Geometric
-Hub v1 artifact; historical preview artifacts.
+- **Depth.** He said the entire project. Confirm that this includes the editor tools and the
+  analysis features, not only generation and template values, and how deep the summary should
+  go on things this project will plainly never take (auto-update, donation links, WPF theming).
+- **Other sources.** Whether the original project by KhanDevelopsGames, the comm9896 fork and
+  OldenEraMaps (named in his backlog for the Validation tab) belong in the same investigation
+  or stay out.
+- **Running it.** Whether AuroraRMG may be built and its tests run (the SDK is installed; a
+  build writes `bin/` and `obj/` inside its checkout), or whether the work is reading only.
+  Whether to generate templates with it for comparison.
+- **The ready maps.** Whether the 53 templates in `ReadyMaps/` should be mined for values
+  (ranges, SIDs, fields this project never emits) and compared with this project's registry
+  and example templates.
+- **Game version.** Which game version this project's data stands for, against AuroraRMG's
+  0.82.10, and whether a difference in values is a finding or expected.
+- **What counts as a difference.** Every implementation difference, or only those that show
+  in the exported template or in what the user can do.
+- **The documents.** File names and place (proposal: `.agent/backlog/aurora-rmg-summary.md`
+  and `.agent/backlog/aurora-rmg-backlog.md`), language (English assumed), and whether the
+  summary is one file or one per area.
+- **Selection.** How he wants to pick: a checklist in the summary, a table with value and
+  effort estimates, or a question round per area.
+- **The backlog.** Whether it follows the deleted review's format exactly (severity, stable
+  numbers, evidence, fix, owner decision, verification, batch table), and whether the open
+  entries of `owner_findings.md` are folded into it or stay separate.
+- **Credit.** Whether adopted ideas should be credited to AuroraRMG in this project's README.
+- **Sessions.** Whether to stop after the summary document for his selection, which is the
+  natural break, or to push on to the backlog in the same session if context allows.
+
+**In-game validation queue (was §10 of the review; needs the game or a reproducer from the
+owner):**
+
+1. Bonuses and bans: whether the exported SIDs take effect in game.
+2. Hero-hire ban: the generator emits it only for Single Hero mode; whether FinalBattle and
+   Lost Start Hero must ban hiring too.
+3. A current saved state plus PNG showing a missing solid parallel edge.
+4. The Geometric Hub schema-v1 artifact: old saves lack the positions and cannot be migrated;
+   recreate and re-save under current code and compare.
+5. Historical preview artifacts: an exact new reproducer if any remain.
 
 **Owner backlog ([owner_findings.md](backlog/owner_findings.md)), not scheduled:** an OCR tool
 for golden versus failure images; new tournament-specific topologies; zone-content presets
 (deferred, uninvestigated); the template-model follow-ups (mapper precalculating `Quality`,
-removing the template converters, moving `templateRevision` to the model); a Validation tab
-after studying two external repositories; exposing the new template fields in the generator
-and GUI (notes for that work, local only: `.agent/memories/template-schema/new-template-fields.md`).
+removing the template converters, moving `templateRevision` to the model); a Validation tab;
+exposing the new template fields in the generator and GUI; the Fractal connection order. The
+AuroraRMG job is expected to feed several of these.
 
 **Recorded for the owner, not assigned:**
 
@@ -507,16 +452,11 @@ and GUI (notes for that work, local only: `.agent/memories/template-schema/new-t
 - The content dialog regroups rows on open; `NewLayoutPanel` stores a `previewHandler` it
   never reads.
 - Random topology reapply takes `orientation` from the fresh generation.
-- The review still holds four links to source files that later batches removed
-  (`manualZoneSave.go` twice, `getManualZones_test.go`, `webTopology.go`). They are evidence
-  of the reviewed revision inside fixed findings and were left as they are.
+
 **Recorded during Batch P, not assigned:**
 
-- **Fractal with 8 players and 1 neutral zone is not reproducible.** Its components are
-  bridged through a distance tie and the chosen pair changes between runs (`Bridge-B-C` in one
-  run, `Bridge-G-H` in another). The generator hash guard pins 4 players and 6 neutrals and
-  does not see it. Manual edits stored as deltas against a fresh generation rely on that
-  generation being reproducible.
+- Fractal with 8 players and 1 neutral zone: now in the owner's backlog, with the corrected
+  description (only the order of two connections varies; see §2).
 - The timing gate of this machine cannot resolve less than a few percent. If the owner wants
   certainty about the per-pixel loop, rerun the raster benchmark on a quiet desktop.
 - `Vec2FromPolar` is a plain function and does not inline (two trigonometric calls). All its
@@ -533,7 +473,7 @@ and GUI (notes for that work, local only: `.agent/memories/template-schema/new-t
 
 **Recorded during the snap rework, not assigned:**
 
-- With snap on, an axis is left free only above a zone radius of 56 px (§3). Whether a dragged
+- With snap on, an axis is left free only above a zone radius of 56 px. Whether a dragged
   zone should be able to rest between grid lines at normal sizes is a design question nobody
   asked; the behaviour is as it was.
 - `Vec2.Round` is not inlined at its call site in `nearestGridLine` (three calls per snap).
@@ -548,38 +488,53 @@ and GUI (notes for that work, local only: `.agent/memories/template-schema/new-t
 
 ## 9. Next recommended actions
 
-1. **Owner:** review the snap rework in the working tree. A quick look in the application:
-   snap on, drag a zone next to another one; green lines run through the edge or centre it
-   holds, on one axis or both, and vanish on release. Then commit. Nothing else is needed: no
-   generator version bump, no hash re-record, no golden update, no Wire regeneration. The
-   assistant never stages, commits, creates or switches branches.
-2. **After the commit:** delete `.agent/memories/snap-rework/` and the plan
-   `.agent/plans/zone-editor-snap-rework.md`. If the owner wants this work listed as a batch,
-   add a row to §9 of the review; today it is recorded in the review's §4 opening paragraph.
-3. Afterwards: the owner's backlog (§8).
+1. **Owner:** commit the three changed files (or discard the handoff rewrite if he prefers his
+   own wording) and merge `AD/vector_arithmetics` to `master`. The assistant never stages,
+   commits, creates or switches branches.
+2. **Next session, first:** read this file, look at `..\AuroraRMG` (confirm the revision is
+   still `5a38ae8` or note the new one), and ask the questions of §8. Do not start reading
+   45,000 lines before the scope is agreed.
+3. **Then:** write the investigation plan under `.agent/plans/`, have it reviewed on
+   `gpt-6.3-astra`, get the owner's approval, and investigate area by area (§3). Keep working
+   notes under the gitignored `.agent/memories/aurora/` and delete them when the documents
+   are committed.
+4. **Deliver** the summary document, stop for the owner's selection, then write the backlog
+   document in batches. No code change in this project belongs to that session.
 
 ## 10. Carry-forward prompt
 
 > Read [AGENTS.md](../AGENTS.md) first, then [this handoff](session-carry-forward.md). It is
 > self-contained.
 >
-> **Batches A–P and the Gio pin are committed (`10e5f0a7`, `3135ea49`). On
-> `AD/vector_arithmetics` one piece of work waits uncommitted for the owner: the snap rework
-> of `internal/services/connection_editor/zoneEditorGeometryService.go`** (one pass over both
-> axes, no guide slice, `ZoneEditorSnapResult` with one `Guide` position, `Vec2.Round`, the
-> map-order tie fixed; §3 of the handoff). It is implemented, verified and reviewed. Check
-> `git status` and `git log` first: if the owner has committed it, never revisit or "improve"
-> it, delete `.agent/memories/snap-rework/` and `.agent/plans/zone-editor-snap-rework.md`; if
-> he has review comments, handle exactly those. `IsIntegerType` in `numericInterface.go` is
-> the owner's own edit: leave it as he wrote it.
+> **The previous work is closed:** Batches A–P, the Gio pin and the zone editor snap rework are
+> committed (`10e5f0a7`, `3135ea49`, `6e4ef417`) and the review document that drove them is
+> deleted because nothing is left in it. Check `git status` and `git log` first. Never revisit
+> or "improve" committed work.
+>
+> **The job now: investigate AuroraRMG**, a fan fork of the project that inspired this one,
+> checked out at `..\AuroraRMG` (C#, WPF, about 45,000 lines, MIT). The owner wants, in this
+> order: (1) an investigation of the whole project and a full summary document of it, covering
+> its functionality, game template values, generation features and implementation differences
+> against this project; (2) to pick from that himself; (3) a backlog markdown file for this
+> project, detailed and in batches, shaped like the deleted review. §3 of the handoff holds
+> what is already known about the checkout and a proposed method; §8 holds the questions to
+> ask him first. Follow AGENTS.md §3.1: questions, scope read back, a plan under
+> `.agent/plans/`, independent review, owner approval, and only then the investigation. No
+> code in this project changes in that session.
+>
+> **For that job:** `..\AuroraRMG` is read-only; every claim about it carries a file, a line
+> and its revision, and anything taken from its README without checking the source says so;
+> nothing can be verified in game; values and fields for `data/`, the template schema and the
+> registry are proposed, never applied; the output directory rule is not up for comparison.
 >
 > **The owner edits the working tree while you work.** Before assuming a file is as you left
 > it, look at `git status` and the file. Never revert a change you did not make.
 >
 > **Baseline:** every suite green, lint 0, `wire diff` clean, coverage **6316 / 8618
-> statements (73.2885%)**, 2302 uncovered, with the snap rework in the tree (6309 / 8617, 2308
-> uncovered, at `3135ea49` without it). Compare exact fractions and the uncovered count.
->> **Hard rules (AGENTS.md §2), one line each:** never modify `data/`, the template schema or
+> statements (73.2885%)**, 2302 uncovered, measured on the tree committed as `6e4ef417`.
+> Compare exact fractions and the uncovered count.
+>
+> **Hard rules (AGENTS.md §2), one line each:** never modify `data/`, the template schema or
 > the registry without the owner's explicit approval for that request; keep Windows and Linux
 > working; test every non-trivial change and check coverage before and after; plans are
 > durable files under `.agent/plans/`; never stage, unstage, commit, push, stash, switch

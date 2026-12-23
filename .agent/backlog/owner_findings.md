@@ -19,10 +19,8 @@ integration test goldens vs failure images.
 
 ---
 
-Need to block the ability to change player count when Tournament mode is selected. It should always
-use 2 players only. Most of the current tournament topology variants will need to be removed, new
-tournament specific topologies will need to be added and the tournament topology provider will
-need to be reworked.
+New tournament specific topologies need to be added, and the tournament topology provider will
+need to be reworked for them.
 
 ---
 
@@ -72,5 +70,18 @@ validation, missing features and other technical additions.
 
 Update the template entity with the newest game template data and expose the properties to be
 editable in the template generator.
+
+---
+
+Fractal with 8 players and 1 neutral zone does not generate the same template every time. The
+zones and connections are identical, but `Bridge-B-C` and `Bridge-G-H` swap places in the
+connection list in about one generation out of eight (measured 2026-12-23: 76 of 600), so two
+exports with the same settings can differ in the order of those two connections. Not seen with
+2 to 7 players and 1 neutral, with 8 players and 0, 2 or 3 neutrals, or with 4 players and 6
+neutrals (the shape the generator hash guard pins). The cause is not traced; the suspect is the
+bridge between disconnected components in
+[topologyConnectionService.go](../../internal/services/template_generator/providers/topology/base/topologyConnectionService.go).
+Manual edit deltas match connections by name, so they should not be affected, but that was not
+tested.
 
 ---
