@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	gioui.org v0.10.4-0.20261015042732-c170b581d523
 	github.com/andygrunwald/vdf v1.1.0
-	github.com/brianvoe/gofakeit/v7 v7.19.1
+	github.com/brianvoe/gofakeit/v7 v7.20.2
 	github.com/goforj/wire v1.4.0
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/sys v0.51.0
